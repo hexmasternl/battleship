@@ -1,0 +1,11 @@
+// Fonts are bundled (no CDN), so the deck works without network in the workshop room.
+import '@fontsource/quantico/400.css'
+import '@fontsource/quantico/700.css'
+import '@fontsource/courier-prime/400.css'
+import '@fontsource/courier-prime/700.css'
+import '@fontsource/courier-prime/400-italic.css'
+import '@fontsource/bitcount-single/200.css'
+import '@fontsource/jetbrains-mono/400.css'
+import '@fontsource/jetbrains-mono/700.css'
+import './tokens.css'
+import './base.css'

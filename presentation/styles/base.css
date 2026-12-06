@@ -1,0 +1,256 @@
+/*
+  Battleship look for the workshop deck, built on the design system tokens in tokens.css.
+
+  Palette:  navy background, cyan accent, blue secondary, red for hits and failures.
+  Type:     Quantico for headings (uppercase), Courier Prime for body text,
+            Bitcount Single for stage-setting panel text only, JetBrains Mono for code.
+  Rules:    glow marks something live or hot, never a resting element.
+            Every colour, radius and shadow is a --bs-* token.
+  Canvas:   Slidev's 980x552 px.
+*/
+
+:root {
+  --slidev-theme-primary: var(--bs-color-accent);
+  --slidev-code-background: var(--bs-color-surface);
+  --slidev-code-foreground: var(--bs-color-text);
+  --deck-font-code: 'JetBrains Mono', ui-monospace, 'Courier New', monospace;
+}
+
+/* ---------- Base ---------- */
+
+.slidev-layout {
+  background: linear-gradient(180deg, var(--bs-color-bg) 0%, var(--bs-color-surface) 55%, var(--bs-color-bg) 100%);
+  color: var(--bs-color-text);
+  font-family: var(--bs-font-body);
+  padding: 2.1rem 3rem 2.6rem;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.slidev-layout h1,
+.slidev-layout h2,
+.slidev-layout h3 {
+  font-family: var(--bs-font-heading);
+  font-weight: var(--bs-font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--bs-tracking-heading);
+  line-height: var(--bs-leading-tight);
+  color: var(--bs-color-text-strong);
+}
+
+.slidev-layout h1 { font-size: 2rem; margin-bottom: 1.3rem; }
+.slidev-layout h1::after {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 2px;
+  margin-top: .6rem;
+  background: var(--bs-color-accent);
+}
+.slidev-layout h2 { font-size: 1.15rem; margin-bottom: .5rem; }
+.slidev-layout h3 { font-size: 1rem; }
+.slidev-layout p { margin: .7rem 0; }
+.slidev-layout li { margin: .5rem 0; line-height: 1.45; }
+.slidev-layout ul, .slidev-layout ol { padding-left: 1.3rem; }
+.slidev-layout ul > li::marker { color: var(--bs-color-accent); }
+.slidev-layout ol > li::marker { color: var(--bs-color-accent); font-weight: 700; }
+.slidev-layout strong, .slidev-layout b { color: var(--bs-color-text-strong); font-weight: 700; }
+.slidev-layout a { color: var(--bs-color-accent); }
+
+.slidev-layout code,
+.slidev-layout :not(pre) > code {
+  font-family: var(--deck-font-code);
+  font-size: .82em;
+  color: var(--bs-color-primary-300);
+  background: var(--bs-color-surface-raised);
+  padding: .08rem .35rem;
+  border-radius: var(--bs-radius-sm);
+}
+.slidev-layout pre,
+.slidev-layout .slidev-code {
+  font-family: var(--deck-font-code);
+  font-size: .8rem;
+  line-height: 1.5;
+  background: var(--bs-color-surface) !important;
+  border: 1px solid var(--bs-color-border);
+  border-radius: var(--bs-radius-md);
+}
+.slidev-layout pre code { background: transparent; padding: 0; color: inherit; font-size: inherit; }
+
+.eyebrow {
+  margin: 0 0 .6rem;
+  font-family: var(--bs-font-heading);
+  font-size: .8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--bs-tracking-caps);
+  color: var(--bs-color-accent);
+}
+
+/* The takeaway line directly under a title. */
+.lead { margin-top: -.5rem !important; max-width: 52rem; color: var(--bs-color-text); opacity: 1; font-size: 1.15rem; }
+.muted { color: var(--bs-color-text-dim-raised); }
+.small { font-size: .9rem; }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+
+/* ---------- Design system recipes: panel and card ---------- */
+
+/* .bs-panel: the 2px accent top rule marks the panel as live. */
+.panel {
+  background: var(--bs-color-surface);
+  border: 1px solid var(--bs-color-border);
+  border-top: 2px solid var(--bs-color-accent);
+  border-radius: var(--bs-radius-lg);
+  padding: 1rem 1.2rem;
+  box-shadow: var(--bs-shadow-2);
+}
+.panel h2 { margin: 0 0 .45rem; }
+.panel p { margin: 0; font-size: 1rem; line-height: 1.4; }
+.panel p + p { margin-top: .5rem; }
+.panel.secondary { border-top-color: var(--bs-color-secondary); }
+.panel.dim { border-top-color: var(--bs-color-border-strong); }
+
+/* .bs-card */
+.card {
+  background: var(--bs-color-surface-raised);
+  border-radius: var(--bs-radius-md);
+  box-shadow: var(--bs-shadow-2);
+  padding: .9rem 1.1rem;
+}
+.card h2 { margin: 0 0 .35rem; }
+.card p { margin: 0; font-size: 1rem; line-height: 1.4; }
+
+.panel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.panel-grid.three { grid-template-columns: repeat(3, 1fr); }
+.panel-grid.four { grid-template-columns: repeat(4, 1fr); }
+
+.tag {
+  display: inline-block;
+  padding: .1rem .55rem;
+  border: 1px solid var(--bs-color-border-strong);
+  border-radius: var(--bs-radius-full);
+  font-family: var(--bs-font-heading);
+  font-size: .68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--bs-tracking-caps);
+  color: var(--bs-color-text-dim-raised);
+  white-space: nowrap;
+}
+.tag.accent { border-color: var(--bs-color-accent); color: var(--bs-color-accent); }
+
+/* ---------- Opening: outcomes ---------- */
+
+.outcomes { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; margin-top: .4rem; }
+.outcomes .card { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr; gap: .2rem .8rem; align-items: start; padding: .8rem 1rem; }
+.outcomes .card > span { grid-row: span 2; font-family: var(--bs-font-heading); font-size: 1.5rem; font-weight: 700; line-height: 1.1; color: var(--bs-color-accent); }
+.outcomes .card h2 { font-size: .95rem; margin: 0; line-height: 1.65rem; }
+.outcomes .card p { font-size: .92rem; }
+
+/* ---------- Why Aspire: the parts list ---------- */
+
+.parts { list-style: none !important; padding: 0 !important; margin: 0; display: grid; gap: .35rem; }
+.parts li { display: grid; grid-template-columns: 8.6rem 1fr; gap: .8rem; align-items: baseline; margin: 0; padding: .32rem .8rem; background: var(--bs-color-surface-raised); border-radius: var(--bs-radius-sm); font-size: 1rem; }
+.parts li code { background: transparent; padding: 0; }
+.chores { list-style: none !important; padding: 0 !important; margin: 0; }
+.chores li { margin: 0; padding: .5rem 0; border-bottom: 1px solid var(--bs-color-border); font-size: 1.05rem; }
+.chores li::before { content: '\2297\00A0'; color: var(--bs-color-danger); }
+.column-title { margin: 0 0 .6rem !important; font-family: var(--bs-font-heading); font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: var(--bs-tracking-caps); color: var(--bs-color-text-dim-raised); }
+
+/* ---------- Battleship intro ---------- */
+
+.battleship-intro { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.6rem; align-items: center; }
+.battleship-intro img { width: 100%; border: 1px solid var(--bs-color-border); border-radius: var(--bs-radius-md); box-shadow: var(--bs-shadow-3); }
+.battleship-intro li { margin: .55rem 0; font-size: 1.08rem; }
+
+/* ---------- Code with notes ---------- */
+
+.code-explained { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+.code-explained .slidev-code { font-size: .72rem !important; line-height: 1.45 !important; }
+.code-explained.dense .slidev-code { font-size: .66rem !important; line-height: 1.34 !important; }
+.code-notes { font-size: 1rem; line-height: 1.4; }
+.code-notes p { margin: 0 0 .9rem; padding: .8rem 1rem; background: var(--bs-color-surface); border: 1px solid var(--bs-color-border); border-top: 2px solid var(--bs-color-accent); border-radius: var(--bs-radius-md); }
+.code-notes b { display: block; margin-bottom: .3rem; font-family: var(--bs-font-heading); font-size: .85rem; text-transform: uppercase; letter-spacing: var(--bs-tracking-heading); }
+.aspire-brand { display: flex; align-items: center; gap: .6rem; margin-bottom: .9rem; font-family: var(--bs-font-heading); font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: var(--bs-tracking-heading); color: var(--bs-color-text-strong); }
+.aspire-brand img { width: 40px; height: 40px; }
+.source { margin-top: .6rem !important; font-size: .82rem; color: var(--bs-color-text-dim-raised); }
+
+.two-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.two-sides .slidev-code { font-size: .72rem !important; line-height: 1.5 !important; min-height: 9.2rem; }
+.two-sides h2 { color: var(--bs-color-accent); font-size: .9rem; margin-bottom: .4rem; }
+.two-sides p { font-size: 1rem; line-height: 1.4; margin: .5rem 0 0; }
+
+/* ---------- Tables ---------- */
+
+.slidev-layout table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.slidev-layout th {
+  padding: .35rem .7rem;
+  text-align: left;
+  font-family: var(--bs-font-heading);
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--bs-tracking-caps);
+  color: var(--bs-color-text-dim-raised);
+  border-bottom: 1px solid var(--bs-color-accent);
+}
+.slidev-layout td { padding: .5rem .7rem; border-bottom: 1px solid var(--bs-color-border); vertical-align: top; line-height: 1.35; }
+.slidev-layout td:first-child { white-space: nowrap; }
+.slidev-layout tr.group td { padding-top: .6rem; padding-bottom: .2rem; border-bottom: 0; font-family: var(--bs-font-heading); font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: var(--bs-tracking-caps); color: var(--bs-color-accent); }
+.lab-table { font-size: .92rem !important; }
+.lab-table td { padding: .34rem .7rem; }
+.lab-table td:first-child { font-family: var(--bs-font-heading); font-weight: 700; color: var(--bs-color-accent); }
+.lab-table td:last-child { text-align: right; white-space: nowrap; color: var(--bs-color-text-dim-raised); }
+.lab-table.extensions td:first-child { color: var(--bs-color-secondary-300); }
+
+/* ---------- Terminal ---------- */
+
+.slidev-layout .terminal {
+  margin: 0;
+  padding: 1rem 1.3rem;
+  background: var(--bs-color-surface);
+  border: 1px solid var(--bs-color-border);
+  border-top: 2px solid var(--bs-color-accent);
+  border-radius: var(--bs-radius-md);
+  box-shadow: var(--bs-shadow-2);
+  font-family: var(--deck-font-code);
+  font-size: .86rem;
+  line-height: 1.75;
+  color: var(--bs-color-text-50);
+  white-space: pre;
+}
+.slidev-layout .terminal .prompt { color: var(--bs-color-accent); }
+.slidev-layout .terminal .comment { color: var(--bs-color-text-dim-raised); }
+.slidev-layout .terminal .group { display: block; margin-top: .35rem; font-family: var(--bs-font-heading); font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: var(--bs-tracking-caps); color: var(--bs-color-text-dim-raised); }
+.slidev-layout .terminal .group:first-child { margin-top: 0; }
+.cli-overview { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 1.6rem; align-items: start; }
+.cli-overview h2 { margin: 0 0 .3rem; color: var(--bs-color-accent); font-size: .9rem; }
+.cli-overview ul { margin: 0 0 1.1rem; }
+.cli-overview li { margin: .3rem 0; font-size: 1rem; }
+.slidev-layout .cli-overview .terminal { font-size: .74rem; line-height: 1.62; }
+
+/* ---------- Agent loop ---------- */
+
+.loop { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: .5rem; align-items: stretch; margin-top: .6rem; }
+.loop .panel { padding: .9rem 1rem; transition: box-shadow var(--bs-duration-base) var(--bs-ease-standard), border-color var(--bs-duration-base) var(--bs-ease-standard); }
+.loop .panel > span { font-family: var(--bs-font-heading); font-size: 1.6rem; font-weight: 700; line-height: 1; color: var(--bs-color-accent); }
+.loop .panel h2 { margin: .4rem 0 .4rem; }
+.loop .panel p { font-size: .95rem; }
+.loop .panel.current { border-color: var(--bs-color-accent); box-shadow: var(--bs-glow-primary); }
+.loop .arrow { align-self: center; color: var(--bs-color-text-dim-raised); font-size: 1.3rem; }
+
+/* ---------- Demo steps ---------- */
+
+.demo-steps { counter-reset: step; list-style: none !important; padding: 0 !important; margin: 0; display: grid; gap: .5rem; }
+.demo-steps li { counter-increment: step; display: grid; grid-template-columns: 2.2rem 1fr; gap: .8rem; align-items: baseline; margin: 0; padding: .55rem .9rem; background: var(--bs-color-surface-raised); border-radius: var(--bs-radius-md); font-size: 1.05rem; }
+.demo-steps li::before { content: counter(step, decimal-leading-zero); font-family: var(--bs-font-heading); font-weight: 700; color: var(--bs-color-accent); }
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: reduce), print {
+  .loop .panel { transition: none; }
+}
+
+/* The default theme draws its own list markers; these lists carry their own glyphs. */
+.slidev-layout :is(.parts, .chores, .demo-steps) > li { list-style: none; }
+.slidev-layout :is(.parts, .chores, .demo-steps) > li::marker { content: none; }
