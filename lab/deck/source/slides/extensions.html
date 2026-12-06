@@ -1,0 +1,12 @@
+<section id="extensions" class="alt">
+<p class="eyebrow">EXTENSIONS · SELF-PACED, ANY ORDER</p>
+<h2 class="title">For fast attendees, and for at home</h2>
+<div class="cards grid3">
+<div class="card in" style="--i:0"><p class="num">04</p><h3>Configuration</h3><p class="text">Parameters and secrets: seed size, cleanup schedule.</p></div>
+<div class="card in" style="--i:1"><p class="num">05</p><h3>Cache with Redis</h3><p class="text">Output cache on the stats endpoint, proven from traces.</p></div>
+<div class="card in" style="--i:2"><p class="num">06</p><h3>Resource command</h3><p class="text">“Seed more games”, run by humans and by the agent.</p></div>
+<div class="card in" style="--i:3"><p class="num">07</p><h3>Agent diagnosis</h3><p class="text">Injected faults, symptom only, evidence first.</p></div>
+<div class="card pick in" style="--i:4"><p class="num">08 · ADVANCED</p><h3>Stats via messaging</h3><p class="text">The shot handler stops knowing about stats; events feed them.</p></div>
+</div>
+<aside>Lab 08 moves stats recording out of the shot handler into a consumer of the events the game already publishes. Gain: decoupling. Cost: eventual consistency and duplicate handling.</aside>
+</section>
