@@ -433,3 +433,6 @@ FodyWeavers.xsd
 
 # macOS
 .DS_Store
+
+# Change worktrees of the openspec git flow (worktrees/<change-name>); see .claude/skills/openspec-git-flow
+/worktrees/
