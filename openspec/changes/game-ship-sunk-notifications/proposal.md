@@ -44,4 +44,4 @@ In the board game, the defending player calls out "hit" or "miss" after every sh
   - Test fakes.
   - Uses the SVGs under `public/ships/top` and `public/ships/sink`.
 - **DevBot.** Unaffected. It may ignore the new event and field.
-- **In-flight change `doubleclick-to-shoot`.** It also touches `game-page.store.ts` and the target grid. The two changes don't conflict at spec level, but they will need a rebase at code level.
+- **Merged change `doubleclick-to-shoot`.** It touched `game-page.store.ts` and the target grid as well. It is merged into `development`, so this change builds on top of it; a double-clicked shot reports a sunk ship exactly like a confirmed one.

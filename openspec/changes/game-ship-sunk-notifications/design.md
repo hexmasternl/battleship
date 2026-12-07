@@ -111,7 +111,7 @@ The display names (Carrier, Battleship, Cruiser, Submarine, Destroyer) live in o
 
 ## Risks / Trade-offs
 
-- **Two frontend changes touch the same files.** The in-flight `doubleclick-to-shoot` change also edits `game-page.store.ts` and `target-grid.*`. → Keep this change's store edits in new reducers and the event route. Do not change `fireAtTarget`'s guards. Rebase on whichever merges first.
+- **Shared files with the merged double-click shot.** `doubleclick-to-shoot` (PR #97, on `development`) added `fireAt(cell)` to `game-page.store.ts` and a `cellFired` output on `target-grid`. → Both shot paths end in `fireAtTarget` and `shotRecorded`, so a sunk ship reported by the response is handled the same way for a confirmed shot and a double-click. Keep this change's store edits in new reducers and the event route, and leave the firing guards unchanged. The target grid's new ship layer must not intercept the double-click on hit cells (`pointer-events: none` on the layer).
 - **A replayed event after the reconnect reload.** → The kind-based dedupe makes it a no-op, so it opens no dialog.
 - **`<img>` SVGs use fallback colours, not live tokens.** The fallbacks equal the token values today; a theme change would need the files regenerated. → Accepted: the design system documents this.
 - **Large sink SVGs (36–59 KB).** → Loaded only when a dialog opens; the top views (6–12 KB) are cached after the first draw.
