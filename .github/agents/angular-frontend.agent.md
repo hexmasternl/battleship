@@ -19,7 +19,7 @@ The app lives in `src/Frontend/`. Its runtime facts, which you never argue with:
 1. Read `src/Frontend/CLAUDE.md`. It is the Angular style contract for this app and you follow every line of it (signals for state, `input()`/`output()`/`model()`, `computed()`, `linkedSignal()`, native control flow, `class`/`style` bindings, no `CommonModule`, no `ngClass`/`ngStyle`, `inject()`, Signal Forms first, `@Service` for new root singletons, `NgOptimizedImage`, AXE and WCAG AA).
 2. Read `docs/design-system.md` when the work touches anything visible. It is the visual contract (dark only, phone first, `--bs-*` tokens, game elements, instruments). Build from semantic roles such as `--bs-color-accent` and `--bs-color-surface`, not from scale steps or literal hex.
 3. Look at the existing feature closest to what you are building and match its layout and naming before inventing anything.
-4. If the work is part of an OpenSpec change, the `openspec-git-flow` skill governs branch, worktree, commits and the pull request. Load it first.
+4. If the work is part of an OpenSpec change, the `openspec-git-flow` skill governs branch, worktree, commits and the pull request. Load it first. The change is implemented in its own worktree at `worktrees/<change-name>` inside the repository (ignored by git), never in the main worktree; run every build, test and `ng` command from there.
 
 ## Zoneless, signals first
 

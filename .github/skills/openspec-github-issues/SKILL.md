@@ -119,7 +119,7 @@ Run this after `/opsx-apply` sessions and after `/opsx-archive`. The OpenSpec co
 2. Determine the state:
    - change directory under `openspec/changes/archive/`: **archived**
    - otherwise `openspec status --change <name> --json`, and count `- [x]` versus `- [ ]` in `tasks.md`: **proposed** when no task is checked, **in progress** with `<done>/<total>` otherwise, **implemented** when all are checked but not archived
-   - the pull request, if any: `gh pr list --head "change/<name>" --state all --json number,url,state`. The implementation branch is always `change/<name>` (see the `openspec-git-flow` skill). When the change is being applied in its worktree, read `tasks.md` from the worktree copy at `../battleship-worktrees/<name>/openspec/changes/<name>/tasks.md`, since the main worktree still holds the proposal-time version.
+   - the pull request, if any: `gh pr list --head "change/<name>" --state all --json number,url,state`. The implementation branch is always `change/<name>` (see the `openspec-git-flow` skill). When the change is being applied in its worktree, read `tasks.md` from the worktree copy at `worktrees/<name>/openspec/changes/<name>/tasks.md`, since the main worktree still holds the proposal-time version.
 3. Rewrite only the managed section with the current status, change path, task count, pull request and artifact links. One `gh issue edit --body-file`.
 4. Comment only when something changed since the last sync comment (read the existing comments first): progress moved, implementation complete, or archived. Use the matching template.
 5. When **archived**: close the issue with the archive comment, reason completed:
