@@ -389,6 +389,17 @@ Placing-stage states:
 | `.is-invalid` (overlap or off board) | outline `--bs-color-placement-invalid`, `--bs-glow-danger`, hatch pattern over the hull |
 | `.is-placed` (committed) | fill `--bs-color-ship`, outline `--bs-color-ship-edge`, `--bs-glow-secondary` for `--bs-duration-slow` then no glow |
 
+With the top views of [8.4](#84-fleet-visuals) the same states are drawn on the drawing, not on its box (`.bs-ship-top` in the frontend):
+
+| State | Tokens |
+|---|---|
+| `.is-valid` | a `drop-shadow` filter on the image in `--bs-color-placement-valid`, plus a wider one in `--bs-color-primary-400`, so the glow follows the hull's outline |
+| `.is-invalid` | the same filter in `--bs-color-placement-invalid` and `--bs-color-danger-400`, plus a diagonal hatch in `--bs-color-danger-500` over the hull, so the state is not shown by colour alone |
+| `.is-active` (selected for tap, keyboard and rotate) | a `--bs-focus-width` outline in `--bs-color-accent` with `--bs-glow-primary` |
+| `.is-placed` | settles once: a secondary `drop-shadow` glow (`--bs-color-secondary-500`, `--bs-color-secondary-400`) and a slight scale of 1.06 that fade to no glow and scale 1 over `--bs-duration-slow` with `--bs-ease-emphasised` |
+
+The placed settle plays after every accepted placement, move or rotation, on that ship only, and never on ships drawn because a screen loaded. Under `prefers-reduced-motion: reduce` it does not play: the ship appears at rest at once.
+
 ### 8.3 Cell states (battle stage)
 
 Each state has a colour and a shape, so colour alone never carries meaning.

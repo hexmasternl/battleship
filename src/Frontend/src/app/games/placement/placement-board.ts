@@ -1,7 +1,18 @@
 import { CdkDrag, CdkDropList } from '@angular/cdk/drag-drop';
-import { Component, ElementRef, computed, inject, input, output, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  computed,
+  inject,
+  input,
+  linkedSignal,
+  output,
+  signal,
+} from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
+import type { ShipSettling } from '../game-page/game-page.store';
 import { ShipKind, ShipView } from '../game-view';
+import { ShipTopView } from '../ship-top-view/ship-top-view';
 import { Point, ShipDragStart, grabIndexAt } from './placement-drag';
 import {
   BOARD_SIZE,
@@ -53,7 +64,7 @@ export function gridArea(ship: ShipView): { column: string; row: string } {
  */
 @Component({
   selector: 'battle-placement-board',
-  imports: [CdkDrag, CdkDropList, MatIconModule],
+  imports: [CdkDrag, CdkDropList, MatIconModule, ShipTopView],
   templateUrl: './placement-board.html',
   styleUrl: './placement-board.scss',
   host: { '(keydown.escape)': 'cleared.emit()' },
@@ -66,6 +77,11 @@ export class PlacementBoard {
   readonly preview = input<PlacementPreview | null>(null);
   /** After ready: nothing can be selected, moved or placed. */
   readonly readOnly = input(false);
+  /**
+   * The ship whose last accepted placement, move or rotation is to settle: it plays the placed
+   * animation once per `seq`. `null` on a freshly loaded board, where every ship is at rest.
+   */
+  readonly settling = input<ShipSettling | null>(null);
 
   /** A cell was activated (click, tap, Enter or Space). */
   readonly cellActivated = output<Cell>();
@@ -127,28 +143,45 @@ export class PlacementBoard {
     }));
   });
 
-  protected readonly placedShips = computed(() =>
-    this.ships().map((ship) => {
+  /**
+   * The last settle `seq` of every ship that settled while this board was shown. A ship's drawing
+   * is keyed by it (see the template), so a new `seq` re-creates that ship's drawing alone, and a
+   * ship that stops settling keeps its key and its drawing.
+   */
+  readonly #settleSeqs = linkedSignal<ShipSettling | null, ReadonlyMap<ShipKind, number>>({
+    source: this.settling,
+    computation: (settling, previous) => {
+      const seqs = previous?.value ?? new Map<ShipKind, number>();
+      return settling === null ? seqs : new Map(seqs).set(settling.kind, settling.seq);
+    },
+  });
+
+  protected readonly placedShips = computed(() => {
+    const seqs = this.#settleSeqs();
+    const settlingKind = this.settling()?.kind ?? null;
+    return this.ships().map((ship) => {
       const cells = cellsOf(ship);
       return {
         kind: ship.kind,
         ship,
         area: gridArea(ship),
-        vertical: ship.orientation === 'vertical',
+        settleKey: `${ship.kind}-${seqs.get(ship.kind) ?? 0}`,
+        settling: ship.kind === settlingKind,
         active: ship.kind === this.activeKind(),
         rotateLabel: `Rotate ${nameOf(ship.kind).toLowerCase()}`,
         label: `${nameOf(ship.kind)}, ${cellLabel(cells[0])} to ${cellLabel(cells[cells.length - 1])}, ${ship.orientation}`,
       };
-    }),
-  );
+    });
+  });
 
   protected readonly previewShip = computed(() => {
     const preview = this.preview();
     if (preview === null) return null;
     return {
+      kind: preview.ship.kind,
+      orientation: preview.ship.orientation,
       area: gridArea(preview.ship),
-      vertical: preview.ship.orientation === 'vertical',
-      valid: preview.valid,
+      state: preview.valid ? ('valid' as const) : ('invalid' as const),
     };
   });
 

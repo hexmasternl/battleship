@@ -12,6 +12,7 @@
       [ships]="store.placedShips()"
       [activeKind]="store.activeKind()"
       [preview]="store.preview()"
+      [settling]="store.settling()"
       [readOnly]="!store.canEdit()"
       (cellActivated)="store.cellActivated($event)"
       (shipActivated)="store.activate($event)"
