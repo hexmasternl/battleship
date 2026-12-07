@@ -21,7 +21,7 @@
 
 ## 5. Docs and checks
 
-- [ ] 5.1 Update `docs/design-system.md` 8.2 with the placing states on top views and the placed settle (glow plus slight scale). Run the token agreement check from section 11.3 and confirm "token sets identical".
+- [x] 5.1 Update `docs/design-system.md` 8.2 with the placing states on top views and the placed settle (glow plus slight scale). Run the token agreement check from section 11.3 and confirm "token sets identical".
 - [ ] 5.2 Run `ng test` and `ng build` for the frontend; both green.
 - [ ] 5.3 Run the app, open a game in placement, and check in a 360px and a 1280px viewport:
   - drag from the list (top view under the pointer, valid and invalid previews);
