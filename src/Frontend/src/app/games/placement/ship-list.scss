@@ -79,9 +79,10 @@
   color: var(--bs-color-text-dim-raised);
 }
 
-// The hull is drawn one board-cell size per unit of length.
+// The top view is drawn one board-cell size per unit of length, at the drawing's own proportions
+// (one cell wide), so the five lengths read apart.
 .ship-list__hull {
   grid-column: 1 / -1;
   width: calc(var(--ship-length) * var(--bs-space-6));
-  height: var(--bs-space-5);
+  height: var(--bs-space-6);
 }

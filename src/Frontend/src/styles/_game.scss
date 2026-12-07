@@ -112,10 +112,71 @@
   }
 }
 
+// A ship drawn as its top view (`battle-ship-top-view`, section 8.4): the image fills the span of
+// cells the ship covers. The placing states are drawn on the image with drop-shadows, which follow
+// the hull's outline, so the files are never edited per state.
+.bs-ship-top {
+  &.is-valid img {
+    filter: drop-shadow(0 0 2px var(--bs-color-placement-valid))
+      drop-shadow(0 0 7px color-mix(in srgb, var(--bs-color-primary-400) 60%, transparent));
+  }
+
+  &.is-invalid img {
+    filter: drop-shadow(0 0 2px var(--bs-color-placement-invalid))
+      drop-shadow(0 0 7px color-mix(in srgb, var(--bs-color-danger-400) 60%, transparent));
+  }
+
+  // The invalid state is not colour only: a diagonal hatch lies over the hull.
+  &.is-invalid::after {
+    content: '';
+    position: absolute;
+    inset: 22% 3%;
+    border-radius: var(--bs-radius-full);
+    background: repeating-linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--bs-color-danger-500) 55%, transparent) 0 3px,
+      transparent 3px 7px
+    );
+    pointer-events: none;
+  }
+
+  // The active ship: an accent outline, wider than the hull edge, with the primary glow.
+  &.is-active {
+    outline: var(--bs-focus-width) solid var(--bs-color-accent);
+    box-shadow: var(--bs-glow-primary);
+  }
+
+  // A placed, moved or rotated ship settles: a short secondary glow and a slight scale, once.
+  &.is-placed img {
+    animation: bs-ship-placed var(--bs-duration-slow) var(--bs-ease-emphasised);
+  }
+}
+
+.bs-ship-top--v.is-invalid::after {
+  inset: 3% 22%;
+}
+
+@keyframes bs-ship-placed {
+  from {
+    filter: drop-shadow(0 0 3px var(--bs-color-secondary-500))
+      drop-shadow(0 0 12px var(--bs-color-secondary-400));
+    transform: scale(1.06);
+  }
+  to {
+    filter: none;
+    transform: scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bs-ship,
   .bs-ship.is-placed {
     animation: none;
     transition-duration: var(--bs-duration-fast);
+  }
+
+  // The ship appears at rest at once.
+  .bs-ship-top.is-placed img {
+    animation: none;
   }
 }
