@@ -9,7 +9,7 @@ Frontend work is done by the `angular-frontend` agent. Tests run with `ng test -
 ## 2. Board and play phase
 
 - [x] 2.1 Add a `cellFired` output to `TargetGrid` emitted on `(dblclick)` of a selectable cell only, and make sure the cells' `touch-action` does not let double-tap zoom swallow the gesture; verify with `target-grid.spec.ts` cases: a double-click on a selectable cell emits `cellFired` once, on an already shot cell or with `canShoot` false it emits nothing
-- [ ] 2.2 Wire `(cellFired)` in `game-play-phase.html` to `store.fireAt($event)`; verify with `game-play-phase.spec.ts` cases: double-clicking E7 sends exactly one shot request for E7 and the confirm snackbar is closed after the shot is recorded; in read-only (finished game) mode a double-click sends nothing
+- [x] 2.2 Wire `(cellFired)` in `game-play-phase.html` to `store.fireAt($event)`; verify with `game-play-phase.spec.ts` cases: double-clicking E7 sends exactly one shot request for E7 and the confirm snackbar is closed after the shot is recorded; in read-only (finished game) mode a double-click sends nothing
 
 ## 3. Help text
 
