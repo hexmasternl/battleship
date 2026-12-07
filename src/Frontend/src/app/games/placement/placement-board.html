@@ -62,12 +62,20 @@
           [attr.aria-disabled]="readOnly() || null"
           (click)="activateShip(placed.kind)"
         >
-          <battle-ship-top-view
-            class="placement-board__drawing"
-            [kind]="placed.kind"
-            [orientation]="placed.ship.orientation"
-            [class.is-active]="placed.active"
-          />
+          <!--
+            A one-item loop keyed by the ship's settle key: a new key (an accepted placement, move
+            or rotation of this ship) re-creates this drawing only, so its placed animation plays
+            from the start. The slot, its drag registration and the focused button are kept.
+          -->
+          @for (key of [placed.settleKey]; track key) {
+            <battle-ship-top-view
+              class="placement-board__drawing"
+              [kind]="placed.kind"
+              [orientation]="placed.ship.orientation"
+              [class.is-active]="placed.active"
+              [class.is-placed]="placed.settling"
+            />
+          }
         </button>
         @if (placed.active && !readOnly()) {
           <button

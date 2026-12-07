@@ -79,6 +79,27 @@ describe('PlacementPhase', () => {
     ]);
   });
 
+  it('settles only the changed ship, and none on load', async () => {
+    const { fixture, host } = await render(
+      gameView({ me: me({ ships: [ship('carrier', 0, 0), ship('cruiser', 1, 2, 'vertical')] }) }),
+    );
+    const placed = () =>
+      Array.from(host.querySelectorAll('.placement-board__ship'))
+        .filter((s) => s.querySelector('.is-placed') !== null)
+        .map((s) => s.getAttribute('aria-label'));
+    expect(placed()).toEqual([]);
+
+    listItem(host, 'destroyer').click();
+    cell(host, 'F6').click();
+    await fixture.whenStable();
+    expect(placed()).toEqual(['Destroyer, F6 to G6, horizontal']);
+
+    (host.querySelectorAll('.placement-board__ship')[1] as HTMLButtonElement).click();
+    cell(host, 'H1').click();
+    await fixture.whenStable();
+    expect(placed()).toEqual(['Cruiser, H1 to H3, vertical']);
+  });
+
   it('moves a placed ship by keyboard, keeping its orientation', async () => {
     const { fixture, host, onBoard } = await render(
       gameView({ me: me({ ships: [ship('cruiser', 1, 1, 'vertical')] }) }),

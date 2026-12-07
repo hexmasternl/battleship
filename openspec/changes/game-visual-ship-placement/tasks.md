@@ -17,7 +17,7 @@
 ## 4. Placed animation
 
 - [x] 4.1 Add `settling: { kind, seq } | null` to `GamePageState`, set it in `place()` only when a placement is accepted (rotation included), leave it out of loads, and expose it read-only. Verify with `game-page.store.spec.ts`: an accepted place, move and rotate each increment `seq` for that kind; a refused placement and a reload do not.
-- [ ] 4.2 Pass `settling` from `placement-phase` into the board and re-create only the settling ship's drawing wrapper per `seq`, so `bs-ship-placed` plays on it. Verify with specs: moving the submarine twice creates a new wrapper each time while the slot element, and its focus after a keyboard move, are kept; other ships' wrappers are untouched; a freshly loaded board has no ship playing the animation.
+- [x] 4.2 Pass `settling` from `placement-phase` into the board and re-create only the settling ship's drawing wrapper per `seq`, so `bs-ship-placed` plays on it. Verify with specs: moving the submarine twice creates a new wrapper each time while the slot element, and its focus after a keyboard move, are kept; other ships' wrappers are untouched; a freshly loaded board has no ship playing the animation.
 
 ## 5. Docs and checks
 

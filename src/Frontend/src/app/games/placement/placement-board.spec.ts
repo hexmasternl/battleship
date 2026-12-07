@@ -146,6 +146,116 @@ describe('PlacementBoard', () => {
     expect(cell('F6').getAttribute('aria-disabled')).toBe('true');
   });
 
+  describe('placed animation', () => {
+    const FLEET_AT_REST = [
+      ship('carrier', 0, 0),
+      ship('battleship', 0, 2),
+      ship('cruiser', 0, 4),
+      ship('submarine', 0, 6),
+    ];
+    const slotOf = (host: HTMLElement, kind: string) =>
+      Array.from(host.querySelectorAll<HTMLElement>('.placement-board__slot')).find((slot) =>
+        slot.querySelector('.placement-board__ship')?.getAttribute('aria-label')?.startsWith(kind),
+      ) as HTMLElement;
+    const drawingOf = (host: HTMLElement, kind: string) =>
+      slotOf(host, kind).querySelector('battle-ship-top-view') as HTMLElement;
+
+    it('plays on no ship of a freshly loaded board', async () => {
+      const { host } = await render(FLEET_AT_REST);
+      expect(host.querySelectorAll('battle-ship-top-view').length).toBe(4);
+      expect(host.querySelector('.is-placed')).toBeNull();
+    });
+
+    it('plays on a ship that appears with a settle, such as one dropped from the list', async () => {
+      const { fixture, host } = await render(FLEET_AT_REST);
+      fixture.componentRef.setInput('ships', [...FLEET_AT_REST, ship('destroyer', 5, 5)]);
+      fixture.componentRef.setInput('settling', { kind: 'destroyer', seq: 1 });
+      await fixture.whenStable();
+      expect(drawingOf(host, 'Destroyer').classList).toContain('is-placed');
+      expect(host.querySelectorAll('.is-placed').length).toBe(1);
+    });
+
+    it('re-creates only the moved ship’s drawing on every move, keeping its slot and focus', async () => {
+      const { fixture, host } = await render(FLEET_AT_REST);
+      const others = ['Carrier', 'Battleship', 'Cruiser'].map((kind) => drawingOf(host, kind));
+      const slot = slotOf(host, 'Submarine');
+      const button = slot.querySelector('.placement-board__ship') as HTMLButtonElement;
+      document.body.appendChild(host);
+      try {
+        button.focus();
+        const before = drawingOf(host, 'Submarine');
+
+        const moveTo = async (column: number, row: number, seq: number) => {
+          fixture.componentRef.setInput('ships', [
+            ...FLEET_AT_REST.slice(0, 3),
+            ship('submarine', column, row),
+          ]);
+          fixture.componentRef.setInput('settling', { kind: 'submarine', seq });
+          await fixture.whenStable();
+          return drawingOf(host, 'Submarine');
+        };
+
+        const first = await moveTo(5, 8, 1);
+        expect(first).not.toBe(before);
+        expect(first.classList).toContain('is-placed');
+        expect(slotOf(host, 'Submarine')).toBe(slot);
+        expect(slot.style.gridColumn).toBe('7 / span 3');
+        expect(document.activeElement).toBe(button);
+
+        const second = await moveTo(6, 10, 2);
+        expect(second).not.toBe(first);
+        expect(second.classList).toContain('is-placed');
+        expect(slotOf(host, 'Submarine')).toBe(slot);
+        expect(document.activeElement).toBe(button);
+
+        // The other ships' drawings are the very same elements, at rest.
+        ['Carrier', 'Battleship', 'Cruiser'].forEach((kind, i) =>
+          expect(drawingOf(host, kind)).toBe(others[i]),
+        );
+        expect(host.querySelectorAll('.is-placed').length).toBe(1);
+      } finally {
+        host.remove();
+      }
+    });
+
+    it('keeps the rotate control and its focus when the active ship rotates', async () => {
+      const { fixture, host } = await render([ship('cruiser', 2, 3)]);
+      fixture.componentRef.setInput('activeKind', 'cruiser');
+      await fixture.whenStable();
+      const rotate = host.querySelector('.placement-board__rotate') as HTMLButtonElement;
+      const before = drawingOf(host, 'Cruiser');
+      document.body.appendChild(host);
+      try {
+        rotate.focus();
+        fixture.componentRef.setInput('ships', [ship('cruiser', 2, 3, 'vertical')]);
+        fixture.componentRef.setInput('settling', { kind: 'cruiser', seq: 1 });
+        await fixture.whenStable();
+        const after = drawingOf(host, 'Cruiser');
+        expect(after).not.toBe(before);
+        expect(after.classList).toContain('is-placed');
+        expect(after.querySelector('img')?.getAttribute('src')).toBe('ships/top/cruiser-v.svg');
+        expect(host.querySelector('.placement-board__rotate')).toBe(rotate);
+        expect(document.activeElement).toBe(rotate);
+      } finally {
+        host.remove();
+      }
+    });
+
+    it('keeps a settled ship’s drawing when another ship settles', async () => {
+      const { fixture, host } = await render(FLEET_AT_REST);
+      fixture.componentRef.setInput('settling', { kind: 'cruiser', seq: 1 });
+      await fixture.whenStable();
+      const cruiser = drawingOf(host, 'Cruiser');
+      expect(cruiser.classList).toContain('is-placed');
+
+      fixture.componentRef.setInput('settling', { kind: 'submarine', seq: 2 });
+      await fixture.whenStable();
+      expect(drawingOf(host, 'Cruiser')).toBe(cruiser);
+      expect(cruiser.classList).not.toContain('is-placed');
+      expect(drawingOf(host, 'Submarine').classList).toContain('is-placed');
+    });
+  });
+
   describe('drop preview', () => {
     const preview = (host: HTMLElement) =>
       host.querySelector<HTMLElement>('battle-ship-top-view.placement-board__preview');
