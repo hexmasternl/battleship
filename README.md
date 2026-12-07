@@ -53,6 +53,21 @@ You don't need a cloud account, a `docker-compose.yml`, or any connection string
 
 ---
 
+## 🐳 Dev container
+
+This repository comes with a dev container: a Linux development environment, described in
+[`.devcontainer/devcontainer.json`](.devcontainer/devcontainer.json), that your editor builds and
+connects to. It brings everything the app and the repository workflow need: the .NET 11 SDK, the
+Aspire CLI, its own Docker engine, the Dapr CLI with `dapr init` done, Node.js, the GitHub and
+OpenSpec CLIs, the Azure CLI with Bicep, PowerShell, Playwright, and both Claude Code and GitHub
+Copilot. Your machine only needs **Docker**, **VS Code** with the Dev Containers extension, and
+**Git**. Open the repository, choose **Reopen in Container**, and `aspire run` works.
+
+Want to know what a dev container is, how it works, and how to set it up step by step on Windows,
+Linux or macOS? Read [Dev containers](lab/dev-container.md).
+
+---
+
 ## ⚓ Quick start
 
 There are two ways to get a machine ready: the dev container, which brings every tool with it,
