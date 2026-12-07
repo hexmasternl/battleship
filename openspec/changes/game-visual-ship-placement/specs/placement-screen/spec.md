@@ -21,16 +21,10 @@ The placement screen SHALL show a 12x12 grid with column labels A to L and row l
 - **WHEN** the active destroyer at origin C4 horizontal is rotated
 - **THEN** the destroyer is drawn with its vertical top view over C4 and C5
 
-### Requirement: Ships are placed and moved by drag and drop
-A ship SHALL be dragged from the ship list onto the grid, and a placed ship SHALL be dragged to another position on the grid. While a ship is dragged, the ship under the pointer SHALL be its top view, and the cells it would cover SHALL show its top view in the valid or invalid placing state. A drop at a valid position SHALL place the ship there with its current orientation; a drop at an invalid position or outside the grid SHALL leave the ship where it was. A dragged ship SHALL keep its orientation; a ship from the list is horizontal.
+## ADDED Requirements
 
-#### Scenario: Drag from the list
-- **WHEN** player A drags the destroyer from the list and drops it with its first cell on C4
-- **THEN** the destroyer covers C4 and D4 and leaves the list
-
-#### Scenario: Invalid drop
-- **WHEN** player A drops the battleship where it would overlap the carrier
-- **THEN** the battleship stays where it was before the drag and the overlap is shown as invalid while dragging
+### Requirement: Dragged ships are shown as top views
+While a ship is dragged, the ship under the pointer SHALL be its top view at its current orientation, and the cells it would cover SHALL show its top view in the valid or the invalid placing state of the design system. The invalid state SHALL add a non-colour cue to the drawing.
 
 #### Scenario: The dragged ship is a top view
 - **WHEN** player A drags the submarine over a free part of the grid
@@ -39,8 +33,6 @@ A ship SHALL be dragged from the ship list onto the grid, and a placed ship SHAL
 #### Scenario: Invalid state on the drawing
 - **WHEN** player A drags the battleship over cells where it would overlap the carrier
 - **THEN** the battleship's top view over those cells shows the invalid state: a danger glow and a hatch, so the state is not shown by colour alone
-
-## ADDED Requirements
 
 ### Requirement: A placed ship settles with a glow
 Each accepted placement, move or rotation SHALL play the design system's placed animation once on that ship: a short secondary glow with a slight settle that fades to rest. Ships shown because the screen loaded or reloaded the game SHALL NOT play it, and neither SHALL a ship whose drop was refused locally. When the user prefers reduced motion, the ship SHALL appear at rest at once.

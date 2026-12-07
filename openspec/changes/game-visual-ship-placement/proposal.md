@@ -24,7 +24,7 @@ None.
 ### Modified Capabilities
 - `placement-screen`:
   - The board and ship list draw ships as their top views.
-  - Dragging shows the top view with the valid or invalid state.
+  - A new requirement covers dragging: the top view, with the valid or invalid state.
   - A new requirement covers the placed animation after every accepted placement, move or rotation.
 
 ## Impact
