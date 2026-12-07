@@ -20,6 +20,23 @@ The `openspec-github-issues` skill (`/issue`) triages issues, labels and types t
 
 The Angular app under `src/Frontend/` (Angular 22, Angular Material 22.2.2, zoneless, signals) is built by the `angular-frontend` agent (`.claude/agents/angular-frontend.md`). Use it for any screen, component, store, form, Material or frontend test work. It keeps component data in a local immutable state store exposed as read-only signals.
 
+## Other work has its own agent
+
+Each agent is defined in `.claude/agents/<name>.md`. Builders change code in their area; critics and verifiers only read, probe and report, and send fixes to the builder that owns the code.
+
+| Agent | Kind | Use it for |
+|---|---|---|
+| `dotnet-backend` | builder | Any C# in the modules under `src/`: endpoints, handlers, domain, data, integration events, DevBot |
+| `backend-test-engineer` | builder (tests) | Backend unit, integration and Aspire tests, Bogus factories, coverage, turning spec scenarios into tests |
+| `platform-engineer` | builder | Aspire AppHost and ServiceDefaults, Dapr, gateway, Bicep in `infra/`, GitHub workflows, dev container |
+| `workshop-author` | builder (docs) | Labs in `lab/`, the lab deck, the `presentation/` deck, attendee docs in English and Dutch |
+| `e2e-verifier` | verifier | Running the app isolated and checking a change in a real browser; the "run the app and check" tasks of a change |
+| `design-system-critic` | critic | Every UX/UI or styling change: compliance with `docs/design-system.md`, tokens, motion, contrast, focus |
+| `pen-tester-critic` | critic | Security review and local penetration testing, backend first; never against a deployed environment |
+| `change-reviewer` | critic | Checking an implementation against its OpenSpec change before merge or archive |
+
+A frontend change with a visible result is reviewed by `design-system-critic` before its pull request is opened. A change that touches authentication, authorization, the event stream, public endpoints or infrastructure is reviewed by `pen-tester-critic`.
+
 ## Gateway routes are owned by a skill
 
 The YARP `gateway` in the Aspire AppHost is the single backend endpoint the frontend calls locally; it routes each module prefix, the event stream included, to the module API. Its route table (`GatewayRoutes.cs` in the AppHost) is owned by the `yarp-gateway-routes` skill (`.claude/skills/yarp-gateway-routes/SKILL.md`). Load it when a backend module or `*.Api` project is added, when an API maps an endpoint under a new first path segment, or when the route table changes. Every new, renamed or removed prefix is proposed and approved before it is added.

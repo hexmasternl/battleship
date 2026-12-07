@@ -163,6 +163,7 @@ export class FleetPlacement {
 - No `any`, no `ngOnInit` doing what a signal could, no mutated signal values, no `subscribe()` inside a component.
 - The visible result follows `docs/design-system.md` on a phone-width viewport and passes an AXE pass (no contrast, label or focus-order findings).
 - Prettier formatting on all touched files.
+- A change with a visible result has been reviewed by the `design-system-critic` agent, and every "Must fix" finding is resolved.
 - New state has a store with read-only slices, intent methods and tests; if you decided a store was overkill, say so in one sentence.
 
 ## Smells you fix on sight
