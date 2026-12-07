@@ -22,7 +22,7 @@
 
 ## 2. Lab index and facilitator notes
 
-- [ ] 2.1 In `lab/README.md`, add a **Bonus** group with a row for lab 09 to the labs table, and one sentence in `## Format` explaining that bonus labs are optional and not about Aspire. Leave the learning-outcomes table unchanged. Verify that the link resolves.
+- [x] 2.1 In `lab/README.md`, add a **Bonus** group with a row for lab 09 to the labs table, and one sentence in `## Format` explaining that bonus labs are optional and not about Aspire. Leave the learning-outcomes table unchanged. Verify that the link resolves.
 - [ ] 2.2 In `lab/facilitator-notes.md`:
   - add the `lab-09-start` checkpoint, cut before `game-ship-sunk-notifications` is implemented, with the change folder intact;
   - add a baseline gate that pins the OpenSpec CLI version;
