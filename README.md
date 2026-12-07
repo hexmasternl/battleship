@@ -766,7 +766,7 @@ is.
 
 - `main` holds releases, and `development` is the integration branch.
 - A change is proposed on `development`.
-- It is implemented in its own worktree at `../battleship-worktrees/<change>`, on branch
+- It is implemented in its own worktree at `worktrees/<change>` (ignored by git), on branch
   `change/<change>`, with a commit per task.
 - It is merged through a pull request into `development`, then archived.
 

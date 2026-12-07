@@ -8,7 +8,7 @@ Every OpenSpec change is governed by the `openspec-git-flow` skill (`.claude/ski
 
 - `main` and `development` both live in the main worktree (this repository checkout). Never create a worktree for either. If `development` is missing, create it from `main`.
 - A proposal is created on `development` and committed there autonomously (`chore(openspec): propose <name>`), staging only the change directory.
-- Applying a change always happens in its own worktree at `../battleship-worktrees/<change-name>` on branch `change/<change-name>`, created from `development`. Commit after every task with a logical message. When all tasks are done, push and open a pull request into `development`. Do not merge it.
+- Applying a change always happens in its own worktree at `worktrees/<change-name>` on branch `change/<change-name>`, created from `development`. Commit after every task with a logical message. When all tasks are done, push and open a pull request into `development`. Do not merge it.
 - Archiving happens on `development` after the pull request is merged, and the result is committed there autonomously (`chore(openspec): archive <name>`). Then the change worktree and branch are removed.
 - Never commit to `main` directly, never force-push, never merge pull requests from a workflow.
 
