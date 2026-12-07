@@ -91,7 +91,6 @@
         "ms-dotnettools.csdevkit",
         "microsoft-aspire.aspire-vscode",
         "Angular.ng-template",
-        "ms-azuretools.vscode-dapr",
         "ms-azuretools.vscode-bicep",
         "ms-azuretools.vscode-containers",
         "github.vscode-github-actions",
