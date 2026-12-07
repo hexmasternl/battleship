@@ -3,7 +3,7 @@
 ## 1. Ship top view piece and styles
 
 - [x] 1.1 Create the standalone `ShipTopView` component in `src/Frontend/src/app/games/` (inputs `kind`, `orientation`, optional `state`). It renders `ships/top/{kind}[-v].svg` with `NgOptimizedImage` `fill` and `alt=""`. Verify with a spec: the source for every kind in both orientations, the `is-valid`/`is-invalid` host classes, and an empty alt.
-- [ ] 1.2 Add the top-view placing states (`.bs-ship-top.is-valid`, `.is-invalid` with the hatch, `.is-active`) and the `bs-ship-placed` keyframes, with their reduced-motion override, to `styles/_game.scss`, using tokens only. Verify with `game-styles.spec.ts` assertions for the new rules and the reduced-motion block.
+- [x] 1.2 Add the top-view placing states (`.bs-ship-top.is-valid`, `.is-invalid` with the hatch, `.is-active`) and the `bs-ship-placed` keyframes, with their reduced-motion override, to `styles/_game.scss`, using tokens only. Verify with `game-styles.spec.ts` assertions for the new rules and the reduced-motion block.
 
 ## 2. Ship list
 
