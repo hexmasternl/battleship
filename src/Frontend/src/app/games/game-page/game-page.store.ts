@@ -716,6 +716,18 @@ export class GamePageStore {
     }
   }
 
+  /**
+   * Fires at `cell` at once (a double-click): `cell` becomes the target, replacing any other, and
+   * is fired at through `fireAtTarget`, with its single-request guard and error handling. Does
+   * nothing when the caller may not fire or already fired at `cell`; a target selected before is
+   * then kept and not fired at.
+   */
+  fireAt(cell: Cell): Promise<void> {
+    if (!isSelectable(this.#state(), cell)) return Promise.resolve();
+    this.#state.update((s) => targetSelected(s, cell));
+    return this.fireAtTarget();
+  }
+
   /** A `game.shot-fired.v1` event for this game arrived. */
   applyShotFired(shot: FiredShot): void {
     this.#state.update((s) => shotFiredApplied(s, shot));

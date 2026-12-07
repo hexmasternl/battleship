@@ -4,7 +4,7 @@ Frontend work is done by the `angular-frontend` agent. Tests run with `ng test -
 
 ## 1. Store
 
-- [ ] 1.1 Add `fireAt(cell)` to `GamePageStore` that sets the target to `cell` and fires through `fireAtTarget()`, doing nothing when `canFire` is false or the cell was already shot; verify with new cases in `game-page.store.spec.ts`: one request for the cell, a request for the new cell (not the old target) when another cell was selected, no request without the turn, no request for an already shot cell, and no second request while one is in flight
+- [x] 1.1 Add `fireAt(cell)` to `GamePageStore` that sets the target to `cell` and fires through `fireAtTarget()`, doing nothing when `canFire` is false or the cell was already shot; verify with new cases in `game-page.store.spec.ts`: one request for the cell, a request for the new cell (not the old target) when another cell was selected, no request without the turn, no request for an already shot cell, and no second request while one is in flight
 
 ## 2. Board and play phase
 
