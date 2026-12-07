@@ -19,19 +19,19 @@
     "ghcr.io/microsoft/aspire-devcontainer-feature/aspire:3": {},
     // A Docker engine inside the container for RabbitMQ, Azurite, the Dapr containers and test
     // containers, so their endpoints resolve on localhost as on a developer machine.
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {
       "moby": true
     },
     "ghcr.io/dapr/cli/dapr-cli:0": {},
     // Same major version as the CI workflows (actions/setup-node).
-    "ghcr.io/devcontainers/features/node:1": {
+    "ghcr.io/devcontainers/features/node:2": {
       "version": "24"
     },
     "ghcr.io/devcontainers/features/github-cli:1": {},
     "ghcr.io/devcontainers/features/azure-cli:1": {
       "installBicep": true
     },
-    "ghcr.io/devcontainers/features/powershell:1": {},
+    "ghcr.io/devcontainers/features/powershell:2": {},
     "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
   },
 

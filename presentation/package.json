@@ -1,0 +1,25 @@
+{
+  "name": "mastering-aspire-workshop-presentation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev slides.md --open",
+    "build": "slidev build slides.md",
+    "export": "slidev export slides.md"
+  },
+  "devDependencies": {
+    "@fontsource/bitcount-single": "5.3.0",
+    "@fontsource/courier-prime": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@fontsource/quantico": "5.3.0",
+    "@slidev/cli": "53.0.0",
+    "@slidev/theme-default": "0.25.0",
+    "vue": "3.5.44"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "overrides": {
+    "floating-vue": "5.2.2"
+  }
+}

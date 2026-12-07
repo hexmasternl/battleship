@@ -1,0 +1,9 @@
+<section id="branch" class="alt">
+<p class="eyebrow">DECISION 1</p>
+<h2 class="title">Which branch do we build on?</h2>
+<div class="cards">
+<div class="card pick in" style="--i:0"><p class="pill">Recommended</p><p class="num">A · main</p><h3>Dapr + RabbitMQ</h3><p class="text">Works today. Attendees install Dapr in the preflight, but never need to know it before lab 08.</p><p class="text">Lab 08 uses Dapr pub/sub the way the app already does.</p></div>
+<div class="card in" style="--i:1"><p class="num">B · proposal/remove-dapr</p><h3>Azure Service Bus emulator</h3><p class="text">Only a proposal: nothing is implemented yet, so it must be built and stabilized first.</p><p class="text">No Dapr install, and messaging becomes a pure Aspire integration. The emulator needs a supporting SQL container and a licence acceptance, still to verify on arm64.</p></div>
+</div>
+<aside>We pivoted to keeping Dapr in the codebase. Option B would reopen that decision and put a large change on the critical path before any scaffold can be built.</aside>
+</section>

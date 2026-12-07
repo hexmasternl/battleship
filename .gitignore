@@ -430,3 +430,6 @@ FodyWeavers.xsd
 
 # Personal Claude Code settings; also ignored inside the dev container, where global ignores do not apply
 .claude/settings.local.json
+
+# macOS
+.DS_Store
