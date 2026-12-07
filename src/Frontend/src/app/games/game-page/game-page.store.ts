@@ -70,6 +70,18 @@ export interface GamePageState {
    * animate in. Shots that came with a load (first render, refresh, reload) appear at rest.
    */
   readonly freshShots: FreshShots;
+  /**
+   * The ship whose last accepted placement, move or rotation is to settle on screen, with a
+   * sequence number that grows with every accepted change. UI only, never sent or loaded: the
+   * server's answers and reloads leave it alone and a new load clears it, so neither settles a ship.
+   */
+  readonly settling: ShipSettling | null;
+}
+
+/** A ship to play the placed animation on, once per `seq`. */
+export interface ShipSettling {
+  readonly kind: ShipKind;
+  readonly seq: number;
 }
 
 /** The cells of the shots drawn since the last load, per shooter. */
@@ -92,6 +104,7 @@ const initialState: GamePageState = {
   shotStatus: 'idle',
   shotError: null,
   freshShots: NO_FRESH_SHOTS,
+  settling: null,
 };
 
 /** The events after which the page reloads its game. */
@@ -175,10 +188,13 @@ export function canDeclareReady(state: GamePageState): boolean {
   );
 }
 
-/** A game was requested for `code`: the page shows its loading state. */
+/**
+ * A game was requested for `code`: the page shows its loading state. The board is drawn anew once
+ * the game is there, so no ship is left to settle.
+ */
 export function loadStarted(state: GamePageState, code: string): GamePageState {
   return state.code === code
-    ? { ...state, status: 'loading' }
+    ? { ...state, status: 'loading', settling: null }
     : { ...initialState, code, status: 'loading' };
 }
 
@@ -227,11 +243,19 @@ export function activeCleared(state: GamePageState): GamePageState {
   return state.activeKind === null ? state : { ...state, activeKind: null };
 }
 
-/** A placement was accepted locally and sent: the fleet shows it at once. */
+/**
+ * A placement was accepted locally and sent: the fleet shows it at once, and the ship settles
+ * (a new `settling.seq`), whether it was placed, moved or rotated.
+ */
 export function placementSent(state: GamePageState, ship: ShipView): GamePageState {
   if (state.game === null) return state;
   const me = { ...state.game.me, ships: withPlacement(state.game.me.ships, ship) };
-  return { ...state, game: { ...state.game, me }, pendingSaves: state.pendingSaves + 1 };
+  return {
+    ...state,
+    game: { ...state.game, me },
+    pendingSaves: state.pendingSaves + 1,
+    settling: { kind: ship.kind, seq: (state.settling?.seq ?? 0) + 1 },
+  };
 }
 
 /**
@@ -485,6 +509,8 @@ export class GamePageStore {
     return FLEET.filter((ship) => !placed.has(ship.kind));
   });
   readonly activeKind = computed(() => this.#state().activeKind);
+  /** The ship to play the placed animation on, and how often a change was accepted so far. */
+  readonly settling = computed(() => this.#state().settling);
   readonly pendingSaves = computed(() => this.#state().pendingSaves);
   /** The active ship with what the screen says about it, or `null` when none is active. */
   readonly activeShip = computed(() => {
