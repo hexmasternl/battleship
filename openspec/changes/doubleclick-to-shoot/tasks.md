@@ -18,4 +18,4 @@ Frontend work is done by the `angular-frontend` agent. Tests run with `ng test -
 ## 4. Integration
 
 - [x] 4.1 Run the full frontend test suite (`ng test`) and `ng build` from `src/Frontend`, and verify both pass
-- [ ] 4.2 Play a started game against the dev opponent in a browser: double-click a cell and confirm one shot is fired and its marker appears, and that select-then-"Shoot" still works
+- [x] 4.2 Play a started game against the dev opponent in a browser: double-click a cell and confirm one shot is fired and its marker appears, and that select-then-"Shoot" still works
