@@ -377,9 +377,9 @@ Five ships, each one cell wide. `.bs-ship` spans its length with `grid-column: s
 |---|---|
 | Carrier | 5 |
 | Battleship | 4 |
-| Destroyer | 3 |
+| Cruiser | 3 |
 | Submarine | 3 |
-| Patrol Boat | 2 |
+| Destroyer | 2 |
 
 Placing-stage states:
 
@@ -401,6 +401,28 @@ Each state has a colour and a shape, so colour alone never carries meaning.
 | `.is-sunk` | fill `--bs-color-sunk` | the cross glyph plus a diagonal hatch pattern |
 
 A hit lands with `--bs-duration-base` and `--bs-ease-emphasised` (scale from 1.3 to 1); under reduced motion it appears instantly.
+
+### 8.4 Fleet visuals
+
+Each of the five ships has three drawn views, shipped with the frontend as static files under `src/Frontend/public/ships/` and served from `/ships/`. The companion page [`fleet-visuals.html`](fleet-visuals.html) shows them all on boards, including a playable sinking demo; open it from disk like the showcase.
+
+| File | viewBox | Use |
+|---|---|---|
+| `ships/top/<ship>.svg` | `L·100 × 100` | Top view, bow to the right, for horizontal ships on the board. One cell is 100 units, so the drawing keeps the ship's exact footprint. |
+| `ships/top/<ship>-v.svg` | `100 × L·100` | The same top view turned 90°, bow down, for vertical ships. |
+| `ships/side/<ship>.svg` | `800 × 400` | Profile at night with a slow loop (bob, radar, waves), for dialogs and panels about a ship. |
+| `ships/sink/<ship>.svg` | `800 × 400` | Sinking sequence that plays once on load: hit, fire, sinking, debris. 7 to 11 seconds. |
+
+`<ship>` is the lower-case ship name: `carrier`, `battleship`, `cruiser`, `submarine`, `destroyer`, the same names as the game's ship kinds.
+
+Rules:
+
+- The top views replace the hull drawing of `.bs-ship`: the image fills the span of cells the ship occupies. Placing-stage states are added with outlines and CSS filters on top of the image, so the files are never edited per state.
+- Every fill is a colour token with its value as the `var()` fallback. Loaded with `<img>` the files use the fallback values, which equal the token values; inlined in the page they follow the tokens. Ids and classes are prefixed per ship and view, so all files can be inlined together.
+- The sinking file restarts only when it is loaded again; set the `src` again with a cache-busting query (`?run=<timestamp>`) to replay it.
+- Under `prefers-reduced-motion: reduce` every loop stops, and the sinking file shows a still frame of the ship half under water and on fire, so the sinking is still communicated without motion.
+- Hit, sunk, valid and invalid are never shown by the drawing alone: the cell glyphs and hatch patterns of [8.3](#83-cell-states-battle-stage) stay on top of the visuals.
+- An opponent's ship is drawn only once it is sunk, that is once every one of its cells was hit. Until then the opponent's board shows cell states only.
 
 ---
 

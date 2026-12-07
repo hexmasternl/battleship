@@ -123,7 +123,7 @@ Diagrams and pictures in the help documents SHALL be SVG files in `docs/assets/`
 
 ### Requirement: The prerequisites topic lists what a developer needs
 The prerequisites topic SHALL name the tools needed to run the demo locally:
-- the .NET 10 SDK (C#)
+- the .NET 11 SDK (C#)
 - Docker Desktop or another container runtime
 - the Dapr CLI, plus the one-time `dapr init`
 - Node.js with npm
@@ -133,7 +133,7 @@ It SHALL also explain how to start the AppHost, and that the AppHost checks for 
 
 #### Scenario: Tools listed
 - **WHEN** the prerequisites topic renders
-- **THEN** it names the .NET 10 SDK, Docker, the Dapr CLI with `dapr init`, Node.js with npm and the Aspire CLI, and shows the command that starts the AppHost
+- **THEN** it names the .NET 11 SDK, Docker, the Dapr CLI with `dapr init`, Node.js with npm and the Aspire CLI, and shows the command that starts the AppHost
 
 ### Requirement: The resources topic explains resources using this app
 The resources topic SHALL explain what an Aspire resource is. It SHALL describe each kind used by this app with its concrete resources:

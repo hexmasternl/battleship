@@ -6,8 +6,8 @@
   "name": "Battleship",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
 
-  // The repository is mounted at /workspaces/battleship, so the change worktrees of the openspec
-  // git flow (../battleship-worktrees/<change>) resolve to /workspaces/battleship-worktrees.
+  // The repository is mounted at /workspaces/battleship. The change worktrees of the openspec git
+  // flow (worktrees/<change>) live in /workspaces/battleship/worktrees, a volume, see "mounts".
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/battleship,type=bind",
   "workspaceFolder": "/workspaces/battleship",
 
@@ -50,8 +50,9 @@
     "source=battleship-npm,target=/home/vscode/.npm,type=volume",
     // Linux-native frontend packages, kept apart from a host node_modules and off the bind mount.
     "source=battleship-node-modules,target=/workspaces/battleship/src/Frontend/node_modules,type=volume",
-    // Change worktrees created inside the container (../battleship-worktrees/<change>).
-    "source=battleship-worktrees,target=/workspaces/battleship-worktrees,type=volume"
+    // Change worktrees created inside the container (worktrees/<change>), kept apart from the
+    // host worktrees in the same folder, whose git metadata holds host paths.
+    "source=battleship-worktrees,target=/workspaces/battleship/worktrees,type=volume"
   ],
 
   // Ports are forwarded automatically (the Aspire feature turns on hybrid auto-forwarding); VS Code
@@ -90,7 +91,6 @@
         "ms-dotnettools.csdevkit",
         "microsoft-aspire.aspire-vscode",
         "Angular.ng-template",
-        "ms-azuretools.vscode-dapr",
         "ms-azuretools.vscode-bicep",
         "ms-azuretools.vscode-containers",
         "github.vscode-github-actions",

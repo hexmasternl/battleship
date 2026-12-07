@@ -152,6 +152,42 @@ describe('GamePlayPhase', () => {
       const target = host.querySelector('[aria-label="E7, target"]');
       expect(target?.classList).toContain('is-target');
     });
+
+    it('fires at a double-clicked cell at once and closes the confirmation once recorded', async () => {
+      const { fixture, host, store, api } = await render(started(true));
+      const cell = host.querySelector('[aria-label="E7"]') as HTMLButtonElement;
+      // A browser double-click arrives as click, click, dblclick.
+      cell.click();
+      cell.click();
+      cell.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
+      await fixture.whenStable();
+
+      expect(api.of('fireShot').map((call) => call.args)).toEqual([[GAME_CODE, 4, 6]]);
+      expect(store.shotStatus()).toBe('firing');
+
+      api.last('fireShot').resolve({ column: 4, row: 6, hit: true, state: 'started' });
+      await fixture.whenStable();
+
+      expect(api.of('fireShot').length).toBe(1);
+      expect(store.target()).toBeNull();
+      // The snackbar leaves the DOM after its exit, a few microtasks after the dismiss.
+      await vi.waitFor(() =>
+        expect(document.querySelector('battle-shot-confirm-snackbar')).toBeNull(),
+      );
+      expect(host.querySelector('[aria-label="E7, hit"] battle-shot-marker.is-hit')).not.toBeNull();
+    });
+
+    it('still fires through select and Shoot', async () => {
+      const { fixture, host, api } = await render(started(true));
+      (host.querySelector('[aria-label="E7"]') as HTMLButtonElement).click();
+      await fixture.whenStable();
+      const shoot = Array.from(
+        document.querySelectorAll<HTMLButtonElement>('battle-shot-confirm-snackbar button'),
+      ).find((button) => button.textContent?.trim() === 'Shoot');
+      shoot?.click();
+      await fixture.whenStable();
+      expect(api.of('fireShot').map((call) => call.args)).toEqual([[GAME_CODE, 4, 6]]);
+    });
   });
 
   describe('Opponent tab', () => {
@@ -222,6 +258,19 @@ describe('GamePlayPhase', () => {
       expect(cell.getAttribute('aria-disabled')).toBe('true');
       expect(store.target()).toBeNull();
       expect(opened).not.toHaveBeenCalled();
+      expect(document.querySelector('battle-shot-confirm-snackbar')).toBeNull();
+      expect(api.of('fireShot')).toEqual([]);
+    });
+
+    it('sends no shot when a cell is double-clicked', async () => {
+      const { fixture, host, store, api } = await render(won(), true);
+      const cell = host.querySelector('[aria-label="E7"]') as HTMLButtonElement;
+      cell.click();
+      cell.click();
+      cell.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
+      await fixture.whenStable();
+
+      expect(store.target()).toBeNull();
       expect(document.querySelector('battle-shot-confirm-snackbar')).toBeNull();
       expect(api.of('fireShot')).toEqual([]);
     });

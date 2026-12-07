@@ -30,10 +30,10 @@ describe('writeRuntimeConfig', () => {
 
 describe('serveArgs', () => {
   it('adds the port when Aspire assigned one', () => {
-    assert.deepEqual(serveArgs(' 4300 '), ['serve', '--host', 'localhost', '--port', '4300']);
+    assert.deepEqual(serveArgs(' 4300 '), ['serve', '--host', '127.0.0.1', '--port', '4300']);
   });
 
   it('leaves the port out otherwise', () => {
-    assert.deepEqual(serveArgs(undefined), ['serve', '--host', 'localhost']);
+    assert.deepEqual(serveArgs(undefined), ['serve', '--host', '127.0.0.1']);
   });
 });

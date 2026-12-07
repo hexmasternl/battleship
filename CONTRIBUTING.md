@@ -29,7 +29,7 @@ machine only needs Docker and VS Code with the Dev Containers extension. See
 [Use the dev container](docs/prerequisites.md#use-the-dev-container).
 
 To install the tools yourself instead, follow the [Quick start](README.md#-quick-start) in the
-README. In short, you need Docker, the .NET 10 SDK, the Aspire CLI, the Dapr CLI (with
+README. In short, you need Docker, the .NET 11 SDK, the Aspire CLI, the Dapr CLI (with
 `dapr init` run once) and Node.js with npm.
 Then:
 
@@ -69,7 +69,7 @@ use an AI agent to contribute, but please keep the specs in step with the code.
 The standards are written down as skills under [`.claude/skills/`](.claude/skills) and mirrored in
 [`.github/skills/`](.github/skills). The most important ones:
 
-- **.NET 10 and C# 14** for every project.
+- **.NET 11 and C# 14** for every project.
 - **Modular monolith with vertical slices.** Each module has a module project with features under
   `Features/` (a command or query record and its handler) and endpoint groups under `Endpoints/`,
   an `Abstractions` project with the DTOs other modules may use, a thin `Api` host and a `Tests`

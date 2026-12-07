@@ -40,7 +40,7 @@ githubCopilot:
 operations:
   apply:
     guidance:
-      - "Follow the openspec-git-flow skill. Implementation happens only in the change's own worktree at ../battleship-worktrees/<change-name> on branch change/<change-name>, never in the main worktree. If the current directory is the main worktree, set up and enter the worktree first."
+      - "Follow the openspec-git-flow skill. Implementation happens only in the change's own worktree at worktrees/<change-name> on branch change/<change-name>, never in the main worktree. If the current directory is the main worktree, set up and enter the worktree first."
       - "Commit after every completed and verified task, code and tasks.md together, with a logical conventional-commit message. When all tasks are complete, push the branch and open a pull request into development as the openspec-git-flow skill describes. Do not merge it."
       - "If the change directory contains github-issue.yaml, this change tracks a GitHub issue. When the work session ends, run the openspec-github-issues skill in sync mode (/issue sync <change>) so the issue reflects task progress and the pull request."
   archive:

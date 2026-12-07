@@ -53,6 +53,21 @@ You don't need a cloud account, a `docker-compose.yml`, or any connection string
 
 ---
 
+## 🐳 Dev container
+
+This repository comes with a dev container: a Linux development environment, described in
+[`.devcontainer/devcontainer.json`](.devcontainer/devcontainer.json), that your editor builds and
+connects to. It brings everything the app and the repository workflow need: the .NET 11 SDK, the
+Aspire CLI, its own Docker engine, the Dapr CLI with `dapr init` done, Node.js, the GitHub and
+OpenSpec CLIs, the Azure CLI with Bicep, PowerShell, Playwright, and both Claude Code and GitHub
+Copilot. Your machine only needs **Docker**, **VS Code** with the Dev Containers extension, and
+**Git**. Open the repository, choose **Reopen in Container**, and `aspire run` works.
+
+Want to know what a dev container is, how it works, and how to set it up step by step on Windows,
+Linux or macOS? Read [Dev containers](lab/dev-container.md).
+
+---
+
 ## ⚓ Quick start
 
 There are two ways to get a machine ready: the dev container, which brings every tool with it,
@@ -61,7 +76,7 @@ or installing the tools yourself. Both end with the same `aspire run`.
 ### Option A: dev container (recommended)
 
 The dev container in [`.devcontainer/`](.devcontainer/devcontainer.json) is a Linux container with
-every tool already in it: .NET 10, the Aspire CLI, its own Docker engine, the Dapr CLI with
+every tool already in it: .NET 11, the Aspire CLI, its own Docker engine, the Dapr CLI with
 `dapr init` done, Node.js, the GitHub CLI, the OpenSpec CLI, the Azure CLI with Bicep, PowerShell
 and Playwright. Your machine only needs **Docker**, **VS Code** and **Git**. Nothing else is
 installed on it, not even .NET.
@@ -751,7 +766,7 @@ is.
 
 - `main` holds releases, and `development` is the integration branch.
 - A change is proposed on `development`.
-- It is implemented in its own worktree at `../battleship-worktrees/<change>`, on branch
+- It is implemented in its own worktree at `worktrees/<change>` (ignored by git), on branch
   `change/<change>`, with a commit per task.
 - It is merged through a pull request into `development`, then archived.
 
@@ -763,7 +778,7 @@ stays in sync through implementation and archive.
 **AI-assisted, on both sides.** The repository is set up for Claude Code and GitHub Copilot
 alike. Skills, prompts and agents are mirrored between `.claude/` and `.github/`:
 
-- coding standards: .NET 10, Minimal APIs, CQRS, vertical slices, xUnit/Moq/Bogus
+- coding standards: .NET 11, Minimal APIs, CQRS, vertical slices, xUnit/Moq/Bogus
 - Aspire workflows
 - the gateway route table (`yarp-gateway-routes`)
 - an Angular frontend agent

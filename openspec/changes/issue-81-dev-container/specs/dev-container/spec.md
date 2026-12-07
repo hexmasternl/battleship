@@ -7,7 +7,7 @@ Defines the containerised local development environment: a dev container that pr
 ## ADDED Requirements
 
 ### Requirement: The dev container provides the full toolchain
-The repository SHALL contain a dev container definition. In a container built from it, the .NET 10 SDK, the Aspire CLI, the Dapr CLI, a Docker engine, Node.js with npm, the GitHub CLI, the OpenSpec CLI, the Azure CLI with Bicep, and PowerShell SHALL be on `PATH` without manual installation. The .NET and Node.js major versions SHALL match the ones CI uses.
+The repository SHALL contain a dev container definition. In a container built from it, the .NET 11 SDK, the Aspire CLI, the Dapr CLI, a Docker engine, Node.js with npm, the GitHub CLI, the OpenSpec CLI, the Azure CLI with Bicep, and PowerShell SHALL be on `PATH` without manual installation. The .NET and Node.js major versions SHALL match the ones CI uses.
 
 #### Scenario: Tools available after creation
 - **WHEN** a developer opens the repository in the dev container for the first time and creation finishes
@@ -15,7 +15,7 @@ The repository SHALL contain a dev container definition. In a container built fr
 
 #### Scenario: Versions match CI
 - **WHEN** `dotnet --version` and `node --version` run in the container
-- **THEN** they report .NET 10 and the Node.js major version the CI workflows set up
+- **THEN** they report .NET 11 and the Node.js major version the CI workflows set up
 
 ### Requirement: The dev container is ready to run the app after creation
 When container creation finishes, the solution packages SHALL be restored, the frontend packages SHALL be installed, the Dapr runtime SHALL be initialised, and the headless Chromium browser for Playwright SHALL be installed, without further commands from the developer.
@@ -73,10 +73,10 @@ The backend test suite, including tests that start containers, and the frontend 
 - **THEN** they pass
 
 ### Requirement: Change worktrees work inside the dev container
-A change worktree created inside the container at the location the change git flow uses, next to the repository, SHALL be usable for building, testing and committing, and SHALL survive a rebuild.
+A change worktree created inside the container at the location the change git flow uses, `worktrees/<change>` inside the repository, SHALL be usable for building, testing and committing, and SHALL survive a rebuild.
 
 #### Scenario: Worktree for a change
-- **WHEN** the change git flow creates `../battleship-worktrees/<change>` inside the container
+- **WHEN** the change git flow creates `worktrees/<change>` inside the container
 - **THEN** the worktree is created on the container side, builds and commits work from it, and it is still there after a rebuild
 
 ### Requirement: Lifecycle scripts are idempotent and explain failures

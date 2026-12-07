@@ -34,7 +34,9 @@ export function writeRuntimeConfig(
 
 /** Arguments for `ng serve`; `--port` is left out when Aspire did not assign one. */
 export function serveArgs(port) {
-  const args = ['serve', '--host', 'localhost'];
+  // 127.0.0.1, not localhost: Aspire's proxy forwards to 127.0.0.1, and in the Linux dev container
+  // localhost resolves to ::1 first, so ng serve would listen on IPv6 only and be unreachable.
+  const args = ['serve', '--host', '127.0.0.1'];
   if (port?.trim()) args.push('--port', port.trim());
   return args;
 }

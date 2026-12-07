@@ -14,7 +14,7 @@ The repository has a dev container in `.devcontainer/`: a Linux container that b
 
 | Tool | Notes |
 |---|---|
-| .NET 10 SDK, Aspire CLI | The Aspire VS Code extension is installed too. |
+| .NET 11 SDK, Aspire CLI | The Aspire VS Code extension is installed too. |
 | Docker | Its own engine inside the container (Docker-in-Docker), so RabbitMQ, Azurite and the Dapr containers run there and answer on `localhost`, as on a developer machine. |
 | Dapr CLI | `dapr init` has run. The unused Redis and Zipkin containers it starts are stopped. |
 | Node.js 24 with npm | The npm version from `src/Frontend/package.json`. Frontend packages are installed. |
@@ -36,7 +36,7 @@ aspire run
 
 **What survives a rebuild**: named Docker volumes keep the AppHost user secrets (the generated RabbitMQ password and token signing key), the ASP.NET development certificate, the Docker data (images, and the Azurite data volume with your users and games), the Dapr runtime, the NuGet and npm caches, the frontend packages and the change worktrees. "Rebuild Container" takes about six minutes, most of it to reinstall Playwright's Chromium and its system packages, but it downloads no images again and your games are still there. To start from scratch, delete the volumes whose names start with `battleship-` and `dind-var-lib-docker-`.
 
-**Change worktrees**: the change workflow creates worktrees in `../battleship-worktrees/<change>`. Inside the container that is a volume at `/workspaces/battleship-worktrees`. Git stores absolute paths for worktrees, so use a worktree only on the side that created it (host or container). Don't run `git worktree prune` on the other side: it would remove the metadata of worktrees it cannot see.
+**Change worktrees**: the change workflow creates worktrees in `worktrees/<change>` inside the repository (the folder is ignored by git). Inside the container that folder is a volume over `/workspaces/battleship/worktrees`, so the container sees only the worktrees it created. Git stores absolute paths for worktrees, so use a worktree only on the side that created it (host or container). Don't run `git worktree prune` on the other side: it would remove the metadata of worktrees it cannot see.
 
 **Storage tests**: the Users and Games storage tests need Azurite on its standard ports and skip themselves when none answers. Start one in the container before `dotnet test`:
 
