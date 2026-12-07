@@ -988,6 +988,74 @@ describe('GamePageStore placement', () => {
     });
   });
 
+  describe('settling', () => {
+    it('settles nothing on a load', async () => {
+      await loaded([ship('carrier', 0, 0), ship('cruiser', 0, 2), ship('destroyer', 0, 4)]);
+      expect(store.settling()).toBeNull();
+    });
+
+    it('settles a ship placed from the list, by drop or by tap', async () => {
+      await loaded();
+      store.dragStart({ kind: 'destroyer', orientation: 'horizontal', grabIndex: 0 });
+      store.dragOver({ column: 2, row: 3 });
+      store.dragEnd();
+      expect(store.settling()).toEqual({ kind: 'destroyer', seq: 1 });
+
+      store.activate('submarine');
+      store.cellActivated({ column: 5, row: 5 });
+      expect(store.settling()).toEqual({ kind: 'submarine', seq: 2 });
+    });
+
+    it('settles a moved ship again on every accepted move', async () => {
+      await loaded([ship('cruiser', 0, 0), ship('submarine', 0, 2)]);
+      store.activate('cruiser');
+      store.cellActivated({ column: 4, row: 4 });
+      expect(store.settling()).toEqual({ kind: 'cruiser', seq: 1 });
+      store.cellActivated({ column: 6, row: 6 });
+      expect(store.settling()).toEqual({ kind: 'cruiser', seq: 2 });
+    });
+
+    it('settles an accepted rotation', async () => {
+      await loaded([ship('cruiser', 1, 1)]);
+      store.activate('cruiser');
+      store.rotateActive();
+      expect(store.settling()).toEqual({ kind: 'cruiser', seq: 1 });
+    });
+
+    it('settles no refused placement, move or rotation', async () => {
+      await loaded([ship('carrier', 0, 9), ship('cruiser', 0, 0)]);
+      store.activate('carrier');
+      store.rotateActive();
+      store.cellActivated({ column: 10, row: 0 });
+      store.dragStart({ kind: 'cruiser', orientation: 'horizontal', grabIndex: 0 });
+      store.dragOver({ column: 0, row: 9 });
+      store.dragEnd();
+      expect(store.placedShips()).toEqual([ship('carrier', 0, 9), ship('cruiser', 0, 0)]);
+      expect(store.settling()).toBeNull();
+    });
+
+    it('keeps the settling ship through save answers and reloads, without a new seq', async () => {
+      await loaded();
+      store.place(ship('destroyer', 0, 0));
+      await flushPromises();
+      api.last('placeShip').resolve(gameView({ me: me({ ships: [ship('destroyer', 0, 0)] }) }));
+      await store.settled();
+      expect(store.settling()).toEqual({ kind: 'destroyer', seq: 1 });
+
+      const reloaded = store.reload();
+      api.last('getGame').resolve(gameView({ me: me({ ships: [ship('destroyer', 0, 0)] }) }));
+      await reloaded;
+      expect(store.settling()).toEqual({ kind: 'destroyer', seq: 1 });
+    });
+
+    it('settles nothing after a new load', async () => {
+      await loaded();
+      store.place(ship('destroyer', 0, 0));
+      await loaded([ship('destroyer', 0, 0)]);
+      expect(store.settling()).toBeNull();
+    });
+  });
+
   describe('ready', () => {
     it('is possible only with five ships placed and no save pending', async () => {
       await loaded(FULL_FLEET.slice(0, 4));

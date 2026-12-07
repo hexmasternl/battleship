@@ -14,6 +14,7 @@ Each lab also has a manual route (editor, CLI, dashboard), so nobody is blocked 
 Attendees have 1 to 2 hours in the room and can continue at home.
 The **core labs (01 to 03, about 80 minutes)** deliver the promise of the abstract.
 The **extension labs (04 to 08)** are independent, self-paced and ordered by usefulness; fast attendees start them in the room, everyone else at home.
+The **bonus lab (09)** is optional and not about Aspire: it shows how spec-driven development with OpenSpec gives an agent a richer context, and is not part of the learning outcomes below.
 Every lab has a checkpoint branch, so attendees can skip a lab or recover from a broken state.
 
 ## Starting point
@@ -51,6 +52,8 @@ Attendees, through their agent, own the **Aspire composition, client registratio
 | [06 - A custom resource command](06-resource-command.md) | Add a "seed more games" command | Resource commands, agent-invokable automation | 25 min |
 | [07 - Agent diagnoses a broken system](07-agent-diagnosis.md) | Let the agent find injected faults from runtime evidence | Evidence-first diagnosis, `aspire start --isolated` | 30 min |
 | [08 - Advanced: record stats through messaging](08-advanced-messaging.md) | Move stats recording from the shot handler to an event consumer | Messaging resources, decoupling, eventual consistency | 40 min |
+| **Bonus** | | | |
+| [09 - Bonus: implement a feature from a spec](09-bonus-spec-driven-change.md) | Apply the OpenSpec change for ship sunk notifications with an agent | None (spec-driven development); Aspire only for verification | 45-60 min |
 
 ## Agent loop used in every lab
 

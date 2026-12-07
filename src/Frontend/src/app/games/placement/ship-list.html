@@ -29,11 +29,13 @@
         >
           <span class="ship-list__name">{{ ship.name }}</span>
           <span class="ship-list__length">{{ ship.length }} cells</span>
-          <span
-            class="bs-ship ship-list__hull"
+          <battle-ship-top-view
+            class="ship-list__hull"
             aria-hidden="true"
+            [kind]="ship.kind"
+            orientation="horizontal"
             [style.--ship-length]="ship.length"
-          ></span>
+          />
         </button>
       </li>
     }

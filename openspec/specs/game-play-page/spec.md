@@ -69,6 +69,33 @@ While the player has the turn and no shot is in flight, every cell of the "You" 
 - **WHEN** the opponent has the turn and the player activates a cell on the "You" grid
 - **THEN** no target is set and no snackbar is shown
 
+### Requirement: A double-click fires a shot at once
+Besides select and confirm, double-clicking a selectable cell of the "You" grid (or double-tapping it, where the browser reports a double-click) SHALL fire the shot at that cell without choosing "Shoot". It SHALL send exactly one request, and the confirm snackbar SHALL close as after "Shoot". Double-clicking a cell that is not selectable SHALL do nothing. Select and confirm SHALL remain available, including by keyboard.
+
+#### Scenario: Double-click fires at once
+- **WHEN** the player has the turn and double-clicks E7
+- **THEN** exactly one shot request for E7 is sent without choosing "Shoot", and the snackbar is closed once the shot is recorded
+
+#### Scenario: Double-click on another cell than the target
+- **WHEN** the player has selected E7 and then double-clicks F2
+- **THEN** exactly one shot request for F2 is sent and no request for E7 is sent
+
+#### Scenario: Double-click on an already shot cell
+- **WHEN** the player has the turn and double-clicks a cell they already fired at
+- **THEN** no request is sent, no target is set and no snackbar is shown
+
+#### Scenario: Double-click without the turn
+- **WHEN** the opponent has the turn and the player double-clicks a cell on the "You" grid
+- **THEN** no request is sent and no target is set
+
+#### Scenario: Double-click while a shot is in flight
+- **WHEN** the player's shot at E7 is in flight and the player double-clicks F2
+- **THEN** no request for F2 is sent
+
+#### Scenario: Select and confirm still works
+- **WHEN** the player selects E7 with the keyboard and chooses "Shoot"
+- **THEN** exactly one shot request for E7 is sent
+
 ### Requirement: The shot result is shown when the server answers
 When the server accepts a shot, the page SHALL add a hit or miss marker at the cell as the response reports it, animate the new marker into place, and accept no further shot until a turn change gives the player the turn again. While the request is in flight no other shot SHALL be possible. When the server refuses the shot or the request fails, the page SHALL show a message and leave the cell without a marker; after a `409` refusal it SHALL reload the game state.
 
