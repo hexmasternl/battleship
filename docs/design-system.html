@@ -964,8 +964,8 @@ footer { padding: var(--bs-space-8) var(--bs-gutter); text-align: center; font-s
   <div class="bs-grid bs-grid--2">
     <div>
       <h3 style="margin-top: 0">The board</h3>
-      <p>Twelve by twelve, columns A to L, rows 1 to 12. This board shows the battle stage: a placed fleet, two hits on the carrier, a sunk patrol boat and a few misses.</p>
-      <div class="bs-board" role="img" aria-label="Battleship board showing placed ships, hits, misses and a sunk patrol boat">
+      <p>Twelve by twelve, columns A to L, rows 1 to 12. This board shows the battle stage: a placed fleet, two hits on the carrier, a sunk destroyer and a few misses.</p>
+      <div class="bs-board" role="img" aria-label="Battleship board showing placed ships, hits, misses and a sunk destroyer">
         <div class="bs-board__coord bs-board__coord--corner"></div>
         <div class="bs-board__coord">A</div><div class="bs-board__coord">B</div><div class="bs-board__coord">C</div><div class="bs-board__coord">D</div><div class="bs-board__coord">E</div><div class="bs-board__coord">F</div><div class="bs-board__coord">G</div><div class="bs-board__coord">H</div><div class="bs-board__coord">I</div><div class="bs-board__coord">J</div><div class="bs-board__coord">K</div><div class="bs-board__coord">L</div>
         <!-- row 1 -->
@@ -984,11 +984,11 @@ footer { padding: var(--bs-space-8) var(--bs-gutter); text-align: center; font-s
         <div class="bs-board__coord">7</div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell is-miss"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div>
         <!-- row 8 -->
         <div class="bs-board__coord">8</div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div>
-        <!-- row 9: destroyer C9-E9 -->
+        <!-- row 9: cruiser C9-E9 -->
         <div class="bs-board__coord">9</div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell is-miss"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div>
         <!-- row 10 -->
         <div class="bs-board__coord">10</div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div>
-        <!-- row 11: patrol boat I11-J11, sunk -->
+        <!-- row 11: destroyer I11-J11, sunk -->
         <div class="bs-board__coord">11</div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell is-sunk"></div><div class="bs-cell is-sunk"></div><div class="bs-cell"></div><div class="bs-cell"></div>
         <!-- row 12 -->
         <div class="bs-board__coord">12</div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell is-miss"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div>
@@ -997,11 +997,11 @@ footer { padding: var(--bs-space-8) var(--bs-gutter); text-align: center; font-s
           <div class="bs-ship is-placed" style="grid-column: 3 / span 5; grid-row: 3" title="Carrier, 5 cells, horizontal"></div>
           <div class="bs-ship bs-ship--v is-placed" style="grid-column: 11; grid-row: 5 / span 4" title="Battleship, 4 cells, vertical"></div>
           <div class="bs-ship bs-ship--v is-placed" style="grid-column: 8; grid-row: 7 / span 3" title="Submarine, 3 cells, vertical"></div>
-          <div class="bs-ship is-placed" style="grid-column: 4 / span 3; grid-row: 10" title="Destroyer, 3 cells, horizontal"></div>
-          <div class="bs-ship is-invalid" style="grid-column: 12 / span 2; grid-row: 13" title="Patrol Boat being placed, invalid placement"></div>
+          <div class="bs-ship is-placed" style="grid-column: 4 / span 3; grid-row: 10" title="Cruiser, 3 cells, horizontal"></div>
+          <div class="bs-ship is-invalid" style="grid-column: 12 / span 2; grid-row: 13" title="Destroyer being placed, invalid placement"></div>
         </div>
       </div>
-      <p class="bs-fleet__label">Bottom right: a patrol boat being dragged into place, shown in the invalid placement state (the position overlaps a hit area the rules reject).</p>
+      <p class="bs-fleet__label">Bottom right: a destroyer being dragged into place, shown in the invalid placement state (the position overlaps a hit area the rules reject).</p>
     </div>
     <div>
       <h3 style="margin-top: 0">Cell states</h3>
@@ -1035,12 +1035,12 @@ footer { padding: var(--bs-space-8) var(--bs-gutter); text-align: center; font-s
         <div class="bs-fleet__label">Carrier · 5</div>
         <div class="bs-fleet__row" aria-label="Battleship, 4 cells"><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-ship" data-ship="battleship" data-length="4" style="grid-column: 1 / span 4"></div></div>
         <div class="bs-fleet__label">Battleship · 4</div>
-        <div class="bs-fleet__row" aria-label="Destroyer, 3 cells"><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-ship" data-ship="destroyer" data-length="3" style="grid-column: 1 / span 3"></div></div>
-        <div class="bs-fleet__label">Destroyer · 3</div>
+        <div class="bs-fleet__row" aria-label="Cruiser, 3 cells"><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-ship" data-ship="cruiser" data-length="3" style="grid-column: 1 / span 3"></div></div>
+        <div class="bs-fleet__label">Cruiser · 3</div>
         <div class="bs-fleet__row" aria-label="Submarine, 3 cells"><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-ship" data-ship="submarine" data-length="3" style="grid-column: 1 / span 3"></div></div>
         <div class="bs-fleet__label">Submarine · 3</div>
-        <div class="bs-fleet__row" aria-label="Patrol Boat, 2 cells"><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-ship" data-ship="patrol-boat" data-length="2" style="grid-column: 1 / span 2"></div></div>
-        <div class="bs-fleet__label">Patrol Boat · 2</div>
+        <div class="bs-fleet__row" aria-label="Destroyer, 2 cells"><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-ship" data-ship="destroyer" data-length="2" style="grid-column: 1 / span 2"></div></div>
+        <div class="bs-fleet__label">Destroyer · 2</div>
       </div>
     </div>
     <div>
@@ -1048,12 +1048,15 @@ footer { padding: var(--bs-space-8) var(--bs-gutter); text-align: center; font-s
       <div class="bs-fleet bs-fleet--vertical" style="margin-top: var(--bs-space-2)">
         <div><div class="bs-fleet__col" aria-label="Carrier, 5 cells"><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-ship bs-ship--v" data-ship="carrier" data-length="5" style="grid-row: 1 / span 5"></div></div><div class="bs-fleet__label">5</div></div>
         <div><div class="bs-fleet__col" aria-label="Battleship, 4 cells"><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-ship bs-ship--v" data-ship="battleship" data-length="4" style="grid-row: 1 / span 4"></div></div><div class="bs-fleet__label">4</div></div>
-        <div><div class="bs-fleet__col" aria-label="Destroyer, 3 cells"><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-ship bs-ship--v" data-ship="destroyer" data-length="3" style="grid-row: 1 / span 3"></div></div><div class="bs-fleet__label">3</div></div>
+        <div><div class="bs-fleet__col" aria-label="Cruiser, 3 cells"><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-ship bs-ship--v" data-ship="cruiser" data-length="3" style="grid-row: 1 / span 3"></div></div><div class="bs-fleet__label">3</div></div>
         <div><div class="bs-fleet__col" aria-label="Submarine, 3 cells"><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-ship bs-ship--v" data-ship="submarine" data-length="3" style="grid-row: 1 / span 3"></div></div><div class="bs-fleet__label">3</div></div>
-        <div><div class="bs-fleet__col" aria-label="Patrol Boat, 2 cells"><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-ship bs-ship--v" data-ship="patrol-boat" data-length="2" style="grid-row: 1 / span 2"></div></div><div class="bs-fleet__label">2</div></div>
+        <div><div class="bs-fleet__col" aria-label="Destroyer, 2 cells"><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-cell"></div><div class="bs-ship bs-ship--v" data-ship="destroyer" data-length="2" style="grid-row: 1 / span 2"></div></div><div class="bs-fleet__label">2</div></div>
       </div>
     </div>
   </div>
+
+  <h3>Fleet visuals</h3>
+  <p>Every ship also has a drawn top view (horizontal and vertical), a side profile and a sinking sequence, shipped with the frontend under <code>src/Frontend/public/ships/</code>. They are separate files, so this page stays self-contained: see the companion page <a href="fleet-visuals.html">fleet visuals</a> for all of them on boards.</p>
 </section>
 
 <!-- ============================================================ INSTRUMENTS -->

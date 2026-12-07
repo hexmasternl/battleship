@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battleship fleet visuals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quantico:wght@400;700&family=Courier+Prime:wght@400;700&family=Bitcount+Single:wght@200&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* ---- Base colours (verbatim from the brief, never edited) ---- */
+  --bs-color-bg-base: #011627;
+  --bs-color-primary-base: #00c0ff;
+  --bs-color-secondary-base: #2f87ff;
+  --bs-color-text-base: #b2c2d4;
+  --bs-color-text-dim-base: #7a8694;
+  --bs-color-danger-base: #ff2146;
+
+  /* ---- Primary scale (base at 500) ---- */
+  --bs-color-primary-50: #eef9ff;
+  --bs-color-primary-100: #d9f2ff;
+  --bs-color-primary-200: #b9e7ff;
+  --bs-color-primary-300: #92daff;
+  --bs-color-primary-400: #63cdff;
+  --bs-color-primary-500: var(--bs-color-primary-base);
+  --bs-color-primary-600: #0097c9;
+  --bs-color-primary-700: #00739a;
+  --bs-color-primary-800: #00516e;
+  --bs-color-primary-900: #003449;
+
+  /* ---- Secondary scale (base at 500) ---- */
+  --bs-color-secondary-50: #ecf4ff;
+  --bs-color-secondary-100: #d5e6ff;
+  --bs-color-secondary-200: #b2d1ff;
+  --bs-color-secondary-300: #8abaff;
+  --bs-color-secondary-400: #60a1ff;
+  --bs-color-secondary-500: var(--bs-color-secondary-base);
+  --bs-color-secondary-600: #266bcb;
+  --bs-color-secondary-700: #1e539d;
+  --bs-color-secondary-800: #163c72;
+  --bs-color-secondary-900: #0e294e;
+
+  /* ---- Danger scale (base at 500) ---- */
+  --bs-color-danger-50: #ffefee;
+  --bs-color-danger-100: #ffdbd9;
+  --bs-color-danger-200: #ffbcba;
+  --bs-color-danger-300: #ff9796;
+  --bs-color-danger-400: #ff6b70;
+  --bs-color-danger-500: var(--bs-color-danger-base);
+  --bs-color-danger-600: #ca2038;
+  --bs-color-danger-700: #9c1d2c;
+  --bs-color-danger-800: #701820;
+  --bs-color-danger-900: #4b1316;
+
+  /* ---- Text scale (base at 300) ---- */
+  --bs-color-text-50: #e9eef3;
+  --bs-color-text-100: #d6dfe9;
+  --bs-color-text-200: #c4d0de;
+  --bs-color-text-300: var(--bs-color-text-base);
+  --bs-color-text-400: #94a5b8;
+  --bs-color-text-500: #78899c;
+  --bs-color-text-600: #5c6e81;
+  --bs-color-text-700: #425468;
+  --bs-color-text-800: #293b4f;
+  --bs-color-text-900: #15273a;
+
+  /* ---- Surface scale (background at 0, each step lighter) ---- */
+  --bs-color-surface-0: var(--bs-color-bg-base);
+  --bs-color-surface-1: #041e32;
+  --bs-color-surface-2: #09273c;
+  --bs-color-surface-3: #103048;
+  --bs-color-surface-4: #163953;
+
+  /* ---- Derived status hues (rotated from primary and danger) ---- */
+  --bs-color-success-500: #5ecb7b;
+  --bs-color-success-800: #215630;
+  --bs-color-warning-500: #f1ad00;
+  --bs-color-warning-800: #664700;
+
+  /* ---- Semantic roles: always a var(), never a literal ---- */
+  --bs-color-bg: var(--bs-color-surface-0);
+  --bs-color-surface: var(--bs-color-surface-1);
+  --bs-color-surface-raised: var(--bs-color-surface-2);
+  --bs-color-surface-overlay: var(--bs-color-surface-3);
+  --bs-color-border: var(--bs-color-surface-4);
+  --bs-color-border-strong: var(--bs-color-text-700);
+  --bs-color-text: var(--bs-color-text-300);
+  --bs-color-text-strong: var(--bs-color-text-50);
+  --bs-color-text-dim: var(--bs-color-text-dim-base);
+  --bs-color-text-dim-raised: var(--bs-color-text-400);
+  --bs-color-text-on-accent: var(--bs-color-bg-base);
+  --bs-color-text-on-danger: var(--bs-color-text-50);
+  --bs-color-accent: var(--bs-color-primary-500);
+  --bs-color-accent-hover: var(--bs-color-primary-400);
+  --bs-color-accent-active: var(--bs-color-primary-300);
+  --bs-color-accent-subtle: var(--bs-color-primary-900);
+  --bs-color-secondary: var(--bs-color-secondary-500);
+  --bs-color-secondary-hover: var(--bs-color-secondary-400);
+  --bs-color-secondary-active: var(--bs-color-secondary-300);
+  --bs-color-secondary-subtle: var(--bs-color-secondary-900);
+  --bs-color-focus-ring: var(--bs-color-primary-300);
+  --bs-color-danger: var(--bs-color-danger-500);
+  --bs-color-danger-hover: var(--bs-color-danger-400);
+  --bs-color-danger-active: var(--bs-color-danger-700);
+  --bs-color-danger-surface: var(--bs-color-danger-900);
+  --bs-color-success: var(--bs-color-success-500);
+  --bs-color-success-surface: var(--bs-color-success-800);
+  --bs-color-warning: var(--bs-color-warning-500);
+  --bs-color-warning-surface: var(--bs-color-warning-800);
+
+  /* ---- Game roles ---- */
+  --bs-color-ocean: var(--bs-color-surface-1);
+  --bs-color-grid-line: var(--bs-color-primary-900);
+  --bs-color-coordinate: var(--bs-color-text-dim-base);
+  --bs-color-ship: var(--bs-color-secondary-700);
+  --bs-color-ship-edge: var(--bs-color-secondary-500);
+  --bs-color-placement-valid: var(--bs-color-primary-500);
+  --bs-color-placement-invalid: var(--bs-color-danger-500);
+  --bs-color-miss: var(--bs-color-text-dim-base);
+  --bs-color-hit: var(--bs-color-danger-500);
+  --bs-color-sunk: var(--bs-color-danger-700);
+
+  /* ---- Typography ---- */
+  --bs-font-heading: "Quantico", "Segoe UI", system-ui, sans-serif;
+  --bs-font-body: "Courier Prime", "Courier New", Courier, monospace;
+  --bs-font-panel: "Bitcount Single", "Courier New", Courier, monospace;
+  --bs-font-weight-regular: 400;
+  --bs-font-weight-bold: 700;
+  --bs-font-weight-panel: 200;
+  --bs-text-xs: 0.64rem;
+  --bs-text-sm: 0.8rem;
+  --bs-text-md: 1rem;
+  --bs-text-lg: 1.25rem;
+  --bs-text-xl: 1.5625rem;
+  --bs-text-2xl: clamp(1.6rem, 1.2rem + 2vw, 1.953rem);
+  --bs-text-3xl: clamp(1.9rem, 1.3rem + 3vw, 2.441rem);
+  --bs-leading-tight: 1.15;
+  --bs-leading-panel: 1.3;
+  --bs-leading-body: 1.6;
+  --bs-tracking-heading: 0.04em;
+  --bs-tracking-caps: 0.12em;
+
+  /* ---- Spacing (4px base) ---- */
+  --bs-space-1: 4px;
+  --bs-space-2: 8px;
+  --bs-space-3: 12px;
+  --bs-space-4: 16px;
+  --bs-space-5: 20px;
+  --bs-space-6: 24px;
+  --bs-space-7: 28px;
+  --bs-space-8: 32px;
+  --bs-space-9: 40px;
+  --bs-space-10: 48px;
+  --bs-space-11: 56px;
+  --bs-space-12: 64px;
+
+  /* ---- Radius ---- */
+  --bs-radius-sm: 4px;
+  --bs-radius-md: 8px;
+  --bs-radius-lg: 16px;
+  --bs-radius-full: 999px;
+
+  /* ---- Elevation shadows ---- */
+  --bs-shadow-1: 0 1px 2px rgb(0 0 0 / 0.5);
+  --bs-shadow-2: 0 4px 12px rgb(0 0 0 / 0.45), 0 1px 3px rgb(0 0 0 / 0.4);
+  --bs-shadow-3: 0 12px 32px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.4);
+
+  /* ---- Glows (tight inner layer at 500, soft outer layer at 400) ---- */
+  --bs-glow-primary: 0 0 4px color-mix(in srgb, var(--bs-color-primary-500) 60%, transparent), 0 0 18px color-mix(in srgb, var(--bs-color-primary-400) 35%, transparent);
+  --bs-glow-secondary: 0 0 4px color-mix(in srgb, var(--bs-color-secondary-500) 60%, transparent), 0 0 18px color-mix(in srgb, var(--bs-color-secondary-400) 35%, transparent);
+  --bs-glow-danger: 0 0 4px color-mix(in srgb, var(--bs-color-danger-500) 60%, transparent), 0 0 18px color-mix(in srgb, var(--bs-color-danger-400) 35%, transparent);
+  --bs-glow-text-primary: 0 0 6px color-mix(in srgb, var(--bs-color-primary-400) 55%, transparent);
+  --bs-glow-text-danger: 0 0 6px color-mix(in srgb, var(--bs-color-danger-400) 55%, transparent);
+
+  /* ---- Motion ---- */
+  --bs-duration-fast: 120ms;
+  --bs-duration-base: 200ms;
+  --bs-duration-slow: 400ms;
+  --bs-duration-sweep: 4s;
+  --bs-duration-ping: 2.4s;
+  --bs-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --bs-ease-emphasised: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --bs-ease-linear: linear;
+
+  /* ---- Breakpoints (reference values: media queries repeat them literally) ---- */
+  --bs-bp-sm: 480px;
+  --bs-bp-md: 768px;
+  --bs-bp-lg: 1024px;
+  --bs-bp-xl: 1280px;
+
+  /* ---- Layout ---- */
+  --bs-gutter: var(--bs-space-4);
+  --bs-container: 1200px;
+  --bs-focus-width: 2px;
+  --bs-focus-offset: 2px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bs-color-bg); }
+body {
+  margin: 0; color: var(--bs-color-text); background: var(--bs-color-bg);
+  font: var(--bs-font-weight-regular) var(--bs-text-md)/var(--bs-leading-body) var(--bs-font-body);
+  overflow-x: hidden;
+}
+h1, h2, h3, h4 {
+  font-family: var(--bs-font-heading); font-weight: var(--bs-font-weight-bold); color: var(--bs-color-text-strong);
+  text-transform: uppercase; letter-spacing: var(--bs-tracking-heading); line-height: var(--bs-leading-tight); margin: 0;
+}
+h1 { font-size: var(--bs-text-3xl); }
+h2 { font-size: var(--bs-text-2xl); }
+h3 { font-size: var(--bs-text-xl); }
+h4 { font-size: var(--bs-text-lg); }
+p { margin: 0; }
+a { color: var(--bs-color-accent); }
+code { font-family: var(--bs-font-body); color: var(--bs-color-primary-300); font-size: .92em; }
+:focus-visible { outline: var(--bs-focus-width) solid var(--bs-color-focus-ring); outline-offset: var(--bs-focus-offset); }
+
+.topbar {
+  position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bs-color-surface) 92%, transparent);
+  backdrop-filter: blur(6px); border-bottom: 1px solid var(--bs-color-border); box-shadow: var(--bs-shadow-3);
+}
+.topbar__inner { max-width: var(--bs-container); margin: 0 auto; padding: var(--bs-space-3) var(--bs-gutter); display: flex; gap: var(--bs-space-4); align-items: center; justify-content: space-between; }
+.topbar__brand { font-family: var(--bs-font-heading); font-weight: 700; letter-spacing: var(--bs-tracking-caps); text-transform: uppercase; color: var(--bs-color-text-strong); font-size: var(--bs-text-sm); }
+.topbar__brand span { color: var(--bs-color-accent); text-shadow: var(--bs-glow-text-primary); }
+.topbar nav { display: none; gap: var(--bs-space-4); }
+.topbar nav a { font-family: var(--bs-font-heading); text-transform: uppercase; letter-spacing: var(--bs-tracking-caps); font-size: var(--bs-text-xs); text-decoration: none; color: var(--bs-color-text-dim); }
+.topbar nav a:hover { color: var(--bs-color-accent); }
+@media (min-width: 768px) { .topbar nav { display: flex; } }
+
+main { max-width: var(--bs-container); margin: 0 auto; padding: var(--bs-space-8) var(--bs-gutter) var(--bs-space-12); display: grid; gap: var(--bs-space-12); }
+section { display: grid; gap: var(--bs-space-6); min-width: 0; }
+.eyebrow { font-family: var(--bs-font-heading); text-transform: uppercase; letter-spacing: var(--bs-tracking-caps); font-size: var(--bs-text-xs); color: var(--bs-color-accent); }
+.lead { font-size: var(--bs-text-md); max-width: 68ch; }
+.dim { color: var(--bs-color-text-dim); }
+
+.bs-panel { background: var(--bs-color-surface); border: 1px solid var(--bs-color-border); border-top: 2px solid var(--bs-color-accent); border-radius: var(--bs-radius-lg); padding: var(--bs-space-6); }
+.bs-panel--info p { font-family: var(--bs-font-panel); font-weight: var(--bs-font-weight-panel); line-height: var(--bs-leading-panel); font-size: var(--bs-text-lg); color: var(--bs-color-accent); text-shadow: var(--bs-glow-text-primary); }
+
+.bs-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--bs-space-2); min-height: 44px;
+  padding: var(--bs-space-3) var(--bs-space-5); border-radius: var(--bs-radius-md); border: 1px solid transparent; cursor: pointer;
+  font-family: var(--bs-font-heading); font-size: var(--bs-text-md); text-transform: uppercase; letter-spacing: var(--bs-tracking-heading);
+  transition: background-color var(--bs-duration-fast) var(--bs-ease-standard), box-shadow var(--bs-duration-fast) var(--bs-ease-standard), color var(--bs-duration-fast) var(--bs-ease-standard), border-color var(--bs-duration-fast) var(--bs-ease-standard);
+}
+.bs-btn--primary { background: var(--bs-color-accent); color: var(--bs-color-text-on-accent); }
+.bs-btn--primary:hover { background: var(--bs-color-accent-hover); box-shadow: var(--bs-glow-primary); }
+.bs-btn--primary:active { background: var(--bs-color-accent-active); box-shadow: var(--bs-glow-primary); }
+.bs-btn--ghost { background: transparent; border-color: var(--bs-color-border-strong); color: var(--bs-color-text); }
+.bs-btn--ghost:hover { border-color: var(--bs-color-accent); color: var(--bs-color-accent); }
+.bs-btn--ghost:active { background: var(--bs-color-accent-subtle); color: var(--bs-color-accent); }
+.bs-btn--sm { min-height: 36px; padding: var(--bs-space-2) var(--bs-space-4); font-size: var(--bs-text-sm); }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--bs-space-3); }
+
+.chip { display: inline-block; font-family: var(--bs-font-heading); font-size: var(--bs-text-xs); text-transform: uppercase; letter-spacing: var(--bs-tracking-caps); padding: 2px var(--bs-space-2); border-radius: var(--bs-radius-sm); background: var(--bs-color-accent-subtle); color: var(--bs-color-primary-300); }
+
+/* ---------- fleet ---------- */
+.ship-card { background: var(--bs-color-surface); border: 1px solid var(--bs-color-border); border-radius: var(--bs-radius-lg); padding: var(--bs-space-5); display: grid; gap: var(--bs-space-5); box-shadow: var(--bs-shadow-2); min-width: 0; }
+.ship-card__head { display: flex; flex-wrap: wrap; gap: var(--bs-space-3); align-items: baseline; justify-content: space-between; }
+.ship-card__head h3 { display: flex; gap: var(--bs-space-3); align-items: baseline; }
+.views { display: grid; gap: var(--bs-space-4); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 768px) { .views { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .view--top { grid-column: 1 / -1; } }
+@media (min-width: 1024px) { .views { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) minmax(0, 1fr); } .view--top { grid-column: auto; } }
+.view { background: var(--bs-color-surface-raised); border-radius: var(--bs-radius-md); padding: var(--bs-space-3); display: grid; gap: var(--bs-space-3); align-content: start; min-width: 0; }
+.view__label { display: flex; justify-content: space-between; align-items: center; gap: var(--bs-space-2); font-family: var(--bs-font-heading); text-transform: uppercase; letter-spacing: var(--bs-tracking-caps); font-size: var(--bs-text-xs); color: var(--bs-color-text-dim-raised); min-height: 36px; }
+.view img.scene { width: 100%; height: auto; display: block; border-radius: var(--bs-radius-sm); aspect-ratio: 2 / 1; background: var(--bs-color-surface); }
+.view--top .stage { display: grid; place-items: center; min-height: 160px; gap: var(--bs-space-4); grid-template-columns: auto auto; justify-content: center; align-items: center; }
+.strip { --cell: clamp(34px, 9vw, 52px); display: grid; grid-auto-flow: column; grid-auto-columns: var(--cell); grid-template-rows: var(--cell); gap: 1px; background: var(--bs-color-grid-line); border: 1px solid var(--bs-color-border); border-radius: var(--bs-radius-sm); position: relative; }
+.strip--v { grid-auto-flow: row; grid-template-rows: none; grid-auto-rows: calc(var(--cell) * .62); grid-template-columns: calc(var(--cell) * .62); }
+.strip i { background: var(--bs-color-ocean); }
+.strip img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.replay { white-space: nowrap; }
+
+/* ---------- boards ---------- */
+.board-wrap { display: grid; gap: var(--bs-space-6); align-items: start; }
+@media (min-width: 768px) { .board-wrap { grid-template-columns: minmax(0, 520px) minmax(0, 1fr); } }
+.bs-board {
+  display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 1px; width: 100%; max-width: 520px;
+  background: var(--bs-color-grid-line); border: 1px solid var(--bs-color-border); border-radius: var(--bs-radius-md); overflow: hidden; position: relative;
+}
+.bs-board > * { aspect-ratio: 1; min-width: 0; }
+.bs-board__coord { display: grid; place-items: center; background: var(--bs-color-bg); color: var(--bs-color-coordinate); font: var(--bs-text-xs) var(--bs-font-body); text-transform: uppercase; }
+.cell { background: var(--bs-color-ocean); border: 0; padding: 0; margin: 0; position: relative; display: grid; place-items: center; color: var(--bs-color-text-strong); font: 700 var(--bs-text-sm) var(--bs-font-heading); }
+button.cell { cursor: crosshair; }
+button.cell:hover:not(.is-hit):not(.is-miss) { background: var(--bs-color-surface-3); }
+.cell.is-miss::after { content: ""; width: 34%; aspect-ratio: 1; border-radius: var(--bs-radius-full); border: 2px solid var(--bs-color-miss); }
+.cell.is-hit { background: var(--bs-color-hit); box-shadow: var(--bs-glow-danger); z-index: 1; animation: land var(--bs-duration-base) var(--bs-ease-emphasised); }
+.cell.is-hit::after { content: "✕"; }
+@keyframes land { from { transform: scale(1.3); } to { transform: scale(1); } }
+.ship { pointer-events: none; position: relative; z-index: 3; aspect-ratio: auto !important; }
+.ship img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ship.is-valid img { filter: drop-shadow(0 0 2px var(--bs-color-placement-valid)) drop-shadow(0 0 7px color-mix(in srgb, var(--bs-color-primary-400) 60%, transparent)); }
+.ship.is-invalid img { filter: drop-shadow(0 0 2px var(--bs-color-placement-invalid)) drop-shadow(0 0 7px color-mix(in srgb, var(--bs-color-danger-400) 60%, transparent)); }
+.ship.is-invalid::after, .ship.is-sunk::after {
+  content: ""; position: absolute; inset: 22% 3%; border-radius: var(--bs-radius-full);
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--bs-color-danger-500) 55%, transparent) 0 3px, transparent 3px 7px);
+}
+.ship--v.is-invalid::after, .ship--v.is-sunk::after { inset: 3% 22%; }
+.ship.is-placed img { animation: placed var(--bs-duration-slow) var(--bs-ease-emphasised); }
+@keyframes placed { from { filter: drop-shadow(0 0 3px var(--bs-color-secondary-500)) drop-shadow(0 0 12px var(--bs-color-secondary-400)); transform: scale(1.06); } to { filter: none; transform: scale(1); } }
+.ship.is-sunk img { filter: saturate(.25) brightness(.65) sepia(.6) hue-rotate(-30deg); }
+.ship.is-dragging { opacity: .95; }
+
+.states { display: grid; gap: var(--bs-space-4); }
+.state { display: grid; gap: var(--bs-space-2); }
+.state__strip { --cell: 40px; display: grid; grid-template-columns: repeat(5, var(--cell)); grid-template-rows: var(--cell); gap: 1px; background: var(--bs-color-grid-line); border: 1px solid var(--bs-color-border); border-radius: var(--bs-radius-sm); width: max-content; max-width: 100%; }
+.state__strip i { background: var(--bs-color-ocean); }
+.state__strip .ship { grid-row: 1; }
+.state__label { font-size: var(--bs-text-sm); }
+.state__label b { font-family: var(--bs-font-heading); text-transform: uppercase; letter-spacing: var(--bs-tracking-caps); font-size: var(--bs-text-xs); color: var(--bs-color-text-strong); margin-right: var(--bs-space-2); }
+
+/* ---------- battle ---------- */
+.side { display: grid; gap: var(--bs-space-4); min-width: 0; }
+.sink-stage { background: var(--bs-color-surface); border: 1px solid var(--bs-color-border); border-radius: var(--bs-radius-lg); overflow: hidden; position: relative; }
+.sink-stage img { width: 100%; height: auto; aspect-ratio: 2 / 1; display: block; }
+.sink-stage__empty { aspect-ratio: 2 / 1; display: grid; place-items: center; text-align: center; padding: var(--bs-space-6); color: var(--bs-color-text-dim); }
+.sink-stage__caption { position: absolute; left: var(--bs-space-4); top: var(--bs-space-3); font-family: var(--bs-font-heading); font-weight: 700; text-transform: uppercase; letter-spacing: var(--bs-tracking-caps); color: var(--bs-color-danger); text-shadow: var(--bs-glow-text-danger); font-size: var(--bs-text-lg); }
+.fleet-status { display: grid; gap: var(--bs-space-2); list-style: none; margin: 0; padding: 0; }
+.fleet-status li { display: grid; grid-template-columns: 96px 1fr auto; gap: var(--bs-space-3); align-items: center; padding: var(--bs-space-2) var(--bs-space-3); border-radius: var(--bs-radius-sm); background: var(--bs-color-surface); border: 1px solid var(--bs-color-border); font-size: var(--bs-text-sm); }
+.fleet-status img { height: 20px; width: auto; max-width: 96px; }
+.fleet-status .hits { font-family: var(--bs-font-body); color: var(--bs-color-text-dim); }
+.fleet-status li.is-sunk { border-color: var(--bs-color-danger-700); }
+.fleet-status li.is-sunk img { filter: saturate(.25) brightness(.65) sepia(.6) hue-rotate(-30deg); }
+.fleet-status li.is-sunk .name { text-decoration: line-through; color: var(--bs-color-text-dim); }
+.fleet-status li.is-sunk .hits { color: var(--bs-color-danger); }
+
+.bs-status { font-family: var(--bs-font-body); border-radius: var(--bs-radius-sm); padding: var(--bs-space-3) var(--bs-space-4); border-left: 3px solid; display: flex; gap: var(--bs-space-3); align-items: baseline; font-size: var(--bs-text-sm); }
+.bs-status::before { font-weight: 700; }
+.bs-status--info { background: var(--bs-color-accent-subtle); border-color: var(--bs-color-accent); }
+.bs-status--info::before { content: "ⓘ"; color: var(--bs-color-accent); }
+.bs-status--danger { background: var(--bs-color-danger-surface); border-color: var(--bs-color-danger); }
+.bs-status--danger::before { content: "⊗"; color: var(--bs-color-danger); }
+.bs-status--success { background: var(--bs-color-success-surface); border-color: var(--bs-color-success); }
+.bs-status--success::before { content: "✓"; color: var(--bs-color-success); }
+
+/* ---------- files ---------- */
+.table-wrap { overflow-x: auto; border: 1px solid var(--bs-color-border); border-radius: var(--bs-radius-md); }
+table { border-collapse: collapse; width: 100%; font-size: var(--bs-text-sm); }
+th, td { text-align: left; padding: var(--bs-space-2) var(--bs-space-3); border-bottom: 1px solid var(--bs-color-border); vertical-align: top; }
+th { font-family: var(--bs-font-heading); text-transform: uppercase; letter-spacing: var(--bs-tracking-caps); font-size: var(--bs-text-xs); color: var(--bs-color-text-dim); background: var(--bs-color-surface); }
+tr:last-child td { border-bottom: 0; }
+pre { margin: 0; background: var(--bs-color-surface); border: 1px solid var(--bs-color-border); border-radius: var(--bs-radius-md); padding: var(--bs-space-4); overflow-x: auto; font-size: var(--bs-text-sm); color: var(--bs-color-text); }
+.notes { display: grid; gap: var(--bs-space-3); padding-left: var(--bs-space-5); margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: var(--bs-duration-fast) !important; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__inner">
+    <div class="topbar__brand">Battleship <span>/</span> Fleet visuals</div>
+    <nav aria-label="Sections"><a href="#fleet">Fleet</a><a href="#placement">Placement</a><a href="#battle">Battle</a><a href="#files">Files</a></nav>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="intro-title">
+    <div class="eyebrow">Design system · game elements</div>
+    <h1 id="intro-title">Fleet visuals</h1>
+    <div class="bs-panel bs-panel--info"><p>Five hulls, three views each. A top-down silhouette for placing, a profile for the bridge, and a sinking sequence for when a ship's last cell is hit.</p></div>
+    <p class="lead">Top views keep the exact footprint of each ship (2, 3, 3, 4 and 5 cells by 1), so they drop into the board in place of the current bars. Every colour comes from the design-system tokens, with the token values as fallbacks.</p>
+  </section>
+
+  <section id="fleet" aria-labelledby="fleet-title">
+    <div class="eyebrow">01</div>
+    <h2 id="fleet-title">The fleet</h2>
+    <div id="fleet-list" style="display:grid;gap:var(--bs-space-6)"></div>
+  </section>
+
+  <section id="placement" aria-labelledby="placement-title">
+    <div class="eyebrow">02</div>
+    <h2 id="placement-title">Placement</h2>
+    <p class="lead">The top views on a 12 × 12 board. Horizontal ships use <code>ships/top/&lt;ship&gt;.svg</code> (bow right), vertical ones <code>ships/top/&lt;ship&gt;-v.svg</code> (bow down). The placement states only add CSS filters, so they work on the image as-is.</p>
+    <div class="board-wrap">
+      <div class="bs-board" id="place-board" aria-label="Placement board with the full fleet placed"></div>
+      <div class="states" id="states"></div>
+    </div>
+  </section>
+
+  <section id="battle" aria-labelledby="battle-title">
+    <div class="eyebrow">03</div>
+    <h2 id="battle-title">Battle: sink them</h2>
+    <p class="lead">Fire at the enemy board. When every cell of a ship is hit, the ship is revealed and its sinking animation plays.</p>
+    <div class="board-wrap">
+      <div class="bs-board" id="battle-board" aria-label="Enemy board"></div>
+      <div class="side">
+        <div class="sink-stage" id="sink-stage"><div class="sink-stage__empty">No ship sunk yet.<br>Pick a cell on the enemy board.</div></div>
+        <div class="bs-status bs-status--info" id="battle-status" role="status" aria-live="polite">Awaiting orders. Enemy fleet: 5 ships, 17 cells.</div>
+        <ul class="fleet-status" id="fleet-status"></ul>
+        <div class="btn-row">
+          <button class="bs-btn bs-btn--primary bs-btn--sm" id="sink-next" type="button">Sink next ship</button>
+          <button class="bs-btn bs-btn--ghost bs-btn--sm" id="reset" type="button">New game</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="files" aria-labelledby="files-title">
+    <div class="eyebrow">04</div>
+    <h2 id="files-title">Using the files</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>File</th><th>Size</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td><code>ships/top/&lt;ship&gt;.svg</code></td><td>viewBox <code>L·100 × 100</code></td><td>Placement and own-board view, bow to the right. One cell is 100 units.</td></tr>
+        <tr><td><code>ships/top/&lt;ship&gt;-v.svg</code></td><td>viewBox <code>100 × L·100</code></td><td>The same ship turned 90° for vertical placement, bow down.</td></tr>
+        <tr><td><code>ships/side/&lt;ship&gt;.svg</code></td><td>viewBox <code>800 × 400</code></td><td>Profile at night with a slow loop: bob, radar, waves.</td></tr>
+        <tr><td><code>ships/sink/&lt;ship&gt;.svg</code></td><td>viewBox <code>800 × 400</code></td><td>Plays once on load: hit, fire, sinking, then debris. 7 to 11 s.</td></tr>
+      </tbody>
+    </table></div>
+<pre><code>&lt;!-- placement: span the ship's cells, the image fills them --&gt;
+&lt;div class="ship is-valid" style="grid-column: 3 / span 4; grid-row: 5"&gt;
+  &lt;img src="ships/top/battleship.svg" alt="Battleship"&gt;
+&lt;/div&gt;
+
+// sinking: (re)start the animation by loading the file again
+img.src = `ships/sink/${ship}.svg?run=${Date.now()}`;</code></pre>
+    <ul class="notes">
+      <li>Loaded with <code>&lt;img&gt;</code>, the SVGs use the design-system values. Inlined in the page, they follow the <code>--bs-color-*</code> tokens, because every fill is <code>var(--bs-color-…, fallback)</code>. All ids and classes are prefixed per ship and view, so all 20 files can be inlined together.</li>
+      <li>Under <code>prefers-reduced-motion: reduce</code> every loop stops. The sinking file then shows a still frame of the ship half under water and on fire, so the sinking is still communicated without motion.</li>
+      <li>Hit, sunk, valid and invalid are never shown by colour alone: the board keeps its cross glyph and hatch patterns on top of the visuals.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+const SHIPS = [{"key":"destroyer","name":"Destroyer","len":2},{"key":"submarine","name":"Submarine","len":3},{"key":"cruiser","name":"Cruiser","len":3},{"key":"battleship","name":"Battleship","len":4},{"key":"carrier","name":"Carrier","len":5}];
+const LETTERS = "ABCDEFGHIJKL";
+const byKey = Object.fromEntries(SHIPS.map(s => [s.key, s]));
+const topSrc = (key, v) => `../src/Frontend/public/ships/top/${key}${v ? "-v" : ""}.svg`;
+
+/* ---------- fleet cards ---------- */
+const list = document.getElementById("fleet-list");
+for (const s of SHIPS) {
+  const card = document.createElement("article");
+  card.className = "ship-card";
+  card.innerHTML = `
+    <div class="ship-card__head"><h3>${s.name} <span class="chip">${s.len} × 1</span></h3><span class="dim">${s.key}</span></div>
+    <div class="views">
+      <div class="view view--top">
+        <div class="view__label">Placement · top</div>
+        <div class="stage">
+          <div class="strip" aria-hidden="true">${"<i></i>".repeat(s.len)}<img src="${topSrc(s.key)}" alt=""></div>
+          <div class="strip strip--v" aria-hidden="true">${"<i></i>".repeat(s.len)}<img src="${topSrc(s.key, true)}" alt=""></div>
+        </div>
+      </div>
+      <div class="view">
+        <div class="view__label">Profile · side</div>
+        <img class="scene" src="../src/Frontend/public/ships/side/${s.key}.svg" alt="${s.name} seen from the side" loading="lazy">
+      </div>
+      <div class="view">
+        <div class="view__label">Sunk · animation <button class="bs-btn bs-btn--ghost bs-btn--sm replay" type="button" data-key="${s.key}">Replay</button></div>
+        <img class="scene sink" data-key="${s.key}" src="../src/Frontend/public/ships/side/${s.key}.svg" alt="${s.name} sinking">
+      </div>
+    </div>`;
+  list.append(card);
+}
+const playSink = (img, key) => { img.src = `../src/Frontend/public/ships/sink/${key}.svg?run=${Date.now()}`; };
+const io = new IntersectionObserver(entries => {
+  for (const e of entries) if (e.isIntersecting) { playSink(e.target, e.target.dataset.key); io.unobserve(e.target); }
+}, { threshold: 0.4 });
+document.querySelectorAll("img.sink").forEach(img => io.observe(img));
+list.addEventListener("click", e => {
+  const b = e.target.closest(".replay"); if (!b) return;
+  playSink(list.querySelector(`img.sink[data-key="${b.dataset.key}"]`), b.dataset.key);
+});
+
+/* ---------- boards ---------- */
+function buildBoard(el, interactive) {
+  el.append(Object.assign(document.createElement("div"), { className: "bs-board__coord" }));
+  for (const L of LETTERS) el.append(Object.assign(document.createElement("div"), { className: "bs-board__coord", textContent: L }));
+  for (let r = 1; r <= 12; r++) {
+    el.append(Object.assign(document.createElement("div"), { className: "bs-board__coord", textContent: r }));
+    for (let c = 1; c <= 12; c++) {
+      const cell = document.createElement(interactive ? "button" : "div");
+      cell.className = "cell";
+      cell.style.gridColumn = c + 1; cell.style.gridRow = r + 1;
+      cell.dataset.r = r; cell.dataset.c = c;
+      if (interactive) { cell.type = "button"; cell.setAttribute("aria-label", `${LETTERS[c - 1]}${r}`); }
+      el.append(cell);
+    }
+  }
+}
+function shipEl(p, cls = "") {
+  const s = byKey[p.key];
+  const d = document.createElement("div");
+  d.className = `ship ${p.v ? "ship--v" : ""} ${cls}`;
+  d.style.gridColumn = p.v ? `${p.c + 1}` : `${p.c + 1} / span ${s.len}`;
+  d.style.gridRow = p.v ? `${p.r + 1} / span ${s.len}` : `${p.r + 1}`;
+  d.innerHTML = `<img src="${topSrc(p.key, p.v)}" alt="${s.name}${p.v ? ", vertical" : ""}">`;
+  return d;
+}
+
+const placeBoard = document.getElementById("place-board");
+buildBoard(placeBoard, false);
+[
+  { key: "carrier", r: 2, c: 2, v: false }, { key: "battleship", r: 4, c: 10, v: true },
+  { key: "cruiser", r: 10, c: 3, v: false }, { key: "submarine", r: 6, c: 3, v: false },
+  { key: "destroyer", r: 9, c: 8, v: true },
+].forEach(p => placeBoard.append(shipEl(p)));
+
+const states = document.getElementById("states");
+[["is-valid", "Valid", "Legal position while dragging: accent outline glow."],
+ ["is-invalid", "Invalid", "Overlap or off the board: danger glow plus hatch."],
+ ["is-placed", "Placed", "Committed: a short secondary glow, then rest."],
+ ["is-sunk", "Sunk", "Revealed after the last hit: desaturated, red hatch."]].forEach(([cls, name, text]) => {
+  const w = document.createElement("div"); w.className = "state";
+  w.innerHTML = `<div class="state__label"><b>${name}</b>${text}</div><div class="state__strip">${"<i></i>".repeat(5)}</div>`;
+  const strip = w.querySelector(".state__strip");
+  const sh = shipEl({ key: "battleship", r: 0, c: 0, v: false }, cls);
+  sh.style.gridColumn = "1 / span 4"; sh.style.gridRow = "1";
+  strip.append(sh); states.append(w);
+});
+setInterval(() => document.querySelectorAll(".states .ship.is-placed").forEach(s => { s.classList.remove("is-placed"); void s.offsetWidth; s.classList.add("is-placed"); }), 2400);
+
+/* ---------- battle ---------- */
+const ENEMY = [
+  { key: "carrier", r: 11, c: 6, v: false }, { key: "battleship", r: 2, c: 2, v: true },
+  { key: "cruiser", r: 3, c: 7, v: false }, { key: "submarine", r: 7, c: 9, v: true },
+  { key: "destroyer", r: 8, c: 3, v: false },
+];
+const battle = document.getElementById("battle-board");
+const statusEl = document.getElementById("battle-status");
+const stage = document.getElementById("sink-stage");
+const fleetStatus = document.getElementById("fleet-status");
+let game;
+const cellsOf = p => [...Array(byKey[p.key].len)].map((_, i) => p.v ? [p.r + i, p.c] : [p.r, p.c + i]);
+function setStatus(kind, text) { statusEl.className = `bs-status bs-status--${kind}`; statusEl.textContent = text; }
+function renderFleet() {
+  fleetStatus.innerHTML = ENEMY.map(p => {
+    const s = byKey[p.key], h = game.hits[p.key], sunk = h === s.len;
+    return `<li class="${sunk ? "is-sunk" : ""}"><img src="${topSrc(p.key)}" alt=""><span class="name">${s.name}</span><span class="hits">${sunk ? "SUNK" : `${h}/${s.len}`}</span></li>`;
+  }).join("");
+}
+function newGame() {
+  battle.innerHTML = ""; buildBoard(battle, true);
+  game = { hits: Object.fromEntries(ENEMY.map(p => [p.key, 0])), at: new Map(), busy: false };
+  for (const p of ENEMY) for (const [r, c] of cellsOf(p)) game.at.set(`${r},${c}`, p);
+  stage.innerHTML = `<div class="sink-stage__empty">No ship sunk yet.<br>Pick a cell on the enemy board.</div>`;
+  setStatus("info", "Awaiting orders. Enemy fleet: 5 ships, 17 cells.");
+  renderFleet();
+}
+function fire(cell) {
+  if (cell.classList.contains("is-hit") || cell.classList.contains("is-miss")) return;
+  const r = +cell.dataset.r, c = +cell.dataset.c, coord = `${LETTERS[c - 1]}${r}`;
+  const p = game.at.get(`${r},${c}`);
+  cell.disabled = true;
+  if (!p) { cell.classList.add("is-miss"); cell.setAttribute("aria-label", `${coord}, miss`); setStatus("info", `${coord}: miss.`); return; }
+  cell.classList.add("is-hit"); cell.setAttribute("aria-label", `${coord}, hit`);
+  const s = byKey[p.key];
+  game.hits[p.key]++;
+  if (game.hits[p.key] < s.len) { setStatus("danger", `${coord}: hit.`); renderFleet(); return; }
+  battle.append(shipEl(p, "is-sunk"));
+  stage.innerHTML = `<img alt="${s.name} sinking"><div class="sink-stage__caption">${s.name} sunk</div>`;
+  stage.querySelector("img").src = `../src/Frontend/public/ships/sink/${p.key}.svg?run=${Date.now()}`;
+  const left = ENEMY.filter(e => game.hits[e.key] < byKey[e.key].len).length;
+  setStatus(left ? "danger" : "success", left ? `${coord}: hit. ${s.name} sunk. ${left} ship${left > 1 ? "s" : ""} left.` : `${coord}: ${s.name} sunk. Enemy fleet destroyed.`);
+  renderFleet();
+}
+battle.addEventListener("click", e => { const cell = e.target.closest("button.cell"); if (cell && !game.busy) fire(cell); });
+document.getElementById("sink-next").addEventListener("click", async () => {
+  if (game.busy) return;
+  const p = ENEMY.find(e => game.hits[e.key] < byKey[e.key].len); if (!p) return;
+  game.busy = true;
+  for (const [r, c] of cellsOf(p)) {
+    const cell = battle.querySelector(`button.cell[data-r="${r}"][data-c="${c}"]`);
+    if (!cell.classList.contains("is-hit")) { fire(cell); await new Promise(res => setTimeout(res, 220)); }
+  }
+  game.busy = false;
+});
+document.getElementById("reset").addEventListener("click", newGame);
+newGame();
+</script>
+</body>
+</html>
