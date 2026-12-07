@@ -76,7 +76,7 @@ or installing the tools yourself. Both end with the same `aspire run`.
 ### Option A: dev container (recommended)
 
 The dev container in [`.devcontainer/`](.devcontainer/devcontainer.json) is a Linux container with
-every tool already in it: .NET 10, the Aspire CLI, its own Docker engine, the Dapr CLI with
+every tool already in it: .NET 11, the Aspire CLI, its own Docker engine, the Dapr CLI with
 `dapr init` done, Node.js, the GitHub CLI, the OpenSpec CLI, the Azure CLI with Bicep, PowerShell
 and Playwright. Your machine only needs **Docker**, **VS Code** and **Git**. Nothing else is
 installed on it, not even .NET.
@@ -778,7 +778,7 @@ stays in sync through implementation and archive.
 **AI-assisted, on both sides.** The repository is set up for Claude Code and GitHub Copilot
 alike. Skills, prompts and agents are mirrored between `.claude/` and `.github/`:
 
-- coding standards: .NET 10, Minimal APIs, CQRS, vertical slices, xUnit/Moq/Bogus
+- coding standards: .NET 11, Minimal APIs, CQRS, vertical slices, xUnit/Moq/Bogus
 - Aspire workflows
 - the gateway route table (`yarp-gateway-routes`)
 - an Angular frontend agent

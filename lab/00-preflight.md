@@ -21,7 +21,7 @@ Both, with the script as the source of truth and the agent prompt as a convenien
 
 Supplied as `lab/preflight/preflight.sh` (macOS, Linux) and `lab/preflight/preflight.ps1` (Windows).
 
-1. **.NET SDK:** a 10.x SDK is installed.
+1. **.NET SDK:** an 11.x SDK is installed.
 2. **Aspire CLI:** installed and at the pinned version.
 3. **`aspire doctor`:** container runtime running, Aspire orchestrator healthy, HTTPS development certificate trusted.
    The script reads `aspire doctor --format Json` instead of repeating these checks.

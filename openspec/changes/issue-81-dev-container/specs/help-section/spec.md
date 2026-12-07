@@ -4,7 +4,7 @@
 
 ### Requirement: The prerequisites topic lists what a developer needs
 The prerequisites topic SHALL name the tools needed to run the demo locally:
-- the .NET 10 SDK (C#)
+- the .NET 11 SDK (C#)
 - Docker Desktop or another container runtime
 - the Dapr CLI, plus the one-time `dapr init`
 - Node.js with npm
@@ -16,7 +16,7 @@ It SHALL also explain the dev container as the alternative to installing these t
 
 #### Scenario: Tools listed
 - **WHEN** the prerequisites topic renders
-- **THEN** it names the .NET 10 SDK, Docker, the Dapr CLI with `dapr init`, Node.js with npm and the Aspire CLI, and shows the command that starts the AppHost
+- **THEN** it names the .NET 11 SDK, Docker, the Dapr CLI with `dapr init`, Node.js with npm and the Aspire CLI, and shows the command that starts the AppHost
 
 #### Scenario: Dev container explained
 - **WHEN** the prerequisites topic renders

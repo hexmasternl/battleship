@@ -14,7 +14,7 @@ The repository has a dev container in `.devcontainer/`: a Linux container that b
 
 | Tool | Notes |
 |---|---|
-| .NET 10 SDK, Aspire CLI | The Aspire VS Code extension is installed too. |
+| .NET 11 SDK, Aspire CLI | The Aspire VS Code extension is installed too. |
 | Docker | Its own engine inside the container (Docker-in-Docker), so RabbitMQ, Azurite and the Dapr containers run there and answer on `localhost`, as on a developer machine. |
 | Dapr CLI | `dapr init` has run. The unused Redis and Zipkin containers it starts are stopped. |
 | Node.js 24 with npm | The npm version from `src/Frontend/package.json`. Frontend packages are installed. |

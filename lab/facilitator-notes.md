@@ -23,7 +23,7 @@ Attendees have 1 to 2 hours, so setup must not eat the session.
 
 ## Attendee prerequisites
 
-Git, an editor, .NET 10 SDK, the pinned Aspire CLI, a container runtime, Node/npm for the Angular frontend, and the Dapr CLI with `dapr init` (the AppHost refuses to start without it).
+Git, an editor, .NET 11 SDK, the pinned Aspire CLI, a container runtime, Node/npm for the Angular frontend, and the Dapr CLI with `dapr init` (the AppHost refuses to start without it).
 Attendees install Dapr but do not need to learn it before lab 08.
 A coding agent with MCP support (Claude Code, GitHub Copilot in VS Code, or similar) is strongly recommended; every lab also has a manual route.
 No cloud subscription is needed.

@@ -102,6 +102,6 @@ The deck uses the Battleship design system ([`../docs/design-system.md`](../docs
 - The preflight script (`lab/preflight/`) and the checkpoint branches do not exist yet; the closing slide points at `lab/00-preflight.md`.
 - Code on the slides is simplified from the repository and is not compiled.
   Re-check it against the workshop baseline, and the CLI commands on slide 18 against the pinned Aspire CLI (checked against 17.0.0).
-- The lab documents still mention .NET 10 and Aspire 13.6, while `development` is on .NET 11 and Aspire 17; the slides avoid version numbers.
+- The lab documents still mention Aspire 13.6, while `development` is on Aspire 17; the slides avoid version numbers.
 - Add screenshots of the resource graph and a fire-shot trace as a backup for the dashboard demo.
 - Rehearse and time the deck; 30 minutes with a live demo is tight.
