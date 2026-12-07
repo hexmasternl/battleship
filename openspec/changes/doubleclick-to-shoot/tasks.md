@@ -13,7 +13,7 @@ Frontend work is done by the `angular-frontend` agent. Tests run with `ng test -
 
 ## 3. Help text
 
-- [ ] 3.1 Mention in `welcome/info-section.html` that a cell can be double-clicked (or double-tapped) to fire at once, besides selecting it and choosing "Shoot"; verify the welcome page spec still passes and the text renders
+- [x] 3.1 Mention in `welcome/info-section.html` that a cell can be double-clicked (or double-tapped) to fire at once, besides selecting it and choosing "Shoot"; verify the welcome page spec still passes and the text renders
 
 ## 4. Integration
 
