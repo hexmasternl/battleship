@@ -26,6 +26,7 @@
               [attr.aria-label]="item.label"
               [attr.aria-disabled]="!item.selectable || null"
               (click)="select(item.cell, item.selectable)"
+              (dblclick)="fire(item.cell, item.selectable)"
               (keydown)="move($event, item.cell)"
             >
               @if (item.shot; as shot) {
