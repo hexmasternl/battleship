@@ -22,6 +22,8 @@
   border: 0;
   background: transparent;
   cursor: crosshair;
+  // No double-tap zoom on the board, so a double-tap reaches the cell as a double-click.
+  touch-action: manipulation;
 
   &:hover:not([aria-disabled]) {
     background: var(--bs-color-accent-subtle);

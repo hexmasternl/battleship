@@ -10,7 +10,8 @@ import { ShotMarker } from './shot-marker';
  * ships. Presentational: it shows what it is given and reports the cell the player selects.
  *
  * Every cell is a button that names its coordinate and shot ("E7, hit", "E7, miss", "E7"). A cell
- * that may not be fired at (no turn, a shot in flight, already shot) is disabled. The cells form
+ * that may not be fired at (no turn, a shot in flight, already shot) is disabled. A double-click
+ * on a cell that may be fired at asks to fire at it at once. The cells form
  * an ARIA grid with a roving tab stop, as on the placement board.
  */
 @Component({
@@ -34,6 +35,11 @@ export class TargetGrid {
 
   /** A cell that may be fired at was activated (click, tap, Enter or Space). */
   readonly cellSelected = output<Cell>();
+  /**
+   * A cell that may be fired at was double-clicked (or double-tapped, where the browser reports a
+   * double-click): it is to be fired at at once, without confirmation.
+   */
+  readonly cellFired = output<Cell>();
   /** Escape was pressed: the target is to be cleared. */
   readonly cleared = output<void>();
 
@@ -74,6 +80,10 @@ export class TargetGrid {
   protected select(cell: Cell, selectable: boolean): void {
     this.focused.set(cell);
     if (selectable) this.cellSelected.emit(cell);
+  }
+
+  protected fire(cell: Cell, selectable: boolean): void {
+    if (selectable) this.cellFired.emit(cell);
   }
 
   protected move(event: KeyboardEvent, cell: Cell): void {

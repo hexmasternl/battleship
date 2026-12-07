@@ -53,6 +53,12 @@ describe('InfoSection', () => {
     expect(text).toContain('1 to 12');
   });
 
+  it('explains firing by Shoot and by a double-click or double-tap', () => {
+    const text = (host.textContent ?? '').replace(/\s+/g, ' ');
+    expect(text).toContain('select a cell and choose Shoot');
+    expect(text).toContain('double-click (or double-tap) the cell to fire at it at once');
+  });
+
   it('shows the miss, hit and sunk markers', () => {
     expect(host.querySelector('.legend__cell--miss')).not.toBeNull();
     expect(host.querySelector('.legend__cell--hit')).not.toBeNull();
