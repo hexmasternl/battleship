@@ -10,7 +10,7 @@ readonly PLAYWRIGHT_VERSION="1.65.1"
 
 readonly WORKSPACE="/workspaces/battleship"
 readonly FRONTEND="$WORKSPACE/src/Frontend"
-readonly WORKTREES="/workspaces/battleship-worktrees"
+readonly WORKTREES="$WORKSPACE/worktrees"
 
 current_step="start"
 step() {
@@ -64,7 +64,7 @@ for path in "$HOME/.microsoft/usersecrets" "$HOME/.dotnet/corefx/cryptography/x5
 done
 # The folders above node_modules are part of the bind-mounted repository; leave them alone.
 take_ownership "$FRONTEND/node_modules" "$FRONTEND"
-take_ownership "$WORKTREES" "/workspaces"
+take_ownership "$WORKTREES" "$WORKSPACE"
 
 step "Mark the workspace as a safe git directory"
 # The bind-mounted repository can be owned by another UID than the container user.

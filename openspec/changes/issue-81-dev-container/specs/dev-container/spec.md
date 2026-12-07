@@ -73,10 +73,10 @@ The backend test suite, including tests that start containers, and the frontend 
 - **THEN** they pass
 
 ### Requirement: Change worktrees work inside the dev container
-A change worktree created inside the container at the location the change git flow uses, next to the repository, SHALL be usable for building, testing and committing, and SHALL survive a rebuild.
+A change worktree created inside the container at the location the change git flow uses, `worktrees/<change>` inside the repository, SHALL be usable for building, testing and committing, and SHALL survive a rebuild.
 
 #### Scenario: Worktree for a change
-- **WHEN** the change git flow creates `../battleship-worktrees/<change>` inside the container
+- **WHEN** the change git flow creates `worktrees/<change>` inside the container
 - **THEN** the worktree is created on the container side, builds and commits work from it, and it is still there after a rebuild
 
 ### Requirement: Lifecycle scripts are idempotent and explain failures

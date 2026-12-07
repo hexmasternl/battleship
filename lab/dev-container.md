@@ -236,7 +236,7 @@ The same on every operating system:
 - **The browser warns once about the certificate** on the dashboard's HTTPS address. The tools in
   the container trust it, your browser doesn't. Check that the address is `localhost` and continue.
 - **Worktrees belong to one side.** The change workflow creates worktrees in
-  `../battleship-worktrees/<change>`, which in the container is a volume. Git stores absolute
+  `worktrees/<change>` inside the repository; in the container that folder is a volume. Git stores absolute
   paths, so use a worktree only on the side (host or container) that created it.
 - **Changed `devcontainer.json`?** VS Code offers to rebuild. Accept, or run **Dev Containers:
   Rebuild Container**. Your data stays in the volumes.

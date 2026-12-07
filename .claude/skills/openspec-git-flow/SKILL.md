@@ -59,11 +59,11 @@ Wraps `openspec-propose` (or a propose started from the `openspec-github-issues`
 Wraps `openspec-apply-change`. Implementation never happens in the main worktree.
 
 1. **Preconditions** (main worktree): on `development`; the change directory is committed (`git status --porcelain openspec/changes/<name>` is empty, otherwise run the propose commit step first); all planning artifacts exist (`openspec status --change <name>`).
-2. **Worktree and branch**. The worktree lives one level above the repository, in `../battleship-worktrees/<change-name>`. The branch is `change/<change-name>`.
+2. **Worktree and branch**. The worktree lives inside the repository, in the `worktrees/` folder at the root of the main worktree: `worktrees/<change-name>`. The branch is `change/<change-name>`. The folder is ignored (`/worktrees/` in `.gitignore`), so worktrees never show up as untracked files in the main worktree. Create the folder when it is missing.
    ```bash
    ROOT=$(git rev-parse --show-toplevel)
-   WT="$ROOT/../battleship-worktrees/<change-name>"
-   mkdir -p "$ROOT/../battleship-worktrees"
+   WT="$ROOT/worktrees/<change-name>"
+   mkdir -p "$ROOT/worktrees"
    if git worktree list --porcelain | grep -qx "branch refs/heads/change/<change-name>"; then
      : # resuming: the branch is already checked out in a worktree; use the path git lists for it
    elif git show-ref --verify --quiet "refs/heads/change/<change-name>"; then
@@ -73,7 +73,7 @@ Wraps `openspec-apply-change`. Implementation never happens in the main worktree
    fi
    ```
    When resuming, use the `worktree <path>` line that precedes the matching `branch` line in `git worktree list --porcelain`; never create a second worktree for the same change.
-3. **Move the session into the worktree.** In Claude Code use `EnterWorktree` with `path` set to the worktree directory (it is registered, so the tool accepts it). In other agents `cd` into it. Every build, test, edit and git command for the implementation runs from the worktree. The worktree has its own copy of `openspec/`, so `openspec` commands there resolve the right root.
+3. **Move the session into the worktree.** In Claude Code use `EnterWorktree` with `path` set to the worktree directory (it is registered, so the tool accepts it). If the session is already in another worktree, call `ExitWorktree` with `keep` first, then `EnterWorktree`. In other agents `cd` into it. Every build, test, edit and git command for the implementation runs from the worktree. The worktree has its own copy of `openspec/`, so `openspec` commands there resolve the right root.
 4. **Implement with frequent, logical commits.** Run the apply workflow task by task. After each task is done and verified (`dotnet build` and the relevant `dotnet test` from the worktree), tick its checkbox in `tasks.md` and commit the code and `tasks.md` together with the commit format above. One task per commit at minimum; a large task may take several commits, each a coherent step that builds. Never leave a session with completed work uncommitted.
 5. **Finish.** When every task is checked:
    - Run the full build and test suite for `src/Battleship.slnx` from the worktree. Fix failures before continuing; do not push red.
@@ -134,7 +134,7 @@ Wraps `openspec-archive-change`. Runs only after the change's pull request is me
    Do not push; the user pushes `development`, or the next apply flow does.
 5. Clean up the implementation worktree and branch now that they are merged:
    ```bash
-   git worktree remove "../battleship-worktrees/<change-name>"
+   git worktree remove "worktrees/<change-name>"
    git branch -d "change/<change-name>"
    git push origin --delete "change/<change-name>"
    ```
@@ -145,7 +145,9 @@ Wraps `openspec-archive-change`. Runs only after the change's pull request is me
 ## Guardrails
 
 - Never run implementation commands, builds for a change, or `openspec-apply-change` in the main worktree.
-- Never create a worktree inside the repository or under `.claude/worktrees/`; the location is always `../battleship-worktrees/<change-name>` next to the repository.
+- A change worktree always lives at `worktrees/<change-name>` under the root of the main worktree. Never create one anywhere else: not next to the repository, not under `.claude/worktrees/`, not nested deeper inside `worktrees/`.
+- `ROOT` in the commands above is the main worktree. From inside a change worktree `git rev-parse --show-toplevel` prints that change worktree instead; take the first `worktree` line of `git worktree list --porcelain` to find the main worktree.
+- Never stage or commit anything under `worktrees/`. If it shows up in `git status`, the ignore rule is missing: restore it in `.gitignore` instead of committing the folder.
 - Never commit to `main`. Never force-push. Never rewrite history on `development` or on a pushed change branch.
 - Never merge a pull request from these workflows; the user merges.
 - One change per worktree and per branch. Two changes never share a branch.
