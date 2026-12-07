@@ -32,7 +32,8 @@ export const SHOT_ERROR_DURATION = 5000;
  * by hand; the selection is the only state this component owns.
  *
  * While a target is selected a snackbar asks to confirm the shot (no auto-dismiss); it follows the
- * target and closes when the target is cleared. A refused or failed shot shows its message in a
+ * target and closes when the target is cleared. A double-clicked cell is fired at at once; the
+ * snackbar then closes as after "Shoot", once the shot is recorded. A refused or failed shot shows its message in a
  * snackbar of its own that dismisses itself.
  *
  * With `readonly` (a finished game) it shows the final boards only: no turn line, no selectable

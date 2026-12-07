@@ -16,12 +16,45 @@ describe('TargetGrid', () => {
     const host = fixture.nativeElement as HTMLElement;
     const selected: Cell[] = [];
     fixture.componentInstance.cellSelected.subscribe((cell) => selected.push(cell));
+    const fired: Cell[] = [];
+    fixture.componentInstance.cellFired.subscribe((cell) => fired.push(cell));
     let cleared = 0;
     fixture.componentInstance.cleared.subscribe(() => cleared++);
     const cell = (label: string) =>
       host.querySelector<HTMLButtonElement>(`button[aria-label^="${label}"]`) as HTMLButtonElement;
-    return { fixture, host, selected, cell, clearedCount: () => cleared };
+    return { fixture, host, selected, fired, cell, clearedCount: () => cleared };
   }
+
+  const doubleClick = (button: HTMLElement) =>
+    button.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
+
+  it('emits cellFired once for a double-click on a selectable cell', async () => {
+    const { fired, cell } = await render();
+    doubleClick(cell('E7'));
+    expect(fired).toEqual([{ column: 4, row: 6 }]);
+  });
+
+  it('emits nothing for a double-click on a cell already fired at', async () => {
+    const { fired, cell } = await render({ shots: [{ column: 4, row: 6, hit: true }] });
+    doubleClick(cell('E7'));
+    expect(fired).toEqual([]);
+  });
+
+  it('emits nothing for a double-click while the caller may not shoot', async () => {
+    const { fired, cell } = await render({ canShoot: false });
+    doubleClick(cell('E7'));
+    expect(fired).toEqual([]);
+  });
+
+  it('keeps double-tap zoom off the cells so a double-tap reaches them', async () => {
+    const { host, cell } = await render();
+    document.body.appendChild(host);
+    try {
+      expect(getComputedStyle(cell('E7')).touchAction).toBe('manipulation');
+    } finally {
+      host.remove();
+    }
+  });
 
   it('shows a 12 x 12 grid of buttons labelled with their coordinates', async () => {
     const { host } = await render();

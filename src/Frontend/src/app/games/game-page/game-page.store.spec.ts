@@ -420,6 +420,60 @@ describe('GamePageStore play', () => {
     );
   });
 
+  describe('firing at once', () => {
+    it('sends one request for the cell and draws the recorded shot', async () => {
+      await playing();
+      const done = store.fireAt(E7);
+      expect(store.target()).toEqual(E7);
+      expect(store.shotStatus()).toBe('firing');
+      api.last('fireShot').resolve({ ...E7, hit: true, state: 'started' });
+      await done;
+      expect(fireCalls()).toEqual([[GAME_CODE, 4, 6]]);
+      expect(store.myShots()).toEqual([{ ...E7, hit: true }]);
+      expect(store.target()).toBeNull();
+    });
+
+    it('fires at the new cell, not at the target selected before', async () => {
+      await playing();
+      store.selectTarget(E7);
+      void store.fireAt(F2);
+      expect(fireCalls()).toEqual([[GAME_CODE, 5, 1]]);
+      expect(store.target()).toEqual(F2);
+    });
+
+    it('fires at the target when the cell is the target already', async () => {
+      await playing();
+      store.selectTarget(E7);
+      void store.fireAt(E7);
+      expect(fireCalls()).toEqual([[GAME_CODE, 4, 6]]);
+    });
+
+    it('sends nothing without the turn', async () => {
+      await playing({ me: me({ hasTurn: false }), opponent: opponent({ hasTurn: true }) });
+      await store.fireAt(E7);
+      expect(fireCalls()).toEqual([]);
+      expect(store.target()).toBeNull();
+    });
+
+    it('sends nothing for a cell already fired at, and keeps the target selected before', async () => {
+      await playing({ me: me({ hasTurn: true, shots: [{ ...E7, hit: false }] }) });
+      store.selectTarget(F2);
+      await store.fireAt(E7);
+      expect(fireCalls()).toEqual([]);
+      expect(store.target()).toEqual(F2);
+    });
+
+    it('sends no second request while a shot is in flight', async () => {
+      await playing();
+      void store.fireAt(E7);
+      void store.fireAt(F2);
+      store.selectTarget(F2);
+      void store.fireAtTarget();
+      expect(fireCalls()).toEqual([[GAME_CODE, 4, 6]]);
+      expect(store.target()).toEqual(E7);
+    });
+  });
+
   describe('fresh shots', () => {
     it('has none after a load, whatever shots the game holds', async () => {
       await playing({

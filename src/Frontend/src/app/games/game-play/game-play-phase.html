@@ -21,6 +21,7 @@
         [canShoot]="canShoot()"
         [fresh]="store.myFreshShots()"
         (cellSelected)="store.selectTarget($event)"
+        (cellFired)="store.fireAt($event)"
         (cleared)="store.clearTarget()"
       />
     </mat-tab>
