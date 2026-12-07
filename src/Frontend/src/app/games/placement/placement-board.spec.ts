@@ -54,7 +54,7 @@ describe('PlacementBoard', () => {
     expect(cell('F4').getAttribute('aria-label')).toBe('F4, empty');
   });
 
-  it('draws placed ships over the cells they cover', async () => {
+  it('draws placed ships as their top views over the cells they cover', async () => {
     const { host } = await render([ship('cruiser', 2, 3), ship('destroyer', 0, 0, 'vertical')]);
     const ships = Array.from(host.querySelectorAll<HTMLElement>('.placement-board__ship'));
     expect(ships.map((s) => s.getAttribute('aria-label'))).toEqual([
@@ -64,8 +64,50 @@ describe('PlacementBoard', () => {
     const slots = Array.from(host.querySelectorAll<HTMLElement>('.placement-board__slot'));
     expect(slots[0].style.gridColumn).toBe('4 / span 3');
     expect(slots[0].style.gridRow).toBe('5');
-    expect(ships[1].classList).toContain('bs-ship--v');
+    expect(slots[1].style.gridColumn).toBe('2');
     expect(slots[1].style.gridRow).toBe('2 / span 2');
+    expect(
+      ships.map((s) => s.querySelector('battle-ship-top-view img')?.getAttribute('src')),
+    ).toEqual(['ships/top/cruiser.svg', 'ships/top/destroyer-v.svg']);
+    expect(host.querySelector('.bs-ship')).toBeNull();
+  });
+
+  it('draws the vertical cruiser bow down over B2 to B4', async () => {
+    const { host } = await render([ship('cruiser', 1, 1, 'vertical')]);
+    const slot = host.querySelector<HTMLElement>('.placement-board__slot') as HTMLElement;
+    expect(slot.style.gridColumn).toBe('3');
+    expect(slot.style.gridRow).toBe('3 / span 3');
+    expect(slot.querySelector('.placement-board__ship')?.getAttribute('aria-label')).toBe(
+      'Cruiser, B2 to B4, vertical',
+    );
+    expect(slot.querySelector('img')?.getAttribute('src')).toBe('ships/top/cruiser-v.svg');
+  });
+
+  it('switches to the vertical drawing after a rotation', async () => {
+    const { fixture, host } = await render([ship('destroyer', 2, 3)]);
+    const image = () => host.querySelector('.placement-board__slot img')?.getAttribute('src');
+    expect(image()).toBe('ships/top/destroyer.svg');
+
+    fixture.componentRef.setInput('ships', [ship('destroyer', 2, 3, 'vertical')]);
+    await fixture.whenStable();
+    expect(image()).toBe('ships/top/destroyer-v.svg');
+    const slot = host.querySelector<HTMLElement>('.placement-board__slot') as HTMLElement;
+    expect(slot.style.gridColumn).toBe('4');
+    expect(slot.style.gridRow).toBe('5 / span 2');
+    expect(slot.querySelector('.placement-board__ship')?.getAttribute('aria-label')).toBe(
+      'Destroyer, C4 to C5, vertical',
+    );
+  });
+
+  it('marks the active ship on its drawing', async () => {
+    const { fixture, host } = await render([ship('cruiser', 2, 3), ship('destroyer', 0, 0)]);
+    fixture.componentRef.setInput('activeKind', 'cruiser');
+    await fixture.whenStable();
+    const drawings = Array.from(host.querySelectorAll('battle-ship-top-view'));
+    expect(drawings.map((d) => d.classList.contains('is-active'))).toEqual([true, false]);
+    expect(host.querySelectorAll('.placement-board__ship')[0].getAttribute('aria-pressed')).toBe(
+      'true',
+    );
   });
 
   it('keeps one cell in the tab order and moves it with the arrow keys', async () => {

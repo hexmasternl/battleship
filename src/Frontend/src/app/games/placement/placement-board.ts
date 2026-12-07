@@ -2,6 +2,7 @@ import { CdkDrag, CdkDropList } from '@angular/cdk/drag-drop';
 import { Component, ElementRef, computed, inject, input, output, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { ShipKind, ShipView } from '../game-view';
+import { ShipTopView } from '../ship-top-view/ship-top-view';
 import { Point, ShipDragStart, grabIndexAt } from './placement-drag';
 import {
   BOARD_SIZE,
@@ -53,7 +54,7 @@ export function gridArea(ship: ShipView): { column: string; row: string } {
  */
 @Component({
   selector: 'battle-placement-board',
-  imports: [CdkDrag, CdkDropList, MatIconModule],
+  imports: [CdkDrag, CdkDropList, MatIconModule, ShipTopView],
   templateUrl: './placement-board.html',
   styleUrl: './placement-board.scss',
   host: { '(keydown.escape)': 'cleared.emit()' },
@@ -134,7 +135,6 @@ export class PlacementBoard {
         kind: ship.kind,
         ship,
         area: gridArea(ship),
-        vertical: ship.orientation === 'vertical',
         active: ship.kind === this.activeKind(),
         rotateLabel: `Rotate ${nameOf(ship.kind).toLowerCase()}`,
         label: `${nameOf(ship.kind)}, ${cellLabel(cells[0])} to ${cellLabel(cells[cells.length - 1])}, ${ship.orientation}`,

@@ -11,7 +11,7 @@
 
 ## 3. Placement board
 
-- [ ] 3.1 Draw placed ships in `placement-board.html` with `ShipTopView` inside the existing slot and button: the drawing follows the orientation, and the active ship keeps its accent outline and rotate control. Verify with `placement-board.spec.ts`: a horizontal ship and a vertical ship cover their grid areas with the right image source, the button labels are unchanged, and after a rotation the vertical image is shown.
+- [x] 3.1 Draw placed ships in `placement-board.html` with `ShipTopView` inside the existing slot and button: the drawing follows the orientation, and the active ship keeps its accent outline and rotate control. Verify with `placement-board.spec.ts`: a horizontal ship and a vertical ship cover their grid areas with the right image source, the button labels are unchanged, and after a rotation the vertical image is shown.
 - [ ] 3.2 Draw the drop preview as a `ShipTopView` with the valid or invalid state. Verify with specs that a valid preview has the valid class and an overlapping preview the invalid class with the hatch element.
 
 ## 4. Placed animation
