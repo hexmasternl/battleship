@@ -146,9 +146,10 @@ export class PlacementBoard {
     const preview = this.preview();
     if (preview === null) return null;
     return {
+      kind: preview.ship.kind,
+      orientation: preview.ship.orientation,
       area: gridArea(preview.ship),
-      vertical: preview.ship.orientation === 'vertical',
-      valid: preview.valid,
+      state: preview.valid ? ('valid' as const) : ('invalid' as const),
     };
   });
 

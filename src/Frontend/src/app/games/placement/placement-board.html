@@ -83,15 +83,15 @@
       </div>
     }
     @if (previewShip(); as preview) {
-      <div
-        class="bs-ship placement-board__preview"
+      <battle-ship-top-view
+        class="placement-board__preview"
         aria-hidden="true"
-        [class.bs-ship--v]="preview.vertical"
-        [class.is-valid]="preview.valid"
-        [class.is-invalid]="!preview.valid"
+        [kind]="preview.kind"
+        [orientation]="preview.orientation"
+        [state]="preview.state"
         [style.grid-column]="preview.area.column"
         [style.grid-row]="preview.area.row"
-      ></div>
+      />
     }
   </div>
 </div>

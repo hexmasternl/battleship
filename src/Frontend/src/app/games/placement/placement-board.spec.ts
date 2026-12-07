@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { compile } from 'sass';
 import { axe } from 'vitest-axe';
 import { ship } from '../../../testing/game-views';
 import { ShipView } from '../game-view';
@@ -143,6 +144,65 @@ describe('PlacementBoard', () => {
     expect(activated).toEqual([]);
     expect(shipsActivated).toEqual([]);
     expect(cell('F6').getAttribute('aria-disabled')).toBe('true');
+  });
+
+  describe('drop preview', () => {
+    const preview = (host: HTMLElement) =>
+      host.querySelector<HTMLElement>('battle-ship-top-view.placement-board__preview');
+
+    it('shows the dragged ship as its top view in the valid state over a free position', async () => {
+      const { fixture, host } = await render([ship('carrier', 0, 0)]);
+      fixture.componentRef.setInput('preview', { ship: ship('submarine', 2, 5), valid: true });
+      await fixture.whenStable();
+      const drawing = preview(host) as HTMLElement;
+      expect(drawing.classList).toContain('is-valid');
+      expect(drawing.classList).not.toContain('is-invalid');
+      expect(drawing.getAttribute('aria-hidden')).toBe('true');
+      expect(drawing.querySelector('img')?.getAttribute('src')).toBe('ships/top/submarine.svg');
+      expect(drawing.style.gridColumn).toBe('4 / span 3');
+      expect(drawing.style.gridRow).toBe('7');
+    });
+
+    it('shows an overlapping position in the invalid state, with the hatch', async () => {
+      const { fixture, host } = await render([ship('carrier', 0, 0)]);
+      fixture.componentRef.setInput('preview', {
+        ship: ship('battleship', 0, 0, 'vertical'),
+        valid: false,
+      });
+      await fixture.whenStable();
+      const drawing = preview(host) as HTMLElement;
+      expect(drawing.classList).toContain('is-invalid');
+      expect(drawing.classList).not.toContain('is-valid');
+      expect(drawing.querySelector('img')?.getAttribute('src')).toBe('ships/top/battleship-v.svg');
+
+      // The hatch is an `::after` of the drawing from the global styles, which component tests do
+      // not load, and the test DOM does not compute pseudo-elements. So: the global stylesheet's
+      // hatch rules must apply to this drawing, and to no valid one.
+      const style = document.createElement('style');
+      style.textContent = compile('src/styles/_game.scss').css;
+      document.head.appendChild(style);
+      try {
+        const hatchedBy = (element: Element) =>
+          Array.from((style.sheet as CSSStyleSheet).cssRules)
+            .filter((rule): rule is CSSStyleRule => rule instanceof CSSStyleRule)
+            .filter((rule) => rule.style.background.includes('repeating-linear-gradient'))
+            .flatMap((rule) => rule.selectorText.split(','))
+            .filter((selector) => selector.trim().endsWith('::after'))
+            .some((selector) => element.matches(selector.trim().replace(/::after$/, '')));
+        expect(hatchedBy(drawing)).toBe(true);
+
+        fixture.componentRef.setInput('preview', { ship: ship('battleship', 5, 5), valid: true });
+        await fixture.whenStable();
+        expect(hatchedBy(preview(host) as HTMLElement)).toBe(false);
+      } finally {
+        style.remove();
+      }
+    });
+
+    it('shows no preview without a drag', async () => {
+      const { host } = await render([ship('carrier', 0, 0)]);
+      expect(preview(host)).toBeNull();
+    });
   });
 
   describe('rotate control', () => {
