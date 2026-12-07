@@ -18,7 +18,7 @@ None.
 
 ### Modified Capabilities
 
-- `game-play-page`: the requirement "A shot is selected and confirmed before it is fired" gains a double-click shortcut that fires at the activated cell directly.
+- `game-play-page`: adds the requirement "A double-click fires a shot at once"; the existing select-and-confirm requirement is unchanged.
 
 ## Impact
 
