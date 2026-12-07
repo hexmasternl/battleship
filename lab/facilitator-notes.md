@@ -19,6 +19,7 @@ Attendees have 1 to 2 hours, so setup must not eat the session.
 - Pin and pre-pull the PostgreSQL and Redis images.
 - Verify `DistributedApplicationTestingBuilder` starts the AppHost with Dapr sidecars, and that tests do not reuse the persistent Azurite instance.
 - Verify the pinned Aspire MCP server can run resource commands (lab 06); otherwise use the CLI route.
+- Pin the OpenSpec CLI version for the bonus lab 09 (the repository's agent commands were generated with 2.2.0), and check `openspec list` and `openspec instructions apply` against it.
 - Decide how attendees call `GET /games/stats` with a token (it follows the `/games` authorization): the API reference UI with a token, a supplied `.http` file, or a frontend view.
 
 ## Attendee prerequisites
@@ -35,6 +36,8 @@ No cloud subscription is needed.
 - **Test fixture shell** around `DistributedApplicationTestingBuilder` and a gateway client helper that creates users and a game, places ships and fires a shot.
 - **Fault branch** for lab 07 with two or three faults visible in runtime evidence.
 - **Stats consumer** for lab 08, idempotent on the envelope id, once the messaging decision is made.
+- **Bonus lab checkpoint** `lab-09-start`: cut from `development` before the `game-ship-sunk-notifications` change is implemented, with its change folder under `openspec/changes/` intact and no ticked tasks.
+  Once that change is merged and archived, the lab only works from this branch.
 - Solution checkpoints after every lab and a short recovery guide.
 
 Follow the repository's OpenSpec git flow when implementing these.
@@ -49,4 +52,5 @@ If someone is debugging SQL, seeding, the frontend or Dapr, hand them the checkp
 
 - Run every lab from its checkpoint on a clean machine, on macOS (arm64) and Windows, once agent-first and once manually.
 - Prove the game works after every checkpoint.
+- Apply `game-ship-sunk-notifications` from `lab-09-start` once with Claude Code (`/opsx:apply`) and once with GitHub Copilot (`/opsx-apply`), and check that the agent pushes nothing when the lab's prompt tells it not to.
 - Time the core labs with someone who did not write them; they must fit in about 80 minutes including the lab 01 demo.
