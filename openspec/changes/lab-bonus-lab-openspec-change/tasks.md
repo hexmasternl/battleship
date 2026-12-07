@@ -2,8 +2,8 @@
 
 ## 1. Bonus lab document
 
-- [ ] 1.1 Create `lab/09-bonus-spec-driven-change.md` with the lab structure: `# 09 - Bonus: implement a feature from a spec`, **Time** (45-60 minutes, stopping point after about 30), **Requires** (lab 00 preflight and the `lab-09-start` checkpoint; no other lab), `## Goal`, and a short `## What OpenSpec is` section. That section covers the change folder, proposal, design, delta specs and tasks, and why richer context beats a one-line prompt. Verify that the headings match labs 01 to 08.
-- [ ] 1.2 Write `## Steps`:
+- [x] 1.1 Create `lab/09-bonus-spec-driven-change.md` with the lab structure: `# 09 - Bonus: implement a feature from a spec`, **Time** (45-60 minutes, stopping point after about 30), **Requires** (lab 00 preflight and the `lab-09-start` checkpoint; no other lab), `## Goal`, and a short `## What OpenSpec is` section. That section covers the change folder, proposal, design, delta specs and tasks, and why richer context beats a one-line prompt. Verify that the headings match labs 01 to 08.
+- [x] 1.2 Write `## Steps`:
   - install the CLI with `npm install -g @fission-ai/openspec@latest`, and verify it with `openspec --version` and `openspec list` (shows `game-ship-sunk-notifications`), with a warning not to run `openspec init`;
   - read the change's proposal, design and the `ship-sunk-dialog` delta spec, and run `openspec instructions apply --change game-ship-sunk-notifications` to see what the agent gets;
   - apply the change with `/opsx:apply game-ship-sunk-notifications` (Claude Code) or `/opsx-apply` (GitHub Copilot), keeping the work local (no push, no pull request);
@@ -12,13 +12,13 @@
   - an optional stretch: propose a small follow-up with `/opsx:propose`.
 
   Verify that every command and path exists in the repository, including `.claude/commands/opsx/`, `.github/prompts/opsx-apply.prompt.md` and the change folder.
-- [ ] 1.3 Write `## Manual route`: without an agent, implement task 1.1 of the change by hand from the `game-play` delta spec scenarios, and run `GameFireShotTests`. Then write `## Evidence of completion`, which lists:
+- [x] 1.3 Write `## Manual route`: without an agent, implement task 1.1 of the change by hand from the `game-play` delta spec scenarios, and run `GameFireShotTests`. Then write `## Evidence of completion`, which lists:
   - ticked tasks in the change's `tasks.md` with one commit per task in the worktree;
   - green Games tests;
   - the sunk dialog in the browser;
   - the `game.ship-sunk.v1` event in a trace;
   - nothing pushed.
-- [ ] 1.4 Write `## Agent prompt`. Write `## Discussion`, which compares the result with a one-line prompt, asks what the specs prevented the agent from inventing, and asks who should write the specs. Close the lab with a footer, separated by `---`, that states this is a bonus lab: spec-driven development with OpenSpec is not an Aspire feature, so the lab is outside the workshop's Aspire learning outcomes.
+- [x] 1.4 Write `## Agent prompt`. Write `## Discussion`, which compares the result with a one-line prompt, asks what the specs prevented the agent from inventing, and asks who should write the specs. Close the lab with a footer, separated by `---`, that states this is a bonus lab: spec-driven development with OpenSpec is not an Aspire feature, so the lab is outside the workshop's Aspire learning outcomes.
 
 ## 2. Lab index and facilitator notes
 
