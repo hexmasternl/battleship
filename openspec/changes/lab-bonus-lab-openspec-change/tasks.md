@@ -30,4 +30,4 @@
 
 ## 3. Check
 
-- [ ] 3.1 Proofread the three files against the other labs' tone and style (one sentence per line, no new conventions), check every relative link, and run `openspec validate lab-bonus-lab-openspec-change`.
+- [x] 3.1 Proofread the three files against the other labs' tone and style (one sentence per line, no new conventions), check every relative link, and run `openspec validate lab-bonus-lab-openspec-change`.
