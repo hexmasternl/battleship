@@ -7,7 +7,7 @@
 
 ## 2. Ship list
 
-- [ ] 2.1 Replace the `.bs-ship` hull in `ship-list.html` with a horizontal `ShipTopView` sized by `--ship-length`, and adjust `ship-list.scss`. Verify with `ship-list.spec.ts`: each entry shows its name, its cell count and the top view for its kind, and the lengths differ in width.
+- [x] 2.1 Replace the `.bs-ship` hull in `ship-list.html` with a horizontal `ShipTopView` sized by `--ship-length`, and adjust `ship-list.scss`. Verify with `ship-list.spec.ts`: each entry shows its name, its cell count and the top view for its kind, and the lengths differ in width.
 
 ## 3. Placement board
 

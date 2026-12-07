@@ -1,17 +1,18 @@
 import { CdkDrag, CdkDropList } from '@angular/cdk/drag-drop';
 import { Component, input, output } from '@angular/core';
 import { ShipKind } from '../game-view';
+import { ShipTopView } from '../ship-top-view/ship-top-view';
 import { Point, ShipDragStart, grabIndexAt } from './placement-drag';
 import { FleetShip } from './placement-rules';
 
 /**
- * The ships not yet on the board, each with its name and drawn at its length so the sizes read
- * apart at a glance. Presentational: selecting and dragging a ship are reported to the parent,
+ * The ships not yet on the board, each with its name and its top view drawn at its length so the
+ * sizes read apart at a glance. The drag preview is a clone of the entry, so it carries the drawing. Presentational: selecting and dragging a ship are reported to the parent,
  * which works out where a drag ends on the board. A ship from the list is always horizontal.
  */
 @Component({
   selector: 'battle-ship-list',
-  imports: [CdkDrag, CdkDropList],
+  imports: [CdkDrag, CdkDropList, ShipTopView],
   templateUrl: './ship-list.html',
   styleUrl: './ship-list.scss',
 })
