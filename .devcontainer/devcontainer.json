@@ -55,15 +55,23 @@
     "source=battleship-worktrees,target=/workspaces/battleship/worktrees,type=volume"
   ],
 
-  // Ports are forwarded automatically (the Aspire feature turns on hybrid auto-forwarding); VS Code
-  // keeps the same port number on the host when it is free, which the frontend config.json and
-  // the API CORS origins rely on.
+  // Ports are forwarded automatically as soon as a process listens on them (see the
+  // remote.autoForwardPortsSource setting below), so the dynamic Aspire ports of the frontend, the
+  // gateway and the other resources are forwarded however the AppHost was started, `aspire run
+  // --detach` included. The AppHost labels each resource port itself, in VS Code's machine settings.
+  // VS Code keeps the same port number on the host when it is free, which the frontend config.json
+  // and the API CORS origins rely on.
   "portsAttributes": {
     // The dashboard port of the AppHost's https launch profile.
     "17150": {
       "label": "Aspire dashboard",
       "protocol": "https"
     }
+  },
+  // Ports nobody labelled (DCP, Dapr sidecars, container target ports) are forwarded without a
+  // notification for each one.
+  "otherPortsAttributes": {
+    "onAutoForward": "silent"
   },
 
   "containerEnv": {
@@ -86,6 +94,13 @@
 
   "customizations": {
     "vscode": {
+      "settings": {
+        "remote.autoForwardPorts": true,
+        // The Aspire feature sets "hybrid", which only finds ports in terminal output, so a detached
+        // AppHost (or one started from another tool) gets no forwards. "process" watches the
+        // container for listening sockets instead.
+        "remote.autoForwardPortsSource": "process"
+      },
       // Both agent setups of this repository (Claude Code and GitHub Copilot) work inside.
       "extensions": [
         "ms-dotnettools.csdevkit",
