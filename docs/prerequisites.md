@@ -56,9 +56,17 @@ The setup scripts are `.devcontainer/post-create.sh` and `.devcontainer/post-sta
 | [Docker Desktop](https://www.docker.com/products/docker-desktop/), or another container runtime | Runs the RabbitMQ and Azurite containers. `dapr init` starts its own containers in it too. Keep it running. | `docker version` |
 | [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/) | Starts the Dapr sidecars next to the services. | `dapr --version` |
 | [Node.js](https://nodejs.org/en/download) with npm | Runs the Angular dev server for the frontend. npm comes with Node.js. | `node --version` |
-| [Aspire CLI](https://aspire.dev/get-started/install-cli/) | Builds the solution, starts the AppHost and opens the dashboard. | `aspire --version` |
+| [Aspire CLI 17.0.1](https://aspire.dev/get-started/install-cli/) | Builds the solution, starts the AppHost and opens the dashboard. | `aspire --version` |
 
 Docker Desktop is the runtime this repository is tested with. Aspire can also use another runtime, such as Podman, but `dapr init` then needs its `--container-runtime` option.
+
+This repository deliberately aligns the Aspire CLI, AppHost SDK and Aspire packages to 17.0.1, although CLI and SDK are separate products.
+Keep the AppHost SDK reference and `src/Aspire/HexMaster.Battleship.Aspire/aspire.config.json` in sync.
+The devcontainer installs and verifies that exact CLI release during post-create rather than relying on the feature's floating latest installation.
+Its configuration also makes `SSL_CERT_DIR` container-wide and installs `libnss3-tools` for Linux certificate trust.
+At each start, `aspire certs trust --non-interactive` establishes certificate trust and refreshes the OpenSSL trust cache inside the container.
+Trust in your host browser is separate from trust inside the container.
+Rebuild existing containers with the updated configuration, keeping the named certificate/secrets volumes.
 
 ## One-time setup
 

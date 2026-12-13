@@ -20,6 +20,30 @@ step() {
 }
 trap 'echo >&2; echo "dev container setup failed at step: $current_step" >&2' ERR
 
+step "Install the aligned Aspire CLI"
+# Repository policy aligns CLI, AppHost SDK and hosting/testing packages; no floating latest install.
+aspire_wanted="$(node -p "require('$WORKSPACE/src/Aspire/HexMaster.Battleship.Aspire/aspire.config.json').sdk.version")"
+if [[ ! "$aspire_wanted" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+  echo "Invalid Aspire version in aspire.config.json" >&2
+  exit 1
+fi
+aspire_installed="$(aspire --version 2>/dev/null | cut -d+ -f1 || true)"
+if [ "$aspire_installed" != "$aspire_wanted" ]; then
+  curl -fsSL https://aspire.dev/install.sh | bash -s -- --version "$aspire_wanted" \
+    --install-path "$HOME/.aspire/bin" --skip-path
+  # Same binary-copy strategy as the official feature, accessible in non-interactive shells.
+  sudo install -m 0755 "$HOME/.aspire/bin/aspire" /usr/local/bin/aspire
+  hash -r
+fi
+test "$(aspire --version | cut -d+ -f1)" = "$aspire_wanted"
+
+step "Install certificate trust tooling"
+# Needed by .NET/Aspire Linux trust checks even when no browser profile exists yet.
+if ! command -v certutil >/dev/null 2>&1; then
+  sudo apt-get update
+  sudo apt-get install -y --no-install-recommends libnss3-tools
+fi
+
 wait_for_docker() {
   local _
   for _ in $(seq 1 60); do

@@ -5,6 +5,8 @@
 Attendees have 1 to 2 hours, so setup must not eat the session.
 
 - Publish the **[preflight](00-preflight.md)** (script plus optional agent prompt) and ask attendees to run it before arrival and paste the summary.
+  Commands: `bash lab/preflight/preflight.sh` on macOS/Linux, or `& .\lab\preflight\preflight.ps1` on Windows.
+  A summary with SKIP is incomplete; `--check-only` / `-CheckOnly` deliberately omits preparation and smoke testing.
 - Offer a **devcontainer / Codespaces** fallback for laptops that cannot run the preflight; verify Docker-in-Docker and `dapr init` work there.
 - Provide **checkpoint branches** (`lab-02-start`, `lab-03-start`, ...) so attendees can skip a lab or recover from a broken state.
 - Show lab 01 live, agent and all, while attendees follow along.
@@ -12,11 +14,15 @@ Attendees have 1 to 2 hours, so setup must not eat the session.
 ## Baseline gates
 
 - Select and record a known-good starting commit.
-- Pin the Aspire SDK, hosting, testing and CLI versions; the AppHost uses SDK 13.6.1.
+- Keep the Aspire CLI, SDK, hosting, client and testing packages aligned to 17.0.1; preflight checks the SDK/config agreement and uses this intentionally shared release for its CLI requirement.
+  The devcontainer disables the feature's floating CLI installer and installs/verifies the configured release during post-create.
+  Rebuild with the container-wide `SSL_CERT_DIR` and certutil tooling; certificate warnings are blockers even when doctor's failed count is zero.
+  Startup runs `aspire certs trust --non-interactive` to refresh container trust; preflight still checks partial-trust warnings, and host browser trust is separate.
+  Static Aspire skill-copy warnings are expected and do not require removing repository skills.
   Check every command in the labs (`aspire agent init`, `aspire start --isolated`, `aspire add`, `aspire otel ...`) against the pinned CLI.
 - Check whether `dapr init --slim` is enough for this baseline; it avoids extra containers.
 - Verify a connected trace for a fire-shot request through the Dapr hop to the Events API (lab 01 relies on it).
-- Pin and pre-pull the PostgreSQL and Redis images.
+- Pin PostgreSQL and Redis in the checkpoint AppHost models; preflight inspects the actual run-mode model and pulls them only when present.
 - Verify `DistributedApplicationTestingBuilder` starts the AppHost with Dapr sidecars, and that tests do not reuse the persistent Azurite instance.
 - Verify the pinned Aspire MCP server can run resource commands (lab 06); otherwise use the CLI route.
 - Pin the OpenSpec CLI version for the bonus lab 09 (the repository's agent commands were generated with 2.2.0), and check `openspec list` and `openspec instructions apply` against it.
@@ -40,7 +46,8 @@ No cloud subscription is needed.
   Once that change is merged and archived, the lab only works from this branch.
 - Solution checkpoints after every lab and a short recovery guide.
 
-Follow the repository's OpenSpec git flow when implementing these.
+Lab-specific assets stay under `lab/` and are implemented directly without OpenSpec.
+The bonus lab still teaches the application's existing OpenSpec workflow.
 
 ## Teaching rhythm
 

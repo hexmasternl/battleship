@@ -79,6 +79,7 @@ Messaging is only inspected in the core labs and added in lab 08; say so honestl
 
 ## Preparation and source map
 
+- [Preflight scripts](preflight/README.md): run `bash lab/preflight/preflight.sh` or `& .\lab\preflight\preflight.ps1` before arrival and share the summary.
 - [Dev containers](dev-container.md): what a dev container is and how to run this repository's one on Windows, Linux and macOS.
 - [Facilitator notes](facilitator-notes.md): preflight, baseline gates, scaffolds and checkpoints.
 - [Additional lab ideas](backlog.md): further extensions.

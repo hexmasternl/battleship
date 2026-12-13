@@ -1,4 +1,4 @@
-<Project Sdk="Aspire.AppHost.Sdk/17.0.0">
+<Project Sdk="Aspire.AppHost.Sdk/17.0.1">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -10,10 +10,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Aspire.Hosting.Azure.Storage" Version="17.0.0" />
-    <PackageReference Include="Aspire.Hosting.JavaScript" Version="17.0.0" />
-    <PackageReference Include="Aspire.Hosting.RabbitMQ" Version="17.0.0" />
-    <PackageReference Include="Aspire.Hosting.Yarp" Version="17.0.0" />
+    <PackageReference Include="Aspire.Hosting.Azure.Storage" Version="17.0.1" />
+    <PackageReference Include="Aspire.Hosting.JavaScript" Version="17.0.1" />
+    <PackageReference Include="Aspire.Hosting.RabbitMQ" Version="17.0.1" />
+    <PackageReference Include="Aspire.Hosting.Yarp" Version="17.0.1" />
     <PackageReference Include="CommunityToolkit.Aspire.Hosting.Dapr" Version="13.6.0-preview.1.261001-0243" />
   </ItemGroup>
 

@@ -1,0 +1,14 @@
+{
+  "checks": [
+    { "category": "aspire", "name": "cli-version", "status": "pass", "message": "Aspire CLI 17.0.1 is current" },
+    { "category": "sdk", "name": "dotnet-sdk", "status": "pass", "message": ".NET 11 SDK installed" },
+    { "category": "container", "name": "docker", "status": "pass", "message": "Docker running" },
+    { "category": "environment", "name": "dev-certs", "status": "warning", "message": "HTTPS development certificate is partially trusted; SSL_CERT_DIR is missing /home/vscode/.aspnet/dev-certs/trust" },
+    { "category": "environment", "name": "dev-certs-openssl-cache", "status": "warning", "message": "OpenSSL trust cache is missing the current certificate while the current-user store is trusted" },
+    { "category": "environment", "name": "dev-certs-certutil", "status": "warning", "message": "certutil is missing; install libnss3-tools" },
+    { "category": "aspire", "name": "dcp-ephemeral-certificate", "status": "pass", "message": "DCP connection with an ephemeral certificate succeeded" },
+    { "category": "aspire", "name": "dcp-developer-certificate", "status": "warning", "message": "No fully trusted exportable developer certificate is available" },
+    { "category": "environment", "name": "aspire-skill-sources", "status": "warning", "message": "Found static copies of Aspire skills" }
+  ],
+  "summary": { "passed": 4, "warnings": 5, "failed": 0 }
+}
