@@ -1,39 +1,54 @@
 # 01 - Run and inspect with an agent
 
-**Time:** 20 minutes.
 **Requires:** preflight completed.
 
 ## Goal
 
-See the AppHost as an executable resource graph, and give a coding agent eyes on the running system through Aspire.
+Use the AppHost and dashboard to explain how the app's services fit together.
+Connect your coding agent to Aspire, then follow a shot from the browser through the backend and back as an event.
 
 ## Steps
 
-1. Start the app from `src/Aspire/HexMaster.Battleship.Aspire` with `aspire run` and open the dashboard.
-   Create a game and fire a few shots at the dev bot so there is real telemetry.
-2. Run `aspire agent init` for your agent.
+You can also work through this lab without a coding agent: run the commands yourself, inspect resources and traces in the dashboard, and read the AppHost for the dependency wiring.
+Skip the agent setup step if you take this route.
+
+1. Open a terminal in `src/Aspire/HexMaster.Battleship.Aspire` and start the app with `aspire run`.
+   Open the dashboard using the URL in the terminal output.
+2. Open the frontend from its endpoint in the dashboard.
+   Create a game and wait for the dev bot to join.
+   Place your ships, select Ready, and fire a few shots when it is your turn to generate telemetry.
+3. Run `aspire agent init` for your coding agent from the same directory, using a second terminal while the app runs.
    Choose the Aspire skills and the Aspire MCP server, and review the config diff.
-   Ask the agent which Aspire tools it now has; it must list real tools, not guess.
-3. Have the agent take over the lifecycle (`aspire stop`, then `aspire start --non-interactive`) and describe the graph: frontend, gateway, APIs, table storage, RabbitMQ and the dev bot.
-   The Dapr sidecars show up as resources too; for now they are "the plumbing that moves events onto RabbitMQ".
-4. Ask the agent to follow one fire-shot request through the traces: browser, gateway, Games API, table storage, event publish, Events API.
-   Compare its answer with the dashboard.
-   Have it separate observations (from tools) from inferences (from source).
-5. Ask the agent where a new feature that stores stats would plug into this graph.
-   Keep the answer for lab 02.
+   Ask your agent to list its available Aspire tools and use them to inspect the running app.
+4. Ask your agent to restart this app with the Aspire CLI (`aspire stop`, then `aspire start --non-interactive`).
+   Open the dashboard for the restarted app and check the resource states.
+5. Ask your agent to explain the connections between the frontend, gateway, APIs, table storage, RabbitMQ and dev bot.
+   Compare the explanation with the dashboard resources and the AppHost wiring.
+   The Dapr sidecars appear as resources too; for this lab, think of them as "the plumbing that moves events onto RabbitMQ".
+6. Open the frontend from the restarted app's dashboard and fire another shot in a game.
+   Note the game code and the time so you can find your request among the bot's requests.
+7. Give your agent the prompt below to follow that shot through the backend traces.
+   In the dashboard's traces, look for the gateway request, Games API handling, table storage calls, event publication and Events API processing.
+   Check the game in the browser for the resulting update as well.
+   Compare the trace details with the agent's explanation, noting which parts you can see in telemetry and which it explains from source code.
+   If a hop is missing, record where the trace stops and inspect the relevant resource's logs.
+8. Ask your agent where a new feature that stores player stats would fit in this graph.
+   Save the answer and your trace notes for lab 02.
 
 ## Evidence of completion
 
-- The agent lists real Aspire MCP tools and controls the app with the CLI.
-- The agent traced a real request, including the asynchronous event hop, and you confirmed it in the dashboard.
-- The game still works.
+- You can identify the app's resources and explain their connections.
+- You have restarted the app with the CLI, through your agent or yourself.
+- You can point to a shot request in the dashboard and follow its asynchronous event hop to the Events API.
+- The game still works, and you have checked the browser update alongside the trace.
 
 ## Agent prompt
 
-> Using the Aspire MCP tools (CLI as fallback), describe the running app's resources and follow one fire-shot request through its traces, including the event delivered to the browser. Mark which statements come from tools and which from source code.
+> Using the Aspire MCP tools (CLI as fallback), describe the running app's resources and follow one fire-shot request through its traces, including the event delivered to the browser.
+> Mark which statements come from tools and which from source code.
 
 ## Discussion
 
-What did Aspire give each service for free: telemetry, health, service discovery, configuration?
+How does Aspire help each service with telemetry, health, service discovery and configuration?
 Does a resource showing Running prove the user journey works?
-What would the agent have guessed without MCP?
+What could you learn from the running app that you could not confirm by reading the source alone?
