@@ -30,31 +30,33 @@ Fonts are bundled through `@fontsource`, so the deck needs no network in the roo
 
 ## Running order and rehearsal checkpoints
 
-| Elapsed | Section | Slides | Budget |
-|---|---|---|---:|
-| 0:00-2:00 | Title and what you'll do today | 1-2 | 2 min |
-| 2:00-5:00 | 01 Why Aspire | 3-5 | 3 min |
-| 5:00-7:30 | 02 The sample: Battleship and its running parts | 6-8 | 2.5 min |
-| 7:30-13:30 | 03 Fundamentals: AppHost, integrations, references and waits, service defaults | 9-13 | 6 min |
-| 13:30-18:00 | Demo: run Battleship and look around | 14 | 4.5 min |
-| 18:00-20:00 | Extending the AppHost, testing | 15-16 | 2 min |
-| 20:00-25:30 | 04 Aspire and agents: CLI, agent setup, the loop | 17-20 | 5.5 min |
-| 25:30-30:00 | 05 The labs and getting started | 21-26 | 4.5 min |
+| Order | Content | Rehearsal checkpoint |
+|---|---|---|
+| Opening | Hands-on Aspire outcomes, Admitto and today's Battleship project | Keep the product introductions brief; replace the Admitto screenshot TODO before presenting |
+| 01 Why Aspire | Running parts and what Aspire provides | Connect each benefit to the application attendees will run |
+| 02 The sample | Architecture and Dapr | Distinguish runtime messaging from Aspire's orchestration and observability |
+| 03 Fundamentals | AppHost, integrations, references and waits, service defaults, custom commands and tests | Show the concepts, not another application walkthrough |
+| 04 Aspire and agents | CLI and agent setup | Leave detailed setup and request inspection to lab 01 |
+| 05 The labs | Guided core labs 01-03, extensions 04-09 and unguided challenges | Make the three levels clear; each extension uses its own checkpoint |
+| Getting started | VS Code dev-container and full preflight demo, then attendee setup | Reserve 25:00-30:00; finish the introduction within 30 minutes |
 
 These are rehearsal budgets, not measured durations.
-Every slide's notes start with a `Pacing:` line with the same times.
-Record the elapsed time at the start of the demo (13:30), at the start of section 04 (20:00) and at the start of section 05 (25:30).
+The deck has 25 slides; slide 02 summarises run/inspect, extend and verify, and slide 25 is the final setup demo.
+Use the `Pacing:` lines in the slide notes for the detailed rehearsal timings.
+Record the elapsed time at the start of sections 04 and 05 and at the final setup demo.
 
 ## Running out of time
 
 In the two-hour version every minute over 30 comes out of lab time, and the core labs need about 80 of the remaining 90.
 
-- **Past 18:30 after the demo:** take "Extending the AppHost" and "Testing" at one sentence each; labs 06 and 03 cover them.
-- **Past 23:00 at the start of section 04:** present "The Aspire CLI" and "The loop in every lab", skip "Setting up the agent" (lab 01 walks through it).
-- **Past 27:00:** press **L** to jump to the labs section, and say the feature and the core labs in one minute.
+- **Behind schedule in fundamentals:** take "Extending the AppHost" and "Testing" at one sentence each; labs 06 and 03 cover them.
+- **Behind schedule in section 04:** present "The Aspire CLI" briefly and leave agent setup to lab 01.
+- **Approaching 30 minutes:** press **L** to jump to the labs section, explain the three levels briefly and show the setup handoff.
 
 The L shortcut is defined in `setup/shortcuts.ts` and targets the slide with `routeAlias: labs`, so it keeps working when slides are added or removed.
-Keep the demo: it is lab 01 shown once, and it saves questions later.
+Do not repeat the earlier application demo.
+Lab 01 lets attendees run the game and inspect the dashboard themselves.
+For the final setup demo, have a dev container ready and images cached; show how to reopen it and run the full preflight without waiting through a first build on stage.
 
 ## Voice
 
@@ -66,14 +68,15 @@ The notes are written as one voice; who says what is still to be divided between
 
 | Promise | Slide | Lab |
 |---|---|---|
-| Build and run a distributed application with Aspire | 4-5, 10, 14 | 01 |
-| Add and configure infrastructure such as databases and messaging | 8, 11 | 02, 04, 05, 08 |
-| Apply orchestration patterns for reliable startup and execution | 12 | 02 |
-| Extend the AppHost with custom resources and commands | 15 | 06 |
-| Test your application using integration tests | 16 | 03 |
-| Use the Aspire CLI and MCP server to speed up development workflows | 18-20 | every lab |
+| Build and run a distributed application with Aspire | What Aspire gives you; The AppHost describes the application | 01 |
+| Add and configure infrastructure such as databases and messaging | Battleship architecture; Dapr; Hosting and client integrations | 02, 04, 05, 08 |
+| Apply orchestration patterns for reliable startup and execution | References and waits | 02 |
+| Extend the AppHost with custom resources and commands | Extending the AppHost | 06 |
+| Test your application using integration tests | Testing the composed application | 03 |
+| Use the Aspire CLI and MCP server to speed up development workflows | The Aspire CLI; Setting up the agent | every lab |
 
-Messaging is only inspected in the core labs (slide 8, lab 01) and added in lab 08; slide 24 says so.
+Messaging is inspected in core lab 01; extension lab 08 moves stats recording through messaging.
+Extension lab 09 adds ship-sunk player notifications through an OpenSpec change and uses Aspire to verify the running result.
 
 ## Styling
 
@@ -97,11 +100,11 @@ The deck uses the Battleship design system ([`../docs/design-system.md`](../docs
 ## Still to do
 
 - Set the eyebrow on the title slide to the event name if wanted.
-- Divide the notes between the two speakers; the note on "Battleship" says "Eduard built this".
-- Confirm the branch attendees check out and the checkpoint branch names; the closing slide and the notes of "How a lab works" have a `TODO`.
-- The preflight script (`lab/preflight/`) and the checkpoint branches do not exist yet; the closing slide points at `lab/00-preflight.md`.
+- Divide the notes between the two speakers.
+- Confirm the branch attendees check out and every lab's checkpoint branch; the closing slide has a `TODO`.
+- Replace the Admitto screenshot placeholder.
+- Verify lab 09's linked OpenSpec change and checkpoint before presenting the ship-sunk notification exercise.
+- The preflight scripts exist in `lab/preflight/`; verify the attendee checkpoint branches separately.
 - Code on the slides is simplified from the repository and is not compiled.
-  Re-check it against the workshop baseline, and the CLI commands on slide 18 against the pinned Aspire CLI (checked against 17.0.0).
-- The lab documents still mention Aspire 13.6, while `development` is on Aspire 17; the slides avoid version numbers.
-- Add screenshots of the resource graph and a fire-shot trace as a backup for the dashboard demo.
-- Rehearse and time the deck; 30 minutes with a live demo is tight.
+  Re-check it and the CLI examples against the workshop baseline and its pinned Aspire CLI.
+- Rehearse and time the deck, including the final dev-container and preflight demo.

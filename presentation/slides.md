@@ -18,59 +18,103 @@ fonts:
 
 <TitleSlide>
   <p class="eyebrow">Hands-on workshop</p>
-  <h1>Mastering Aspire in the <span>Agentic Engineering</span> Era</h1>
-  <p class="lead">Build, extend and test a distributed application, together with a coding agent.</p>
+  <h1>Hands-on <span>Aspire</span></h1>
+  <p class="lead">Run, extend and test Battleship with a coding agent.</p>
   <p class="speakers"><b>Eduard Keilholz</b> · <b>Sander Molenkamp</b></p>
 </TitleSlide>
 
 <!--
-Pacing: 0:00 to 1:00.
+Pacing: 0:00 to 0:30.
 The whole introduction is 30 minutes; after that the room is theirs.
 
 Hi everybody, welcome.
 
-Quick question before we start: who has the repository cloned and the preflight green?
-If that's not you, start it now, while we talk.
-It pulls a few container images, and the conference wifi is not going to get faster.
-
-We're going to talk for half an hour, and then you do the work.
-You'll get a running application, a Battleship game, and you'll extend it.
-
-And you won't be typing most of that yourself.
-You'll be directing a coding agent.
-So today is as much about that way of working as it is about Aspire.
+Today you learn Aspire by running, extending and testing a real application.
+We'll introduce the tools, then show the dev container and preflight before you take over.
+A coding agent helps, but every lab also has a manual route.
 
 TODO: set the eyebrow to the event name if wanted.
 -->
 
 ---
 
-# What you'll do today
+# Hands-on with Aspire
 
 <div class="outcomes">
-  <div class="card"><span>01</span><h2>Build and run</h2><p>A distributed application, started with one command.</p></div>
-  <div class="card"><span>02</span><h2>Add infrastructure</h2><p>Databases, caches and messaging, as integrations.</p></div>
-  <div class="card"><span>03</span><h2>Orchestrate</h2><p>Startup order with references, waits and health checks.</p></div>
-  <div class="card"><span>04</span><h2>Extend the AppHost</h2><p>Custom resources and commands.</p></div>
-  <div class="card"><span>05</span><h2>Test</h2><p>Integration tests that start the application.</p></div>
-  <div class="card"><span>06</span><h2>Automate</h2><p>The Aspire CLI and MCP server, used by a coding agent.</p></div>
+  <div class="card"><span>01</span><h2>Run and inspect</h2><p>AppHost and dashboard.</p></div>
+  <div class="card"><span>02</span><h2>Extend</h2><p>Integrations and startup order.</p></div>
+  <div class="card"><span>03</span><h2>Verify</h2><p>Telemetry and integration tests.</p></div>
+</div>
+
+<p class="small muted">Work with a coding agent, or follow the manual route.</p>
+
+<!--
+Pacing: 0:30 to 1:30.
+
+The goal is hands-on experience with Aspire.
+Run Battleship and inspect its AppHost and dashboard.
+Extend it with integrations and reliable startup order, then prove the result with telemetry and tests.
+You can direct a coding agent or use the manual route.
+Start with the core labs; choose extensions if you have time, here or at home.
+-->
+
+---
+
+# Aspire in practice: Admitto
+
+<div class="columns">
+<div class="panel">
+  <h2>Bitbash ticketing</h2>
+  <p>Admitto is the Bitbash ticketing system.</p>
+  <p>It uses Aspire.</p>
+</div>
+<div class="panel dim">
+  <h2>TODO: screenshot</h2>
+  <p>Add a screenshot of Admitto before presenting.</p>
+</div>
 </div>
 
 <!--
-Pacing: 1:00 to 2:00.
+Pacing: 1:30 to 2:30.
 
-This is what we promised in the abstract, so this is what you get.
+Before the workshop project, one example from practice.
+Admitto, the Bitbash ticketing system, uses Aspire.
+We aren't reviewing its architecture today; Battleship is the repository you'll work in.
 
-You run a distributed application, and you add infrastructure to it.
-You make sure things start in the right order.
-You extend the AppHost with your own commands, and you test the whole thing.
+TODO: supply an approved Admitto screenshot and a brief explanation of what it shows.
+Do not infer services, infrastructure or deployment choices from this placeholder.
+-->
 
-And number six runs through all of it.
-The Aspire CLI and the MCP server are how your agent finds out what's going on.
+---
 
-One honest remark.
-You won't finish all six in the room, and that's fine.
-The first three labs cover most of this list, and the rest is there for when you're fast, or for at home.
+# Today's project: Battleship
+
+<div class="battleship-intro">
+<img src="/battleship-banner.png" alt="Battleship: command the fleet, hunt the enemy, sink them all" />
+<div>
+
+- Two players, five ships each, a 12&nbsp;x&nbsp;12 grid
+- No registration: create a game and share the code
+- Every shot reaches the opponent in real time
+- A dev bot joins when nobody else does
+
+</div>
+</div>
+
+<p class="small muted">Your workshop repository. Keep the game playable as you extend it.</p>
+
+<!--
+Pacing: 2:30 to 3:30.
+
+Eduard built this, and yes, it's a complete game.
+Two players, five ships each, and you take turns firing until one fleet is gone.
+There's no sign-up: create a game, share the code, and your opponent joins.
+When you fire, the other screen updates right away.
+
+The earlier game demo showed the result; we won't repeat it later in this introduction.
+In lab 01 you'll run it yourself and follow a request through the dashboard.
+If nobody joins within ten seconds, the dev bot joins and gives you real requests and traces to inspect.
+Whatever you change in the labs, keep the game working.
 -->
 
 ---
@@ -80,6 +124,8 @@ layout: none
 <SectionSlide number="01" title="Why Aspire" brief="What a distributed application needs before it handles its first request." />
 
 <!--
+Pacing: 3:30 to 3:40.
+
 Let's start with why we'd want Aspire at all.
 -->
 
@@ -115,14 +161,15 @@ Let's start with why we'd want Aspire at all.
 </div>
 
 <!--
-Pacing: 2:00 to 3:30.
+Pacing: 3:40 to 5:00.
 
 This is the application you'll work on.
 It's Battleship, the game you played as a kid, and it's really not a big system.
 
 But count with me.
 A front end, a gateway, three APIs, a storage emulator, a message broker, and a bot to play against.
-That's eight things that have to be up before you can fire a single shot.
+That's eight main parts, plus the Dapr sidecars we'll explain shortly.
+The bot is a development helper, not a requirement for two humans to play.
 
 So how do we normally deal with that?
 We write a README.
@@ -151,7 +198,7 @@ It can't walk over to that colleague, so it does the next best thing: it guesses
 <p class="small muted">Aspire can also deploy this model. Deployment isn't part of today.</p>
 
 <!--
-Pacing: 3:30 to 5:00.
+Pacing: 5:00 to 6:30.
 
 So what is Aspire?
 For today, four things.
@@ -183,46 +230,9 @@ layout: none
 <SectionSlide number="02" title="The sample" brief="Battleship: the game, its running parts and how they talk to each other." />
 
 <!--
+Pacing: 6:30 to 6:40.
+
 So, the application.
--->
-
----
-
-# Battleship
-
-<div class="battleship-intro">
-<img src="/battleship-banner.png" alt="Battleship: command the fleet, hunt the enemy, sink them all" />
-<div>
-
-- Two players, five ships each, a 12&nbsp;x&nbsp;12 grid
-- No registration: create a game and share the code
-- Every shot reaches the opponent in real time
-- A dev bot joins when nobody else does
-
-</div>
-</div>
-
-<p class="small muted">Every lab ends with the same check: the game still works.</p>
-
-<!--
-Pacing: 5:00 to 6:00.
-
-Eduard built this, and yes, it's a complete game.
-Two players, five ships each, and you take turns firing until one fleet is gone.
-
-There's no sign-up.
-You create a game, you share the code, and your opponent joins.
-And when you fire, the other screen updates right away.
-
-Now, for a workshop there's one problem with a two-player game.
-You need a second player.
-So there's a dev bot.
-If nobody joins your game within ten seconds, the bot does.
-It's not a great player, but it never gets bored, and every shot you fire at it produces real requests and real traces.
-
-You'll see it running in a couple of minutes.
-
-One rule for all the labs: whatever you change, the game keeps working.
 -->
 
 ---
@@ -234,7 +244,7 @@ clicks: 3
 <BattleshipArchitecture :clicks="$clicks" />
 
 <!--
-Pacing: 6:00 to 7:30.
+Pacing: 6:40 to 8:00.
 One or two sentences per reveal.
 
 Here are those eight things as a picture.
@@ -249,19 +259,50 @@ On your laptop that's the Azure Storage emulator in a container.
 You don't need an Azure subscription today.
 
 [click]
-The APIs don't call each other.
-They publish events, and those go through RabbitMQ.
+The Games API publishes integration events, and those go through RabbitMQ.
 The Events API pushes them to the browser, and that's how your shot shows up on your opponent's screen.
 
-The publishing is done by Dapr sidecars, and you'll see those in the dashboard too.
-You don't need to know Dapr for this workshop.
-Until the last lab, think of the sidecars as the plumbing that gets events onto RabbitMQ.
+The publishing and delivery use Dapr sidecars, which also appear in the dashboard.
+The Users API loads the pub/sub component but doesn't publish events today.
 
 [click]
 And the bot is just another player.
 It goes through the gateway like everybody else.
 
-So how do we get all of this running with one command?
+Let's separate that runtime messaging from what Aspire does.
+-->
+
+---
+
+# Dapr: runtime messaging
+
+<p class="lead">A helper process beside a service: the sidecar.</p>
+
+<div class="panel-grid">
+  <div class="panel"><h2>Dapr</h2><p>Runtime building blocks over local HTTP or gRPC.</p><p>Battleship uses pub/sub over RabbitMQ to deliver game events to the Events API and dev bot.</p></div>
+  <div class="panel secondary"><h2>Aspire</h2><p>Development orchestration, configuration and observability.</p><p>The AppHost starts the sidecars and wires their components, broker settings and telemetry.</p></div>
+</div>
+
+<p class="small muted">Aspire wires Dapr; it does not replace it. Dapr handles event delivery while the game runs.</p>
+
+<!--
+Pacing: 8:00 to 9:30.
+
+Dapr is a runtime with building blocks for distributed applications.
+Each participating service talks to its own sidecar over local HTTP or gRPC.
+That sidecar talks to RabbitMQ through the named pubsub component, so the game code doesn't need a RabbitMQ client or broker address.
+
+Games publishes on integration-events; Events and the dev bot subscribe.
+Events then pushes updates to browsers over server-sent events.
+Battleship also uses a Dapr cron input binding for daily game cleanup, but that isn't today's focus.
+
+Aspire solves a different problem: starting the development application, passing configuration and showing its health and telemetry.
+The Community Toolkit integration lets the AppHost start Dapr sidecars and wire their components and tracing.
+It isn't an alternative pub/sub runtime and doesn't replace Dapr.
+No messaging knowledge is needed for labs 01 to 07; lab 08 explores it.
+
+Source: docs/dapr.md, AppHost.cs, DaprIntegrationEventSender and the Events/DevBot subscriptions.
+Now let's see how the AppHost describes those running parts.
 -->
 
 ---
@@ -271,6 +312,8 @@ layout: none
 <SectionSlide number="03" title="Aspire fundamentals" brief="The AppHost, integrations, startup order, service defaults and tests." />
 
 <!--
+Pacing: 9:30 to 9:40.
+
 Five concepts, and each of them comes back in a lab.
 -->
 
@@ -321,7 +364,7 @@ builder.Build().Run();
 <p class="source">Simplified from <code>src/Aspire/HexMaster.Battleship.Aspire/HexMaster.Battleship.Aspire.AppHost/AppHost.cs</code></p>
 
 <!--
-Pacing: 7:30 to 9:30.
+Pacing: 9:40 to 11:40.
 
 This is the AppHost.
 It's a normal C# program, and this is a simplified piece of the one in Battleship.
@@ -394,7 +437,7 @@ public sealed class GameTableRepository(
 <p class="small muted">Both sides use the name <code>tables</code>. The connection string travels as configuration.</p>
 
 <!--
-Pacing: 9:30 to 11:00.
+Pacing: 11:40 to 13:00.
 
 So the AppHost knows about table storage.
 But how does the Games API actually use it?
@@ -437,7 +480,7 @@ And you don't have to know the package names, `aspire add` finds them.
 <p class="small muted">When a dependency fails, its dependents keep waiting, and the dashboard shows what they're waiting for.</p>
 
 <!--
-Pacing: 11:00 to 12:30.
+Pacing: 13:00 to 14:30.
 
 This is the one to remember for lab 2.
 
@@ -491,9 +534,9 @@ app.MapDefaultEndpoints();
 </div>
 
 <!--
-Pacing: 12:30 to 13:30.
+Pacing: 14:30 to 15:30.
 
-One more thing on the service side, and then we'll run it.
+One more thing on the service side, before extension points and tests.
 
 Every .NET service in Battleship calls AddServiceDefaults.
 It's a method in a shared project, right there in the solution.
@@ -508,47 +551,7 @@ And it's not a black box.
 The template gives you a starting point, and from then on it's your code.
 Battleship added its own things to it, like authentication and CORS for the gateway.
 
-Right, enough slides.
-Let's see it run.
--->
-
----
-
-# Demo: run Battleship and look around
-
-<ol class="demo-steps">
-  <li><span>Start the application with <code>aspire run</code> and open the dashboard.</span></li>
-  <li><span>Resources: state, health, endpoints and the graph.</span></li>
-  <li><span>Create a game and fire a few shots at the dev bot.</span></li>
-  <li><span>Traces: one shot, from the gateway to storage and the published event.</span></li>
-  <li><span>Structured logs: the log lines of that trace.</span></li>
-  <li><span>Resource commands: change how well the dev bot plays.</span></li>
-</ol>
-
-<!--
-Pacing: 13:30 to 18:00, including switching to the terminal and back.
-This is lab 1, shown once, so everybody knows what a good result looks like.
-Start-time: 13:30
-
-1. In src/Aspire/HexMaster.Battleship.Aspire, run `aspire run`. Open the dashboard link.
-2. Resources page: states and health, then the graph view.
-   Open games-api and show the environment variables: the storage connection is there, and nobody typed it.
-3. Open the frontend from the dashboard. Create a game, wait ten seconds for the bot, fire three or four shots.
-4. Traces: pick a fire-shot trace. Walk it: gateway, games-api, the table storage call, the publish, events-api.
-5. From a span, jump to the structured logs of that trace.
-6. On the devbot resource, run "Set intelligence" and choose ProbabilityDensity. Fire a few more shots and lose.
-
-So that's one command.
-I didn't look up a port, and I didn't configure logging or tracing anywhere.
-
-And look at that trace again.
-One click on the board went through the gateway, an API, storage and a message broker, and it's all in one picture.
-Keep that in mind, because in a minute we'll hand the same information to an agent.
-
-If we're past 18:30 here: take "Extending the AppHost" and "Testing" at one sentence each.
-
-Preparation: images pulled, Dapr initialized, one full run done beforehand so the build is warm, browser zoom readable.
-Backup: screenshots of the resource graph and of one fire-shot trace.
+Lab 01 is where you inspect this telemetry in the running application.
 -->
 
 ---
@@ -587,10 +590,10 @@ builder.WithCommand("join-game", "Join game",
 <p class="source">Simplified from <code>AppHost/DevBot/</code> · <code>aspire resource devbot join-game</code></p>
 
 <!--
-Pacing: 18:00 to 19:00.
+Pacing: 15:30 to 16:30.
 
-That button I just used to make the bot smarter isn't built into Aspire.
-Somebody wrote it.
+The dev bot's resource commands aren't built into Aspire.
+They are extensions in this repository, which you'll try in lab 01.
 
 The AppHost is code, so you can extend it.
 The dev bot is a custom resource, with its own methods: AddBattleshipBot, WithIntelligence, WithShotDelay.
@@ -640,7 +643,7 @@ response.EnsureSuccessStatusCode();
 <p class="small muted">Starting containers takes time, so these tests are slower than unit tests.</p>
 
 <!--
-Pacing: 19:00 to 20:00.
+Pacing: 16:30 to 17:30.
 
 Last one for this part.
 
@@ -666,9 +669,11 @@ That's lab 3: two tests for the feature you build in lab 2.
 layout: none
 ---
 
-<SectionSlide number="04" title="Aspire and agents" brief="The CLI, the agent setup and the way of working in every lab." />
+<SectionSlide number="04" title="Aspire and agents" brief="Give your agent the running model and evidence, through the CLI and MCP." />
 
 <!--
+Pacing: 17:30 to 17:40.
+
 So far this was Aspire for people.
 Now the agent.
 -->
@@ -705,7 +710,7 @@ Now the agent.
 </div>
 
 <!--
-Pacing: 20:00 to 22:00.
+Pacing: 17:40 to 19:40.
 
 Think about what an agent can see when it opens this repository.
 
@@ -722,7 +727,7 @@ It guesses.
 It assumes port 5000, or it runs one API on its own without the broker, and then it tells you everything works.
 
 That's where the CLI comes in.
-Everything you just saw in the dashboard is also available as commands.
+The resource state and telemetry you inspect in the dashboard are also available as commands.
 
 `aspire run` is the interactive one, for us.
 An agent uses `aspire start`, which runs the application in the background and gives the terminal back.
@@ -764,7 +769,7 @@ It's just very convenient that the commands finish, and that their output can be
 </div>
 
 <!--
-Pacing: 22:00 to 23:30.
+Pacing: 19:40 to 21:00.
 
 How does the agent learn about all those commands?
 There's a command for that as well: `aspire agent init`.
@@ -790,113 +795,50 @@ You'll learn the same Aspire, you'll just type more.
 -->
 
 ---
-clicks: 4
----
-
-# The loop in every lab
-
-<div class="loop">
-  <div class="panel" :class="{ current: $clicks === 1 }"><span>01</span><h2>Inspect</h2><p>The agent looks up resources, health, logs and traces through Aspire.</p></div>
-  <span class="arrow">→</span>
-  <div class="panel" :class="{ current: $clicks === 2 }"><span>02</span><h2>Propose</h2><p>It proposes the change and how to check it. You review before any edit.</p></div>
-  <span class="arrow">→</span>
-  <div class="panel" :class="{ current: $clicks === 3 }"><span>03</span><h2>Implement</h2><p>A small change to the AppHost or the configuration. You read the diff.</p></div>
-  <span class="arrow">→</span>
-  <div class="panel" :class="{ current: $clicks === 4 }"><span>04</span><h2>Verify</h2><p>It restarts, waits for readiness and shows the result in telemetry and tests.</p></div>
-</div>
-
-<p class="small muted">Ask for evidence before you accept a result: a log line, a trace or a passing test.</p>
-
-<!--
-Pacing: 23:30 to 25:30.
-
-Every lab uses the same four steps.
-
-[click]
-Inspect.
-The agent first looks at the running system.
-Which resources are there, are they healthy, what do the traces say?
-And it gets that from Aspire, not from grepping for port numbers.
-
-[click]
-Propose.
-Before it edits anything, it tells you what it wants to change, and how it's going to check that it worked.
-This is where you do your job.
-You don't have to type the code, but you do have to understand the proposal.
-If you can't explain why the API waits for the initializer, ask the agent, or ask us.
-
-[click]
-Implement.
-A small change, and you read the diff.
-
-[click]
-Verify.
-It restarts what's needed, waits until everything is healthy, and then it shows you.
-
-And that last word is the important one.
-Agents are very confident.
-"I've added the database and everything works" is something they say a lot, and sometimes it's even true.
-
-So ask for evidence.
-Show me the trace with the database call in it.
-Show me the exit code of the initializer.
-With Aspire that's one command, so there's no reason to take its word for it.
-You'll also notice it when the agent invents a resource name that doesn't exist.
--->
-
----
 layout: none
 routeAlias: labs
 ---
 
-<SectionSlide number="05" title="The labs" brief="One feature, three core labs and five extensions." />
+<SectionSlide number="05" title="The labs" brief="Guided core labs, independent extensions and optional challenges." />
 
 <!--
-That's it from us.
-Now your part.
+Pacing: 21:00 to 21:10.
+
+Here's how to choose your lab work.
+We'll finish with a short setup demo, then you take over.
 
 This slide is the target of the L shortcut.
 -->
 
 ---
 
-# The feature: player stats
+# Choose your level
 
-<p class="lead">Shots fired, hits, hit rate and wins per player, plus a leaderboard.</p>
-
-<div class="panel-grid">
-  <div class="panel dim"><h2>Supplied</h2><p>The application code: the recorder, the repository, the SQL, the seeding and the <code>GET /games/stats</code> endpoint.</p></div>
-  <div class="panel"><h2>Yours, with the agent</h2><p>The Aspire side: composition, client registration, readiness, configuration, telemetry and tests.</p></div>
-  <div class="card"><h2>Data on every action</h2><p>Every shot is recorded, so the numbers change right away.</p></div>
-  <div class="card"><h2>Data at startup</h2><p>The database is seeded, so the leaderboard is full when the app starts.</p></div>
+<div class="panel-grid three">
+  <div class="panel"><h2>01 · Guided core</h2><p>Labs 01-03, in order.</p><p>Inspect Battleship, wire player stats with PostgreSQL, then test the composed app.</p></div>
+  <div class="panel secondary"><h2>02 · Extensions</h2><p>Labs 04-09, each from its own checkpoint.</p><p>Pick infrastructure, commands, diagnosis, messaging or ship-sunk notifications.</p></div>
+  <div class="panel dim"><h2>03 · Challenges</h2><p>Optional, unguided ideas.</p><p>Add a stats screen, a database admin UI or a stats export to blob storage.</p></div>
 </div>
 
-<p class="small muted">You don't write SQL or game logic today. If you end up debugging that, take the checkpoint.</p>
-
 <!--
-Pacing: 25:30 to 27:00.
+Pacing: 21:10 to 22:40.
 
-All the labs work on one feature: player stats.
-How many shots did you fire, how many hit, how often do you win.
-And a leaderboard, because it's a game.
+There are three levels, not one feature repeated in every lab.
+Start with the guided core: run and inspect, add a database, then test the composed application.
+Player stats is the context for labs 02 and 03: shots, hits, hit rate, wins and a leaderboard at GET /games/stats.
+The workshop checkpoint is intended to supply the recorder, repository, SQL, seeding and endpoint; your part is Aspire composition, client registration, readiness and tests.
+Stats should change per shot, and startup seeding should give you data immediately.
+These are lab outlines: verify the required scaffolds and checkpoint branches before promising that code is available.
+If you're debugging SQL or game logic, ask for the prepared checkpoint rather than losing the session there.
 
-We've split the work on purpose.
+Next are extension labs 04 to 09, chosen by interest and started from their respective checkpoints rather than from the previous extension's changes.
+Choices include infrastructure, commands, diagnosis, messaging and ship-sunk player notifications.
+Lab 09 uses OpenSpec to guide the change and Aspire to verify the running result.
+Verify the required scaffolds, checkpoint branches and linked specs before offering any extension as runnable.
 
-The application code is supplied.
-The code that records a shot, the queries, the endpoint.
-It's all there, switched off, because it has nowhere to store anything yet.
-
-Your part is the Aspire side.
-Add the database, connect it, get the startup order right, and prove that it works.
-
-We made two choices so you're not waiting for data.
-Stats are recorded per shot, so one click on the board changes the numbers.
-And the database is seeded at startup, with a history of players who never existed.
-So you don't have to play twenty games before the leaderboard shows anything.
-
-And if you find yourself debugging SQL or the Angular app, stop.
-That's not what today is about.
-Take the checkpoint and move on.
+Finally, optional unguided challenges let you choose your own approach.
+The stats screen, database admin UI and blob export are ideas in lab/backlog.md, not finished instructions.
+You can continue any of this at home.
 -->
 
 ---
@@ -916,14 +858,14 @@ Take the checkpoint and move on.
 <p class="small muted">Do labs 01 to 03 in order. The instructions are in the <code>lab/</code> folder, one file per lab.</p>
 
 <!--
-Pacing: 27:00 to 28:00.
+Pacing: 22:40 to 24:00.
 
 There are three core labs, and the preflight.
 
 The preflight checks your machine.
-If it's still running, let it run.
+We'll show its real command in the final setup demo.
 
-Lab 1 is what we just showed you.
+Lab 1 is your hands-on inspection, not another facilitator game demo.
 Run the app, set up the agent, and let it describe the system and follow one request.
 
 Lab 2 is the big one.
@@ -944,71 +886,33 @@ Four-hour version: finish the core before the break, and pick extensions after i
 # Extension labs
 
 <table class="lab-table extensions">
-  <thead><tr><th>Lab</th><th>You change</th><th>Aspire focus</th><th>Time</th></tr></thead>
+  <thead><tr><th>Lab</th><th>You change</th><th>Focus</th><th>Time</th></tr></thead>
   <tbody>
     <tr><td>04</td><td><b>Configure without hardcoding</b></td><td>Parameters, secrets, references and configuration</td><td>20 min</td></tr>
     <tr><td>05</td><td><b>Cache with Redis</b></td><td>A second integration, cache evidence in traces</td><td>25 min</td></tr>
     <tr><td>06</td><td><b>A custom resource command</b></td><td>Resource commands an agent can run</td><td>25 min</td></tr>
     <tr><td>07</td><td><b>Agent diagnoses a broken system</b></td><td>Evidence-first diagnosis, <code>aspire start --isolated</code></td><td>30 min</td></tr>
     <tr><td>08</td><td><b>Advanced: stats through messaging</b></td><td>Messaging resources, eventual consistency</td><td>40 min</td></tr>
+    <tr><td>09</td><td><b>Ship-sunk player notifications</b></td><td>Spec-driven change (OpenSpec), verified with Aspire</td><td>45-60 min</td></tr>
   </tbody>
 </table>
 
-<p class="small muted">Independent of each other: pick what interests you, in the room or at home. Only lab 08 needs messaging knowledge.</p>
+<p class="small muted">Pick any extension from its own checkpoint, in the room or at home.</p>
 
 <!--
-Pacing: 28:00 to 28:30.
+Pacing: 24:00 to 25:00.
 
-And when you're done with those, there are five more.
+There are six extensions to choose from.
 
-They don't depend on each other, so pick what you like.
+They don't require the previous extension's changes; use each lab's own checkpoint and prerequisites.
 Configuration, a Redis cache, your own resource command.
 Lab 7 is a fun one: we break the system, and your agent has to find out what's wrong.
 And lab 8 moves the stats to an event consumer, for the people who do want to touch the messaging.
+Lab 09 adds ship-sunk player notifications through an OpenSpec change and verifies them in the app with Aspire.
+Confirm every extension's checkpoint before attendees attempt it, including lab-09-start with its linked change intact.
 
 Two-hour version: these are for the fast ones, and for at home. The repository isn't going anywhere.
 Four-hour version: there's time for two or three of these in the room.
--->
-
----
-
-# How a lab works
-
-<div class="panel-grid">
-  <div class="panel"><h2>Goal and steps</h2><p>What you build, and the Aspire concept behind it.</p></div>
-  <div class="panel"><h2>Agent prompt</h2><p>A prompt to start from. Change it, and push back on the answer.</p></div>
-  <div class="panel"><h2>Evidence of completion</h2><p>What has to be true before you move on.</p></div>
-  <div class="panel"><h2>Checkpoint branch</h2><p>Every lab starts from a branch. Stuck or behind? Check it out and continue.</p></div>
-</div>
-
-<p class="small muted">Stuck for more than five minutes? Ask one of us.</p>
-
-<!--
-Pacing: 28:30 to 29:30.
-
-Every lab file looks the same.
-
-There's a goal, and there are steps.
-The steps say what to achieve, not which keys to press.
-
-There's an agent prompt.
-That's a starting point.
-Change it, ask follow-up questions, and don't accept an answer that doesn't convince you.
-
-There's a list called evidence of completion.
-Those are the things that have to be true before you go on.
-"It compiles" is never on that list.
-"The game still works" always is.
-
-And there's a checkpoint.
-Every lab starts from a branch.
-So if your lab 2 ends in a state that nobody can explain anymore, check out the start of lab 3 and carry on.
-
-And please use us.
-If you've been staring at the same error for five minutes, call one of us over.
-That's a lot more fun for us than walking around watching progress bars.
-
-TODO: confirm the checkpoint branch names (lab-02-start, lab-03-start, ...) once they exist.
 -->
 
 ---
@@ -1017,31 +921,46 @@ layout: none
 
 <TitleSlide>
   <p class="eyebrow">Getting started</p>
-  <h1>Start with<br><span>lab 01</span></h1>
+  <h1>Open the<br><span>dev container</span></h1>
   <ol class="steps">
-    <li><span>01</span><span>Clone <code>github.com/hexmasternl/battleship</code></span></li>
-    <li><span>02</span><span>Run the preflight: <code>lab/00-preflight.md</code></span></li>
-    <li><span>03</span><span><code>aspire run</code> in <code>src/Aspire/HexMaster.Battleship.Aspire</code></span></li>
-    <li><span>04</span><span>Open <code>lab/01-run-and-inspect.md</code></span></li>
+    <li><span>01</span><span>Open the cloned repo in VS Code.</span></li>
+    <li><span>02</span><span>Dev Containers: Reopen in Container.</span></li>
+    <li><span>03</span><span>From the repo root:<br><code>bash lab/preflight/preflight.sh</code></span></li>
+    <li><span>04</span><span>All PASS? Open lab 01.</span></li>
   </ol>
-  <p class="speakers">No Docker or Dapr on your laptop? Use the <b>dev container</b>.</p>
+  <p class="speakers">Host: <b>Docker</b>, Git, VS Code + Dev Containers.</p>
 </TitleSlide>
 
 <!--
-Pacing: 29:30 to 30:00.
+Pacing: 25:00 to 30:00, including the facilitator setup demo.
 Leave this slide up while people work.
 
-So, four steps.
-Clone the repository, if you haven't.
-Run the preflight and check that everything is green.
-Start the app with `aspire run` from the Aspire folder.
-And then open lab 1.
+25:00 to 26:00: explain the dev container.
+The editor stays on your machine; the terminal, SDKs and tools run inside the repository-defined development environment.
+The host still needs Docker running, Git and VS Code with the Dev Containers extension.
+The container supplies .NET, Aspire, Node/npm and Dapr, plus an inner Docker engine for the app's containers.
+This is not a workaround for a host that cannot run Docker; any remote fallback needs separate verification.
 
-If your laptop doesn't let you run Docker or Dapr, use the dev container.
-It has every tool in it.
+26:00 to 27:30: open the cloned repository in VS Code and reopen it in the container.
+Clone URL, if needed: https://github.com/hexmasternl/battleship.git.
+From the clone's root run `code .`, then use the Command Palette command `Dev Containers: Reopen in Container`.
+Show `.devcontainer/devcontainer.json` briefly and the bottom-left `Dev Container: Battleship` indicator.
+Use a prepared, warm container for this demo; a first build takes five to ten minutes and is not part of this five-minute budget.
 
-We'll walk around.
-Have fun, and go sink some ships.
+27:30 to 29:30: open a container terminal at `/workspaces/battleship` and run `bash lab/preflight/preflight.sh`.
+Use the full command, without check-only or skip options.
+It checks the tools and Aspire health, prepares packages and images, then starts a temporary app session, verifies a game through the gateway and stops that session.
+Explain PASS, FAIL and SKIP: completion requires every check to pass with nothing skipped.
+Don't promise the full preflight finishes in two minutes; rehearse with caches warm and keep a previous full summary available if it is still running.
+Show the actual command running, and label any earlier summary as earlier output.
+For native Windows outside the Linux container, the equivalent from the repository root is `& .\lab\preflight\preflight.ps1` in PowerShell.
+
+29:30 to 30:00: hand over to attendees.
+Repeat the setup, rerun preflight until the full summary passes, then open lab/01-run-and-inspect.md.
+Lab 01 starts the app with `aspire run` from `src/Aspire/HexMaster.Battleship.Aspire`; the attendees do the dashboard, game and trace inspection there.
+No second facilitator game demo here.
+If you already passed preflight, go straight to lab 01.
+Ask us for help if setup blocks you.
 
 TODO: confirm the branch attendees check out, and add it to step 1.
 -->
