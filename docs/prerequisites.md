@@ -30,7 +30,7 @@ cd src/Aspire/HexMaster.Battleship.Aspire
 aspire run
 ```
 
-**Ports and the dashboard**: VS Code forwards the ports of the run to your machine, so open the dashboard link that `aspire run` prints, and the `frontend` endpoint, in your own browser. The frontend's runtime configuration and the APIs' allowed origins use the `localhost` port numbers from inside the container. They only work when VS Code forwards each port to the same number on your machine, which it does when that port is free. If a port is taken on your machine, stop whatever uses it, or forward the port by hand to the same number in the **Ports** view.
+**Ports and the dashboard**: VS Code forwards the ports of the run to your machine as soon as each service listens, also when the AppHost runs detached (`aspire run --detach`), so open the dashboard link that `aspire run` prints, and the `frontend` endpoint, in your own browser. The frontend's runtime configuration and the APIs' allowed origins use the `localhost` port numbers from inside the container. They only work when VS Code forwards each port to the same number on your machine, which it does when that port is free. If a port is taken on your machine, stop whatever uses it, or forward the port by hand to the same number in the **Ports** view.
 
 **Certificate warning**: tools inside the container trust the Aspire development certificate. Your browser on the host does not, so it warns once on the dashboard's HTTPS address. Check that the address is `localhost` and continue.
 
